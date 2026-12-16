@@ -30,6 +30,16 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-console.log("DKMN PRINT - Supabase bağlantısı hazır.");
+(async () => {
+  const { data, error } = await supabaseClient
+    .from("Katagori")
+    .select("*");
+
+  if (error) {
+    console.error("Kategori bağlantı hatası:", error);
+  } else {
+    console.log("DKMN PRINT bağlantısı başarılı!", data);
+  }
+})();console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 </script>
 </body></html>
