@@ -16,4 +16,20 @@
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 DKMN PRINT. Tüm hakları saklıdır.</span><span>3D baskı • Tasarım • Üretim</span></div></footer>
 <div class="admin" id="admin"><div class="modal"><span class="close" onclick="document.getElementById('admin').classList.remove('open')">✕</span><h3>Yönetici alanı</h3><p class="muted">Bu örnek arayüzdür. Güvenli yönetim ve ürün kaydı henüz bağlı değildir.</p><label>Şifre</label><input type="password" placeholder="Yönetici şifresi"><button class="btn" onclick="alert('Yönetim paneli sonraki aşamada kurulacak.')">Devam et</button></div></div>
 <script>document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a')document.getElementById('admin').classList.add('open')});</script>
+
+<!-- SUPABASE BAĞLANTISI -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://gxdrgcsldneiazqknhgk.supabase.co";
+
+// Buraya kendi Publishable Key anahtarını yaz.
+const SUPABASE_ANON_KEY = "sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+console.log("DKMN PRINT - Supabase bağlantısı hazır.");
+</script>
 </body></html>
