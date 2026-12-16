@@ -1,45 +1,350 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="DKMN PRINT — kişiye özel 3D baskı ürünleri, aksesuarlar ve tasarım çözümleri.">
 <title>DKMN PRINT | 3D Baskı & Tasarım</title>
 <style>
-:root{--bg:#090c12;--panel:#111722;--line:#263244;--text:#f3f6fb;--muted:#9aa8ba;--lime:#b7f36b;--blue:#258bff;--purple:#985bff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17223a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}header{height:78px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;background:#090c12df;backdrop-filter:blur(14px);z-index:5}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:1.5px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--lime),var(--blue));color:#071019;display:grid;place-items:center;font-weight:1000;font-size:22px}.links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:var(--lime)}.cart{border:1px solid var(--line);padding:9px 14px;border-radius:12px}.hero{padding:94px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-3px;margin:18px 0}.hero h1 span{background:linear-gradient(90deg,var(--lime),#8cc7ff 60%,#c5a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:570px;font-size:18px}.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{display:inline-flex;padding:13px 19px;border-radius:12px;font-weight:800;background:var(--lime);color:#0a1117}.btn.secondary{background:#ffffff08;color:var(--text);border:1px solid var(--line)}.visual{min-height:370px;border:1px solid #ffffff18;border-radius:28px;background:linear-gradient(145deg,#18243a,#0d121c 65%);position:relative;overflow:hidden;display:grid;place-items:center}.orb{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#d7ff9e,#4d8d83 35%,#1b4b76 68%,#111827);box-shadow:0 0 80px #258bff44, inset -25px -25px 55px #07101b;position:relative}.orb:before{content:'';position:absolute;inset:28px -22px;border:2px solid #b7f36b99;border-radius:50%;transform:rotate(-28deg)}.orb:after{content:'';position:absolute;inset:-20px 28px;border:1px solid #985bff99;border-radius:50%;transform:rotate(52deg)}.float{position:absolute;padding:10px 14px;border:1px solid #ffffff24;background:#0b111dcc;border-radius:12px;color:#dbe7f5;font-size:12px}.f1{top:45px;left:28px}.f2{right:25px;bottom:55px}.section{padding:50px 0 80px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.section h2{font-size:32px;margin:6px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:linear-gradient(160deg,#151e2b,#0e141e);border:1px solid var(--line);border-radius:18px;overflow:hidden}.photo{height:190px;display:grid;place-items:center;background:radial-gradient(circle,#26374d,#111722 70%);font-size:56px}.product-body{padding:18px}.product h3{margin:0 0 7px}.product p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;color:var(--lime);font-size:11px;letter-spacing:1px;margin-bottom:8px}.price{font-weight:800;margin-top:15px}.notice{border:1px solid #b7f36b44;background:#b7f36b0b;border-radius:16px;padding:18px;color:#cbd6e5}.contact{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,#172238,#10151f)}footer{border-top:1px solid #ffffff14;padding:28px 0;color:var(--muted);font-size:13px}.admin{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:10}.admin.open{display:grid}.modal{background:#111a27;border:1px solid var(--line);border-radius:18px;padding:24px;width:min(420px,90%)}input{width:100%;padding:12px;border-radius:9px;background:#080d15;border:1px solid var(--line);color:white;margin:8px 0 14px}.close{float:right;cursor:pointer;color:var(--muted)}@media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:60px}.visual{min-height:280px}.grid{grid-template-columns:1fr}.section-head,.contact{align-items:flex-start;flex-direction:column}}
-</style></head>
+:root {
+  --bg:#090c12;
+  --panel:#111722;
+  --line:#263244;
+  --text:#f3f6fb;
+  --muted:#9aa8ba;
+  --lime:#b7f36b;
+  --blue:#258bff;
+  --purple:#985bff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 80% 0%,#17223a 0,transparent 38%),var(--bg);
+  color:var(--text);
+  font:16px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif;
+}
+a { color:inherit; text-decoration:none; }
+.wrap { width:min(1160px,92%); margin:auto; }
+header {
+  height:78px;
+  border-bottom:1px solid #ffffff12;
+  display:flex;
+  align-items:center;
+  position:sticky;
+  top:0;
+  background:#090c12df;
+  backdrop-filter:blur(14px);
+  z-index:5;
+}
+.nav { display:flex; align-items:center; justify-content:space-between; }
+.brand { display:flex; gap:12px; align-items:center; font-weight:900; letter-spacing:1.5px; }
+.mark {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--lime),var(--blue));
+  color:#071019;
+  display:grid;
+  place-items:center;
+  font-weight:1000;
+  font-size:22px;
+}
+.links { display:flex; gap:26px; color:var(--muted); font-size:14px; }
+.links a:hover { color:var(--lime); }
+.cart { border:1px solid var(--line); padding:9px 14px; border-radius:12px; }
+.hero {
+  padding:94px 0 76px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:50px;
+  align-items:center;
+}
+.eyebrow {
+  color:var(--lime);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+}
+.hero h1 {
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.02;
+  letter-spacing:-3px;
+  margin:18px 0;
+}
+.hero h1 span {
+  background:linear-gradient(90deg,var(--lime),#8cc7ff 60%,#c5a2ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p { color:var(--muted); max-width:570px; font-size:18px; }
+.actions { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+.btn {
+  display:inline-flex;
+  padding:13px 19px;
+  border-radius:12px;
+  font-weight:800;
+  background:var(--lime);
+  color:#0a1117;
+  border:0;
+  cursor:pointer;
+}
+.btn.secondary { background:#ffffff08; color:var(--text); border:1px solid var(--line); }
+.visual {
+  min-height:370px;
+  border:1px solid #ffffff18;
+  border-radius:28px;
+  background:linear-gradient(145deg,#18243a,#0d121c 65%);
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.orb {
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#d7ff9e,#4d8d83 35%,#1b4b76 68%,#111827);
+  box-shadow:0 0 80px #258bff44,inset -25px -25px 55px #07101b;
+  position:relative;
+}
+.orb:before {
+  content:'';
+  position:absolute;
+  inset:28px -22px;
+  border:2px solid #b7f36b99;
+  border-radius:50%;
+  transform:rotate(-28deg);
+}
+.orb:after {
+  content:'';
+  position:absolute;
+  inset:-20px 28px;
+  border:1px solid #985bff99;
+  border-radius:50%;
+  transform:rotate(52deg);
+}
+.float {
+  position:absolute;
+  padding:10px 14px;
+  border:1px solid #ffffff24;
+  background:#0b111dcc;
+  border-radius:12px;
+  color:#dbe7f5;
+  font-size:12px;
+}
+.f1 { top:45px; left:28px; }
+.f2 { right:25px; bottom:55px; }
+.section { padding:50px 0 80px; }
+.section-head { display:flex; justify-content:space-between; align-items:end; margin-bottom:25px; }
+.section h2 { font-size:32px; margin:6px 0; }
+.muted { color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.product {
+  background:linear-gradient(160deg,#151e2b,#0e141e);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+}
+.photo {
+  height:190px;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#26374d,#111722 70%);
+  font-size:56px;
+}
+.product-body { padding:18px; }
+.product h3 { margin:0 0 7px; }
+.product p { margin:0; color:var(--muted); font-size:14px; }
+.tag { display:inline-block; color:var(--lime); font-size:11px; letter-spacing:1px; margin-bottom:8px; }
+.price { font-weight:800; margin-top:15px; }
+.notice {
+  border:1px solid #b7f36b44;
+  background:#b7f36b0b;
+  border-radius:16px;
+  padding:18px;
+  color:#cbd6e5;
+}
+.contact {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:28px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(110deg,#172238,#10151f);
+}
+footer {
+  border-top:1px solid #ffffff14;
+  padding:28px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:760px) {
+  .links { display:none; }
+  .hero { grid-template-columns:1fr; padding-top:60px; }
+  .visual { min-height:280px; }
+  .grid { grid-template-columns:1fr; }
+  .section-head,.contact { align-items:flex-start; flex-direction:column; }
+}
+</style>
+</head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#"><span class="mark">D</span><span>DKMN <span style="color:var(--lime)">PRINT</span></span></a><nav class="links"><a href="#urunler">Ürünler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav><a class="cart" href="#iletisim">Sepet <span id="count">0</span></a></div></header>
-<main><section class="wrap hero"><div><div class="eyebrow">Tasarım • Teknoloji • Üretim</div><h1>Fikirlerin<br><span>form kazansın.</span></h1><p>Modern 3D baskı teknolojisiyle günlük yaşamına, çalışma alanına ve projelerine özel parçalar. Tasarımdan üretime, detaylarda fark yarat.</p><div class="actions"><a class="btn" href="#urunler">Ürünleri keşfet ↗</a><a class="btn secondary" href="#iletisim">Özel üretim iste</a></div></div><div class="visual"><div class="orb"></div><div class="float f1">PRECISION 3D PRINT</div><div class="float f2">MADE TO CREATE ✦</div></div></section>
-<section class="wrap section" id="urunler"><div class="section-head"><div><div class="eyebrow">Seçili koleksiyon</div><h2>Ürün kategorileri</h2><div class="muted">Kataloğumuz yakında yeni tasarımlarla büyüyecek.</div></div></div><div class="grid"><article class="product"><div class="photo">⌘</div><div class="product-body"><span class="tag">01 / AKSESUAR</span><h3>Masaüstü & teknoloji</h3><p>Çalışma alanını düzenleyen işlevsel parçalar ve tamamlayıcı aksesuarlar.</p><div class="price">Yakında</div></div></article><article class="product"><div class="photo">⬡</div><div class="product-body"><span class="tag">02 / YEDEK PARÇA</span><h3>Özel ölçü parçalar</h3><p>İhtiyaca göre tasarlanan bağlantı elemanları, aparatlar ve yardımcı parçalar.</p><div class="price">Teklif al</div></div></article><article class="product"><div class="photo">✧</div><div class="product-body"><span class="tag">03 / DEKORASYON</span><h3>Yaşam alanı tasarımları</h3><p>Tarzını yansıtan dekoratif objeler ve kişiselleştirilebilir ürünler.</p><div class="price">Yakında</div></div></article></div></section>
-<section class="wrap section" id="hakkimizda"><div class="notice"><strong>DKMN PRINT hakkında</strong><br>Amacımız; yaratıcı fikirleri ulaşılabilir, kaliteli ve özenli 3D baskı ürünlerine dönüştürmek. Ürün kataloğu ve sipariş seçenekleri hazırlık aşamasındadır.</div></section>
-<section class="wrap section" id="iletisim"><div class="contact"><div><div class="eyebrow">Bir fikrin mi var?</div><h2>Birlikte üretelim.</h2><div class="muted">Özel ölçü, kişiselleştirme veya ürün taleplerin için bizimle iletişime geç.</div></div><a class="btn" href="mailto:dkmnprint@example.com?subject=DKMN%20PRINT%20-%20%C3%9Cr%C3%BCn%20talebi">E-posta gönder ↗</a></div></section></main>
-<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 DKMN PRINT. Tüm hakları saklıdır.</span><span>3D baskı • Tasarım • Üretim</span></div></footer>
-<div class="admin" id="admin"><div class="modal"><span class="close" onclick="document.getElementById('admin').classList.remove('open')">✕</span><h3>Yönetici alanı</h3><p class="muted">Bu örnek arayüzdür. Güvenli yönetim ve ürün kaydı henüz bağlı değildir.</p><label>Şifre</label><input type="password" placeholder="Yönetici şifresi"><button class="btn" onclick="alert('Yönetim paneli sonraki aşamada kurulacak.')">Devam et</button></div></div>
-<script>document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a')document.getElementById('admin').classList.add('open')});</script>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="mark">D</span>
+      <span>DKMN <span style="color:var(--lime)">PRINT</span></span>
+    </a>
+    <nav class="links">
+      <a href="#urunler">Ürünler</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="cart" href="#iletisim">Sepet <span id="count">0</span></a>
+  </div>
+</header>
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Tasarım • Teknoloji • Üretim</div>
+    <h1>Fikirlerin<br><span>form kazansın.</span></h1>
+    <p>Modern 3D baskı teknolojisiyle günlük yaşamına, çalışma alanına ve projelerine özel parçalar. Tasarımdan üretime, detaylarda fark yarat.</p>
+    <div class="actions">
+      <a class="btn" href="#urunler">Ürünleri keşfet ↗</a>
+      <a class="btn secondary" href="#iletisim">Özel üretim iste</a>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="orb"></div>
+    <div class="float f1">PRECISION 3D PRINT</div>
+    <div class="float f2">MADE TO CREATE ✦</div>
+  </div>
+</section>
+<section class="wrap section" id="urunler">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Seçili koleksiyon</div>
+      <h2>Ürün kategorileri</h2>
+      <div class="muted">Kataloğumuz yeni tasarımlarla büyüyor.</div>
+    </div>
+  </div>
+  <div class="grid" id="kategori-listesi">
+    <div class="muted">Kategoriler yükleniyor...</div>
+  </div>
+</section>
+<section class="wrap section" id="hakkimizda">
+  <div class="notice">
+    <strong>DKMN PRINT hakkında</strong><br>
+    Amacımız; yaratıcı fikirleri ulaşılabilir, kaliteli ve özenli 3D baskı ürünlerine dönüştürmek. Ürün kataloğu ve sipariş seçenekleri hazırlık aşamasındadır.
+  </div>
+</section>
+
+<section class="wrap section" id="iletisim">
+  <div class="contact">
+    <div>
+      <div class="eyebrow">Bir fikrin mi var?</div>
+      <h2>Birlikte üretelim.</h2>
+      <div class="muted">Özel ölçü, kişiselleştirme veya ürün taleplerin için bizimle iletişime geç.</div>
+    </div>
+    <a class="btn" href="mailto:dkmnprint@example.com?subject=DKMN%20PRINT%20-%20%C3%9Cr%C3%BCn%20talebi">E-posta gönder ↗</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <span>© 2026 DKMN PRINT. Tüm hakları saklıdır.</span>
+    <span>3D baskı • Tasarım • Üretim</span>
+  </div>
+</footer>
 
 <!-- SUPABASE BAĞLANTISI -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://gxdrgcsldneiazqknhgk.supabase.co";
 
-// Buraya kendi Publishable Key anahtarını yaz.
+// Buraya mevcut publishable key değerini aynen koruyarak yaz.
 const SUPABASE_ANON_KEY = "sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu";
+const liste = document.getElementById("kategori-listesi");
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+async function yukleKategoriler() {
+  try {
+    if (!window.supabase) {
+      throw new Error("Supabase kütüphanesi yüklenemedi.");
+    }
 
-(async () => {
-  const { data, error } = await supabaseClient
-    .from("Katagori")
-    .select("*");
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
 
-  if (error) {
-    console.error("Kategori bağlantı hatası:", error);
-  } else {
+    const { data, error } = await supabaseClient
+      .from("Katagori")
+      .select("id, name, description, sort_order")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+
+    if (error) throw error;
+
     console.log("DKMN PRINT bağlantısı başarılı!", data);
+
+    liste.replaceChildren();
+
+    if (!data || data.length === 0) {
+      liste.textContent = "Henüz aktif kategori bulunmuyor.";
+      liste.className = "muted";
+      return;
+    }
+
+    liste.className = "grid";
+
+    data.forEach((kategori, index) => {
+      const kart = document.createElement("article");
+      kart.className = "product";
+
+      const foto = document.createElement("div");
+      foto.className = "photo";
+      foto.textContent = "✦";
+
+      const govde = document.createElement("div");
+      govde.className = "product-body";
+
+      const etiket = document.createElement("span");
+      etiket.className = "tag";
+      etiket.textContent =
+        String(index + 1).padStart(2, "0") + " / KATEGORİ";
+
+      const baslik = document.createElement("h3");
+      baslik.textContent = kategori.name || "İsimsiz kategori";
+
+      const aciklama = document.createElement("p");
+      aciklama.textContent =
+        kategori.description || "Özgün 3D baskı tasarımları.";
+
+      const alt = document.createElement("div");
+      alt.className = "price";
+      alt.textContent = "Ürünleri keşfet ↗";
+
+      govde.append(etiket, baslik, aciklama, alt);
+      kart.append(foto, govde);
+      liste.appendChild(kart);
+    });
+
+  } catch (error) {
+    console.error("Kategori yükleme hatası:", error);
+    liste.className = "muted";
+    liste.textContent =
+      "Kategoriler yüklenemedi. Bağlantıyı kontrol edin.";
   }
-})();console.log("DKMN PRINT - Supabase bağlantısı hazır.");
+}
+
+yukleKategoriler();
+
+console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 </script>
-</body></html>
+</body>
+</html>
+
