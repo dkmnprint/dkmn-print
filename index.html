@@ -258,14 +258,6 @@ footer {
     Amacımız; yaratıcı fikirleri ulaşılabilir, kaliteli ve özenli 3D baskı ürünlerine dönüştürmek. Ürün kataloğu ve sipariş seçenekleri hazırlık aşamasındadır.
   </div>
 </section>
-
-<section class="wrap section" id="hakkimizda">
-  <div class="notice">
-    <strong>DKMN PRINT hakkında</strong><br>
-    Amacımız; yaratıcı fikirleri ulaşılabilir, kaliteli ve özenli 3D baskı ürünlerine dönüştürmek. Ürün kataloğu ve sipariş seçenekleri hazırlık aşamasındadır.
-  </div>
-</section>
-
 <section class="wrap section" id="iletisim">
   <div class="contact">
     <div>
@@ -365,10 +357,86 @@ async function yukleKategoriler() {
   }
 }
 
+const urunListe = document.getElementById("urun-listesi");
+
+async function yukleUrunler() {
+  try {
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const { data, error } = await supabaseClient
+      .from("products")
+      .select("id, name, description, price, stock, image_url")
+      .eq("is_active", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    urunListe.replaceChildren();
+
+    if (!data || data.length === 0) {
+      urunListe.textContent = "Henüz satışta ürün bulunmuyor.";
+      return;
+    }
+
+    data.forEach((urun, index) => {
+      const kart = document.createElement("article");
+      kart.className = "product";
+
+      const foto = document.createElement("div");
+      foto.className = "photo";
+
+      if (urun.image_url) {
+        const img = document.createElement("img");
+        img.src = urun.image_url;
+        img.alt = urun.name;
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        foto.appendChild(img);
+      } else {
+        foto.textContent = "✦";
+      }
+
+      const govde = document.createElement("div");
+      govde.className = "product-body";
+
+      const etiket = document.createElement("span");
+      etiket.className = "tag";
+      etiket.textContent =
+        String(index + 1).padStart(2, "0") + " / ÜRÜN";
+
+      const baslik = document.createElement("h3");
+      baslik.textContent = urun.name;
+
+      const aciklama = document.createElement("p");
+      aciklama.textContent =
+        urun.description || "DKMN PRINT özgün tasarımı.";
+
+      const fiyat = document.createElement("div");
+      fiyat.className = "price";
+      fiyat.textContent = Number(urun.price).toLocaleString("tr-TR", {
+        style: "currency",
+        currency: "TRY"
+      });
+
+      govde.append(etiket, baslik, aciklama, fiyat);
+      kart.append(foto, govde);
+      urunListe.appendChild(kart);
+    });
+
+  } catch (error) {
+    console.error("Ürün yükleme hatası:", error);
+    urunListe.textContent = "Ürünler şu anda yüklenemedi.";
+  }
+}
+
 yukleKategoriler();
+yukleUrunler();
 
 console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 </script>
 </body>
 </html>
-
