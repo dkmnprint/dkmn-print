@@ -224,7 +224,8 @@ form.addEventListener("submit", async function(event) {
         email,
         password
       });
-
+if (error) throw error;
+    
     const { data: isAdmin, error: adminError } =
   await supabaseClient.rpc("is_admin");
 
