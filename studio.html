@@ -225,11 +225,18 @@ form.addEventListener("submit", async function(event) {
         password
       });
 
-    if (error) throw error;
+    const { data: isAdmin, error: adminError } =
+  await supabaseClient.rpc("is_admin");
 
-    message.textContent =
-      "Giriş başarılı. Yönetici yetkilendirmesi kurulumu bekleniyor.";
+if (adminError) throw adminError;
 
+if (!isAdmin) {
+  message.textContent = "Bu hesap yönetici yetkisine sahip değil.";
+  await supabaseClient.auth.signOut();
+  return;
+}
+
+message.textContent = "Yönetici girişi başarılı!";
   } catch (error) {
     message.textContent =
       "Giriş başarısız: " + error.message;
