@@ -208,7 +208,34 @@ button:disabled {
   <div class="divider"></div>
 
   <h2>Ürün Yönetimi</h2>
+<div class="divider"></div>
 
+<h2>Yeni Ürün Ekle</h2>
+
+<form id="addProductForm" style="margin-top:20px;">
+
+  <label for="productName">Ürün Adı</label>
+  <input type="text" id="productName" placeholder="Ürün adını yaz" required>
+
+  <label for="productDescription">Ürün Açıklaması</label>
+  <textarea id="productDescription" placeholder="Ürün açıklamasını yaz" required
+  style="width:100%;min-height:100px;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;"></textarea>
+
+  <label for="productPrice">Fiyat (TL)</label>
+  <input type="number" id="productPrice" min="0" step="0.01" placeholder="Örn. 249.90" required>
+
+  <label for="productStock">Stok</label>
+  <input type="number" id="productStock" min="0" step="1" placeholder="Örn. 10" required>
+
+  <label for="productCategory">Kategori</label>
+  <select id="productCategory" required
+  style="width:100%;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;">
+    <option value="">Kategori seç</option>
+  </select>
+
+  <button type="submit">ÜRÜNÜ KAYDET</button>
+
+</form>
   <button type="button" id="showProducts" style="margin-top:15px;">
     ÜRÜNLERİ GÖRÜNTÜLE
   </button>
@@ -342,6 +369,7 @@ document.getElementById("recoveryForm").addEventListener("submit", async functio
 });
 // Dashboard verilerini yükle
 async function loadDashboard() {
+  await loadProductCategories();
   const { count: productCount, error: productError } =
     await supabaseClient
       .from("products")
@@ -370,6 +398,55 @@ async function loadDashboard() {
 }
 
 // Ürünleri listele
+  // Yeni ürün kaydet
+document.getElementById("addProductForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("productName").value.trim();
+  const description = document.getElementById("productDescription").value.trim();
+  const price = Number(document.getElementById("productPrice").value);
+  const stock = Number(document.getElementById("productStock").value);
+  const category_id = Number(document.getElementById("productCategory").value);
+
+  if (!name || !description || !category_id || price < 0 || stock < 0) {
+    message.textContent = "Lütfen tüm alanları doğru doldur.";
+    return;
+  }
+
+  const slug = name
+    .toLowerCase()
+    .replaceAll("ı", "i")
+    .replaceAll("ğ", "g")
+    .replaceAll("ü", "u")
+    .replaceAll("ş", "s")
+    .replaceAll("ö", "o")
+    .replaceAll("ç", "c")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert([{
+      name,
+      slug,
+      description,
+      price,
+      stock,
+      category_id,
+      is_active: true,
+      is_featured: false
+    }]);
+
+  if (error) {
+    message.textContent = "Ürün kaydedilemedi: " + error.message;
+    return;
+  }
+
+  message.textContent = "Ürün başarıyla kaydedildi!";
+  document.getElementById("addProductForm").reset();
+
+  await loadDashboard();
+});
 document.getElementById("showProducts").addEventListener("click", async function() {
   const area = document.getElementById("productArea");
   area.textContent = "Ürünler yükleniyor...";
