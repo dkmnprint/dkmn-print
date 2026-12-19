@@ -185,7 +185,40 @@ button:disabled {
     <button type="submit">ŞİFREYİ KAYDET</button>
   </form>
 </div>
+<div id="dashboard" hidden>
+  <div class="divider"></div>
 
+  <h1>DKMN STUDIO</h1>
+  <p class="description">Yönetim Kontrol Merkezi</p>
+
+  <div class="divider"></div>
+
+  <h2>Genel Bakış</h2>
+
+  <div style="margin-top:20px;padding:18px;background:#090e17;border:1px solid #263140;border-radius:10px;">
+    <p>Toplam Ürün</p>
+    <h2 id="totalProducts">0</h2>
+  </div>
+
+  <div style="margin-top:15px;padding:18px;background:#090e17;border:1px solid #263140;border-radius:10px;">
+    <p>Toplam Kategori</p>
+    <h2 id="totalCategories">0</h2>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2>Ürün Yönetimi</h2>
+
+  <button type="button" id="showProducts" style="margin-top:15px;">
+    ÜRÜNLERİ GÖRÜNTÜLE
+  </button>
+
+  <div id="productArea" style="margin-top:20px;"></div>
+
+  <button type="button" id="logoutButton" style="margin-top:25px;background:#293446;color:white;">
+    GÜVENLİ ÇIKIŞ
+  </button>
+</div>
   <div class="footer">
     DKMN STUDIO © 2026 · CONTROL CENTER
   </div>
@@ -238,6 +271,18 @@ if (!isAdmin) {
 }
 
 message.textContent = "Yönetici girişi başarılı!";
+
+document.getElementById("loginForm").hidden = true;
+document.getElementById("forgotPassword").hidden = true;
+document.getElementById("recoveryBox").hidden = true;
+
+document.querySelector("h1").hidden = true;
+document.querySelector(".description").hidden = true;
+
+document.getElementById("dashboard").hidden = false;
+await loadDashboard();
+document.querySelector(".login").style.maxWidth = "900px";
+document.querySelector(".login").style.width = "100%";
   } catch (error) {
     message.textContent =
       "Giriş başarısız: " + error.message;
@@ -295,6 +340,72 @@ document.getElementById("recoveryForm").addEventListener("submit", async functio
     ? "Şifre güncellenemedi: " + error.message
     : "Şifren başarıyla yenilendi. Şimdi giriş yapabilirsin.";
 });
+// Dashboard verilerini yükle
+async function loadDashboard() {
+  const { count: productCount, error: productError } =
+    await supabaseClient
+      .from("products")
+      .select("*", { count: "exact", head: true });
+
+  if (productError) {
+    message.textContent = "Ürün bilgileri alınamadı: " + productError.message;
+    return;
+  }
+
+  document.getElementById("totalProducts").textContent =
+    productCount ?? 0;
+
+  const { count: categoryCount, error: categoryError } =
+    await supabaseClient
+      .from("Katagori")
+      .select("*", { count: "exact", head: true });
+
+  if (categoryError) {
+    message.textContent = "Kategori bilgileri alınamadı: " + categoryError.message;
+    return;
+  }
+
+  document.getElementById("totalCategories").textContent =
+    categoryCount ?? 0;
+}
+
+// Ürünleri listele
+document.getElementById("showProducts").addEventListener("click", async function() {
+  const area = document.getElementById("productArea");
+  area.textContent = "Ürünler yükleniyor...";
+
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("name, price, stock")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.textContent = "Ürünler yüklenemedi: " + error.message;
+    return;
+  }
+
+  area.innerHTML = "";
+
+  if (!data.length) {
+    area.textContent = "Henüz ürün bulunmuyor.";
+    return;
+  }
+
+  data.forEach(product => {
+    const item = document.createElement("div");
+    item.style.cssText = "padding:15px;margin-bottom:10px;background:#090e17;border:1px solid #263140;border-radius:9px;";
+    item.textContent = `${product.name} | ${product.price} TL | Stok: ${product.stock}`;
+    area.appendChild(item);
+  });
+});
+
+// Güvenli çıkış
+document.getElementById("logoutButton").addEventListener("click", async function() {
+  await supabaseClient.auth.signOut();
+  window.location.reload();
+});
+
+// Panel açıldığında verileri yükle
 </script>
 
 </body>
