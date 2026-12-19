@@ -178,7 +178,7 @@ button:disabled {
   ŞİFREMİ UNUTTUM
 </button>
 
-<div id="recoveryBox" class="hidden">
+<div id="recoveryBox" hidden>
   <h2>Yeni Şifre Belirle</h2>
   <form id="recoveryForm">
     <input id="newPassword" type="password" minlength="8" placeholder="Yeni şifren" required>
@@ -265,7 +265,7 @@ const recoveryMode = new URLSearchParams(
 if (recoveryMode) {
   document.getElementById("loginForm").style.display = "none";
   document.getElementById("forgotPassword").style.display = "none";
-  document.getElementById("recoveryBox").style.display = "block";
+document.getElementById("recoveryBox").hidden = false;
 }
 
 // Yeni şifreyi kaydet
