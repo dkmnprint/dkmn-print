@@ -221,6 +221,12 @@ button:disabled {
   <textarea id="productDescription" placeholder="Ürün açıklamasını yaz" required
   style="width:100%;min-height:100px;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;"></textarea>
 
+  <label for="productImage">Ürün Görseli</label>
+<input
+  type="file"
+  id="productImage"
+  accept="image/*"
+>
   <label for="productPrice">Fiyat (TL)</label>
   <input type="number" id="productPrice" min="0" step="0.01" placeholder="Örn. 249.90" required>
 
@@ -431,7 +437,29 @@ document.getElementById("addProductForm").addEventListener("submit", async funct
   const price = Number(document.getElementById("productPrice").value);
   const stock = Number(document.getElementById("productStock").value);
   const category_id = Number(document.getElementById("productCategory").value);
+const imageFile = document.getElementById("productImage").files[0];
+let image_url = null;
 
+if (imageFile) {
+  const fileName = `${Date.now()}-${imageFile.name.replace(/[^a-zA-Z0-9.-]/g, "-")}`;
+
+  const { error: uploadError } = await supabaseClient
+    .storage
+    .from("product-images")
+    .upload(fileName, imageFile);
+
+  if (uploadError) {
+    message.textContent = "Görsel yüklenemedi: " + uploadError.message;
+    return;
+  }
+
+  const { data: imageData } = supabaseClient
+    .storage
+    .from("product-images")
+    .getPublicUrl(fileName);
+
+  image_url = imageData.publicUrl;
+}
   if (
   !name ||
   !description ||
@@ -465,6 +493,7 @@ document.getElementById("addProductForm").addEventListener("submit", async funct
       price,
       stock,
       category_id,
+       image_url,
       is_active: true,
       is_featured: false
     }]);
