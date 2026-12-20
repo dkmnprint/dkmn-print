@@ -206,7 +206,43 @@ button:disabled {
   </div>
 
   <div class="divider"></div>
+<div class="divider"></div>
 
+<h2>Kategori Yönetimi</h2>
+
+<form id="addCategoryForm" style="margin-top:20px;">
+
+  <label for="categoryName">Kategori Adı</label>
+  <input
+    type="text"
+    id="categoryName"
+    placeholder="Örn. Dekorasyon"
+    required
+  >
+
+  <label for="categoryDescription">Kategori Açıklaması</label>
+  <textarea
+    id="categoryDescription"
+    placeholder="Kategori açıklamasını yaz"
+    required
+    style="width:100%;min-height:80px;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;"
+  ></textarea>
+
+  <button type="submit">KATEGORİ EKLE</button>
+
+</form>
+
+<button
+  type="button"
+  id="showCategories"
+  style="margin-top:15px;"
+>
+  KATEGORİLERİ GÖRÜNTÜLE
+</button>
+
+<div id="categoryArea" style="margin-top:20px;"></div>
+
+<div class="divider"></div>
   <h2>Ürün Yönetimi</h2>
 <div class="divider"></div>
 
@@ -426,7 +462,171 @@ async function loadDashboard() {
   document.getElementById("totalCategories").textContent =
     categoryCount ?? 0;
 }
+// Kategorileri listele
+document.getElementById("showCategories").addEventListener("click", async function() {
+  const area = document.getElementById("categoryArea");
+  area.textContent = "Kategoriler yükleniyor...";
 
+  const { data, error } = await supabaseClient
+    .from("Katagori")
+    .select("id, name, description, is_active, sort_order")
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    area.textContent = "Kategoriler yüklenemedi: " + error.message;
+    return;
+  }
+
+  area.innerHTML = "";
+
+  if (!data.length) {
+    area.textContent = "Henüz kategori bulunmuyor.";
+    return;
+  }
+
+  data.forEach(category => {
+    const item = document.createElement("div");
+
+    item.style.cssText = `
+      padding:15px;
+      margin-bottom:12px;
+      background:#090e17;
+      border:1px solid #263140;
+      border-radius:10px;
+    `;
+
+    const name = document.createElement("h3");
+    name.textContent = category.name;
+
+    const description = document.createElement("p");
+    description.textContent = category.description || "";
+
+    const status = document.createElement("p");
+    status.textContent = category.is_active ? "Durum: Aktif" : "Durum: Pasif";
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "KATEGORİYİ DÜZENLE";
+    editButton.style.marginTop = "12px";
+
+    editButton.addEventListener("click", async function() {
+      const newName = prompt("Kategori adı:", category.name);
+      if (newName === null || !newName.trim()) return;
+
+      const newDescription = prompt(
+        "Kategori açıklaması:",
+        category.description || ""
+      );
+      if (newDescription === null) return;
+
+      const slug = newName.trim()
+        .toLowerCase()
+        .replaceAll("ı", "i")
+        .replaceAll("ğ", "g")
+        .replaceAll("ü", "u")
+        .replaceAll("ş", "s")
+        .replaceAll("ö", "o")
+        .replaceAll("ç", "c")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+      const { error } = await supabaseClient
+        .from("Katagori")
+        .update({
+          name: newName.trim(),
+          description: newDescription.trim(),
+          slug
+        })
+        .eq("id", category.id);
+
+      if (error) {
+        alert("Kategori güncellenemedi: " + error.message);
+        return;
+      }
+
+      alert("Kategori güncellendi!");
+      document.getElementById("showCategories").click();
+      await loadProductCategories();
+    });
+
+    const toggleButton = document.createElement("button");
+    toggleButton.textContent = category.is_active ? "PASİF YAP" : "AKTİF YAP";
+    toggleButton.style.cssText = `
+      margin-top:10px;
+      background:#293446;
+      color:white;
+    `;
+
+    toggleButton.addEventListener("click", async function() {
+      const newStatus = !category.is_active;
+
+      const { error } = await supabaseClient
+        .from("Katagori")
+        .update({ is_active: newStatus })
+        .eq("id", category.id);
+
+      if (error) {
+        alert("Kategori durumu değiştirilemedi: " + error.message);
+        return;
+      }
+
+      alert("Kategori durumu güncellendi!");
+      document.getElementById("showCategories").click();
+      await loadProductCategories();
+    });
+
+    item.appendChild(name);
+    item.appendChild(description);
+    item.appendChild(status);
+    item.appendChild(editButton);
+    item.appendChild(toggleButton);
+
+    area.appendChild(item);
+  });
+});
+  
+  // Yeni kategori kaydet
+document.getElementById("addCategoryForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("categoryName").value.trim();
+  const description = document.getElementById("categoryDescription").value.trim();
+
+  if (!name || !description) {
+    message.textContent = "Lütfen kategori bilgilerini doldur.";
+    return;
+  }
+
+  const slug = name
+    .toLowerCase()
+    .replaceAll("ı", "i")
+    .replaceAll("ğ", "g")
+    .replaceAll("ü", "u")
+    .replaceAll("ş", "s")
+    .replaceAll("ö", "o")
+    .replaceAll("ç", "c")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const { error } = await supabaseClient
+    .from("Katagori")
+    .insert([{
+      name,
+      slug,
+      description,
+      sort_order: 0,
+      is_active: true
+    }]);
+
+  if (error) {
+    message.textContent = "Kategori eklenemedi: " + error.message;
+    return;
+  }
+
+  message.textContent = "Kategori başarıyla eklendi!";
+  document.getElementById("addCategoryForm").reset();
+
+  await loadDashboard();
+});
 // Ürünleri listele
   // Yeni ürün kaydet
 document.getElementById("addProductForm").addEventListener("submit", async function(event) {
