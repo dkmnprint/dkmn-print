@@ -515,7 +515,7 @@ document.getElementById("showProducts").addEventListener("click", async function
 
   const { data, error } = await supabaseClient
     .from("products")
-    .select("name, price, stock, image_url")
+    .select("id, name, description, price, stock, image_url")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -536,6 +536,7 @@ document.getElementById("showProducts").addEventListener("click", async function
     item.style.cssText = `
       display:flex;
       align-items:center;
+      flex-wrap:wrap;
       gap:15px;
       padding:15px;
       margin-bottom:12px;
@@ -558,6 +559,7 @@ document.getElementById("showProducts").addEventListener("click", async function
     }
 
     const details = document.createElement("div");
+    details.style.flex = "1";
 
     const name = document.createElement("h3");
     name.textContent = product.name;
@@ -567,13 +569,123 @@ document.getElementById("showProducts").addEventListener("click", async function
 
     details.appendChild(name);
     details.appendChild(info);
+
     item.appendChild(details);
+
+    // ÜRÜNÜ DÜZENLE
+    const editButton = document.createElement("button");
+    editButton.textContent = "ÜRÜNÜ DÜZENLE";
+    editButton.style.cssText = `
+      width:auto;
+      padding:10px 15px;
+      margin-top:10px;
+      background:#c8ff3d;
+      color:#10150a;
+      border-radius:7px;
+    `;
+
+    editButton.addEventListener("click", async function() {
+      const newName = prompt("Ürün adı:", product.name);
+      if (newName === null || !newName.trim()) return;
+
+      const newDescription = prompt(
+        "Ürün açıklaması:",
+        product.description || ""
+      );
+      if (newDescription === null) return;
+
+      const newPrice = prompt("Ürün fiyatı:", product.price);
+      if (newPrice === null) return;
+
+      const newStock = prompt("Ürün stoğu:", product.stock);
+      if (newStock === null) return;
+
+      const price = Number(newPrice);
+      const stock = Number(newStock);
+
+      if (
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        !Number.isInteger(stock) ||
+        stock < 0
+      ) {
+        alert("Fiyat veya stok bilgisi hatalı.");
+        return;
+      }
+
+      const slug = newName.trim()
+        .toLowerCase()
+        .replaceAll("ı", "i")
+        .replaceAll("ğ", "g")
+        .replaceAll("ü", "u")
+        .replaceAll("ş", "s")
+        .replaceAll("ö", "o")
+        .replaceAll("ç", "c")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+      const { error } = await supabaseClient
+        .from("products")
+        .update({
+          name: newName.trim(),
+          description: newDescription.trim(),
+          slug,
+          price,
+          stock
+        })
+        .eq("id", product.id);
+
+      if (error) {
+        alert("Ürün güncellenemedi: " + error.message);
+        return;
+      }
+
+      alert("Ürün başarıyla güncellendi!");
+      document.getElementById("showProducts").click();
+    });
+
+    details.appendChild(editButton);
+
+    // ÜRÜNÜ SİL
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "ÜRÜNÜ SİL";
+    deleteButton.style.cssText = `
+      width:auto;
+      padding:10px 15px;
+      margin-top:10px;
+      margin-left:8px;
+      background:#e54848;
+      color:white;
+      border-radius:7px;
+    `;
+
+    deleteButton.addEventListener("click", async function() {
+      const confirmed = confirm(
+        `"${product.name}" ürününü silmek istediğine emin misin?`
+      );
+
+      if (!confirmed) return;
+
+      const { error } = await supabaseClient
+        .from("products")
+        .delete()
+        .eq("id", product.id);
+
+      if (error) {
+        alert("Ürün silinemedi: " + error.message);
+        return;
+      }
+
+      alert("Ürün başarıyla silindi!");
+      document.getElementById("showProducts").click();
+    });
+
+    details.appendChild(deleteButton);
+
     area.appendChild(item);
   });
 });
 
-
-// Güvenli çıkış
 document.getElementById("logoutButton").addEventListener("click", async function() {
   await supabaseClient.auth.signOut();
   window.location.reload();
