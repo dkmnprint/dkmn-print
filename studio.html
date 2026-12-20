@@ -715,7 +715,7 @@ document.getElementById("showProducts").addEventListener("click", async function
 
   const { data, error } = await supabaseClient
     .from("products")
-    .select("id, name, description, price, stock, image_url")
+   .select("id, name, description, price, stock, image_url, is_active")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -881,7 +881,38 @@ document.getElementById("showProducts").addEventListener("click", async function
     });
 
     details.appendChild(deleteButton);
+// ÜRÜNÜ AKTİF / PASİF YAP
+const toggleButton = document.createElement("button");
+toggleButton.textContent = product.is_active ? "PASİF YAP" : "AKTİF YAP";
 
+toggleButton.style.cssText = `
+  width:auto;
+  padding:10px 15px;
+  margin-top:10px;
+  margin-left:8px;
+  background:#293446;
+  color:white;
+  border-radius:7px;
+`;
+
+toggleButton.addEventListener("click", async function() {
+  const newStatus = !product.is_active;
+
+  const { error } = await supabaseClient
+    .from("products")
+    .update({ is_active: newStatus })
+    .eq("id", product.id);
+
+  if (error) {
+    alert("Ürün durumu değiştirilemedi: " + error.message);
+    return;
+  }
+
+  alert("Ürün durumu güncellendi!");
+  document.getElementById("showProducts").click();
+});
+
+details.appendChild(toggleButton);
     area.appendChild(item);
   });
 });
