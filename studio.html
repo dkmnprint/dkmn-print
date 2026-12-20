@@ -241,6 +241,21 @@ button:disabled {
 </button>
 
 <div id="categoryArea" style="margin-top:20px;"></div>
+  
+<div class="divider"></div>
+
+<h2>Sipariş Yönetimi</h2>
+
+<div style="margin-top:15px;">
+  <button type="button" id="showOrders">
+    SİPARİŞLERİ GÖRÜNTÜLE
+  </button>
+</div>
+
+<div id="orderArea" style="margin-top:20px;"></div>
+
+<div class="divider"></div>
+
 
 <div class="divider"></div>
   <h2>Ürün Yönetimi</h2>
@@ -305,7 +320,17 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
-
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
 const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const button = document.getElementById("loginButton");
@@ -627,7 +652,116 @@ document.getElementById("addCategoryForm").addEventListener("submit", async func
 
   await loadDashboard();
 });
-// Ürünleri listele
+
+// SİPARİŞLERİ LİSTELE
+document.getElementById("showOrders").addEventListener("click", async function() {
+  const area = document.getElementById("orderArea");
+
+  area.innerHTML = "Siparişler yükleniyor...";
+
+  const { data: orders, error } = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.innerHTML = "Siparişler yüklenemedi: " + error.message;
+    return;
+  }
+
+  if (!orders || orders.length === 0) {
+    area.innerHTML = "Henüz sipariş bulunmuyor.";
+    return;
+  }
+
+  area.innerHTML = "";
+
+  orders.forEach(function(order) {
+    const item = document.createElement("div");
+
+    item.style.cssText = `
+      margin-bottom:15px;
+      padding:18px;
+      background:#090e17;
+      border:1px solid #263140;
+      border-radius:10px;
+    `;
+
+    const title = document.createElement("h3");
+    title.textContent = "Sipariş #" + order.id;
+
+    const details = document.createElement("div");
+    details.style.cssText = "line-height:1.8;color:#cbd5e1;";
+
+    details.innerHTML = `
+      <p><strong>Müşteri:</strong> ${escapeHtml(order.customer_name)}</p>
+      <p><strong>E-posta:</strong> ${escapeHtml(order.customer_email || "-")}</p>
+      <p><strong>Telefon:</strong> ${escapeHtml(order.customer_phone)}</p>
+      <p><strong>Adres:</strong> ${escapeHtml(order.shipping_address)}</p>
+      <p><strong>Tutar:</strong> ${Number(order.total).toFixed(2)} TL</p>
+      <p><strong>Ödeme:</strong> ${escapeHtml(order.payment_status)}</p>
+    `;
+
+    const statusLabel = document.createElement("p");
+    statusLabel.textContent = "Sipariş durumu:";
+
+    const statusSelect = document.createElement("select");
+    statusSelect.style.cssText = `
+      width:100%;
+      padding:12px;
+      background:#111722;
+      color:white;
+      border:1px solid #263140;
+      border-radius:8px;
+    `;
+
+    const statuses = [
+      ["pending", "Beklemede"],
+      ["confirmed", "Onaylandı"],
+      ["preparing", "Hazırlanıyor"],
+      ["shipped", "Kargoya Verildi"],
+      ["delivered", "Teslim Edildi"],
+      ["cancelled", "İptal Edildi"]
+    ];
+
+    statuses.forEach(function(status) {
+      const option = document.createElement("option");
+      option.value = status[0];
+      option.textContent = status[1];
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = order.status;
+
+    const saveButton = document.createElement("button");
+    saveButton.textContent = "DURUMU GÜNCELLE";
+    saveButton.style.marginTop = "12px";
+
+    saveButton.addEventListener("click", async function() {
+      const { error } = await supabaseClient
+        .from("orders")
+        .update({ status: statusSelect.value })
+        .eq("id", order.id);
+
+      if (error) {
+        alert("Durum güncellenemedi: " + error.message);
+        return;
+      }
+
+      alert("Sipariş durumu güncellendi!");
+    });
+
+    item.appendChild(title);
+    item.appendChild(details);
+    item.appendChild(statusLabel);
+    item.appendChild(statusSelect);
+    item.appendChild(saveButton);
+
+    area.appendChild(item);
+  });
+});
+
+  // Ürünleri listele
   // Yeni ürün kaydet
 document.getElementById("addProductForm").addEventListener("submit", async function(event) {
   event.preventDefault();
