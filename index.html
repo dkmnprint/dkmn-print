@@ -589,7 +589,20 @@ async function yukleUrunler() {
         style: "currency",
         currency: "TRY"
       });
-govde.append(etiket, baslik, aciklama, fiyat, ekleButonu);
+const ekleButonu = document.createElement("button");
+ekleButonu.className = "btn";
+ekleButonu.textContent = "SEPETE EKLE";
+ekleButonu.style.marginTop = "15px";
+
+ekleButonu.onclick = () => {
+  sepeteEkle(urun);
+};
+
+if (Number(urun.stock) <= 0) {
+  ekleButonu.disabled = true;
+  ekleButonu.textContent = "STOKTA YOK";
+}
+      govde.append(etiket, baslik, aciklama, fiyat, ekleButonu);
       kart.append(foto, govde);
       urunListe.appendChild(kart);
     });
