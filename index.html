@@ -189,6 +189,46 @@ footer {
   .grid { grid-template-columns:1fr; }
   .section-head,.contact { align-items:flex-start; flex-direction:column; }
 }
+#sepet {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+}
+
+#sepet-icerik {
+  display: grid;
+  gap: 12px;
+}
+
+.sepet-urun {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #111722;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.sepet-urun button {
+  cursor: pointer;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1c293b;
+  color: white;
+}
+
+.sepet-sil {
+  background: #51232a !important;
+}
+
+@media(max-width:760px) {
+  .sepet-urun {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 </style>
 </head>
 <body>
@@ -203,7 +243,9 @@ footer {
       <a href="#hakkimizda">Hakkımızda</a>
       <a href="#iletisim">İletişim</a>
     </nav>
-    <a class="cart" href="#iletisim">Sepet <span id="count">0</span></a>
+    <a class="cart" href="#sepet">
+  Sepet <span id="count">0</span>
+</a>
   </div>
 </header>
 <main>
@@ -236,7 +278,23 @@ footer {
   <div class="muted">Kategoriler yükleniyor...</div>
 </div>
 </section>
+<section class="wrap section" id="sepet">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">ALIŞVERİŞ</div>
+      <h2>Alışveriş Sepetim</h2>
+      <div class="muted">Seçtiğin ürünleri buradan yönetebilirsin.</div>
+    </div>
+  </div>
 
+  <div id="sepet-icerik">
+    <p class="muted">Sepetin henüz boş.</p>
+  </div>
+
+  <div id="sepet-toplam" style="margin-top:20px;font-size:20px;font-weight:700;">
+    Toplam: 0 TL
+  </div>
+</section>
 <!-- ÜRÜNLER BÖLÜMÜ -->
 <section class="wrap section" id="urun-katalogu">
   <div class="section-head">
@@ -358,6 +416,116 @@ async function yukleKategoriler() {
 }
 
 const urunListe = document.getElementById("urun-listesi");
+  
+let sepet = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
+
+function sepetKaydet() {
+  localStorage.setItem("dkmn_sepet", JSON.stringify(sepet));
+  sepetGuncelle();
+}
+
+function sepetGuncelle() {
+  const alan = document.getElementById("sepet-icerik");
+  const toplamAlan = document.getElementById("sepet-toplam");
+  const sayac = document.getElementById("count");
+
+  alan.replaceChildren();
+
+  const toplamAdet = sepet.reduce((t, u) => t + u.quantity, 0);
+  const toplamFiyat = sepet.reduce(
+    (t, u) => t + u.price * u.quantity, 0
+  );
+
+  sayac.textContent = toplamAdet;
+
+  if (sepet.length === 0) {
+    alan.textContent = "Sepetin henüz boş.";
+  }
+
+  sepet.forEach(urun => {
+    const kart = document.createElement("div");
+    kart.className = "sepet-urun";
+
+    const bilgi = document.createElement("div");
+    const isim = document.createElement("strong");
+    isim.textContent = urun.name;
+
+    const fiyat = document.createElement("p");
+    fiyat.textContent =
+      (urun.price * urun.quantity).toLocaleString("tr-TR") + " TL";
+
+    bilgi.append(isim, fiyat);
+
+    const kontroller = document.createElement("div");
+
+    const azalt = document.createElement("button");
+    azalt.textContent = "−";
+    azalt.onclick = () => {
+      urun.quantity--;
+      if (urun.quantity <= 0) {
+        sepet = sepet.filter(u => u.id !== urun.id);
+      }
+      sepetKaydet();
+    };
+
+    const adet = document.createElement("span");
+    adet.textContent = " " + urun.quantity + " ";
+
+    const artir = document.createElement("button");
+    artir.textContent = "+";
+    artir.disabled = urun.quantity >= urun.stock;
+    artir.onclick = () => {
+      if (urun.quantity < urun.stock) {
+        urun.quantity++;
+        sepetKaydet();
+      }
+    };
+
+    const sil = document.createElement("button");
+    sil.textContent = "Sil";
+    sil.className = "sepet-sil";
+    sil.style.marginLeft = "8px";
+    sil.onclick = () => {
+      sepet = sepet.filter(u => u.id !== urun.id);
+      sepetKaydet();
+    };
+
+    kontroller.append(azalt, adet, artir, sil);
+    kart.append(bilgi, kontroller);
+    alan.appendChild(kart);
+  });
+
+  toplamAlan.textContent =
+    "Toplam: " + toplamFiyat.toLocaleString("tr-TR") + " TL";
+}
+
+function sepeteEkle(urun) {
+  if (urun.stock <= 0) {
+    alert("Bu ürün şu anda stokta yok.");
+    return;
+  }
+
+  const mevcut = sepet.find(u => u.id === urun.id);
+
+  if (mevcut) {
+    if (mevcut.quantity >= urun.stock) {
+      alert("Stok sınırına ulaştınız.");
+      return;
+    }
+    mevcut.quantity++;
+  } else {
+    sepet.push({
+      id: urun.id,
+      name: urun.name,
+      price: Number(urun.price),
+      stock: Number(urun.stock),
+      quantity: 1
+    });
+  }
+
+  sepetKaydet();
+}
+
 
 async function yukleUrunler() {
   try {
@@ -383,7 +551,7 @@ async function yukleUrunler() {
 
     data.forEach((urun, index) => {
       const kart = document.createElement("article");
-      kart.className = "product";
+  kart.className = "product";
 
       const foto = document.createElement("div");
       foto.className = "photo";
@@ -421,8 +589,7 @@ async function yukleUrunler() {
         style: "currency",
         currency: "TRY"
       });
-
-      govde.append(etiket, baslik, aciklama, fiyat);
+govde.append(etiket, baslik, aciklama, fiyat, ekleButonu);
       kart.append(foto, govde);
       urunListe.appendChild(kart);
     });
@@ -435,6 +602,7 @@ async function yukleUrunler() {
 
 yukleKategoriler();
 yukleUrunler();
+sepetGuncelle();
 
 console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 </script>
