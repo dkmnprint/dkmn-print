@@ -1,0 +1,196 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DKMN PRINT | Sepetim</title>
+<style>
+:root {
+  --bg:#090c12;
+  --panel:#111722;
+  --line:#263244;
+  --text:#f3f6fb;
+  --muted:#9aa8ba;
+  --lime:#b7f36b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.55 system-ui,Arial,sans-serif
+}
+.wrap{width:min(1000px,92%);margin:auto}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center}
+a{color:inherit;text-decoration:none}
+.brand{font-weight:900;letter-spacing:1px}
+.brand span{color:var(--lime)}
+.links{display:flex;gap:22px;color:var(--muted)}
+main{padding:55px 0}
+h1{font-size:36px}
+.muted{color:var(--muted)}
+.item{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;padding:20px;margin:15px 0;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px
+}
+.item-info{flex:1}
+.controls{display:flex;align-items:center;gap:10px}
+button{
+  padding:9px 13px;border:1px solid var(--line);
+  border-radius:9px;background:#1c293b;color:white;
+  cursor:pointer
+}
+.remove{background:#51232a}
+.total{
+  margin-top:25px;padding:25px;
+  border:1px solid var(--line);border-radius:15px;
+  background:var(--panel)
+}
+.total strong{font-size:25px}
+.btn{
+  display:inline-block;background:var(--lime);
+  color:#09100b;font-weight:800;padding:13px 20px;
+  border-radius:10px;border:0
+}
+footer{padding:25px 0;color:var(--muted)}
+@media(max-width:600px){
+  .item{align-items:flex-start;flex-direction:column}
+  .links{gap:10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav>
+<a class="brand" href="index.html">DKMN <span>PRINT</span></a>
+<div class="links">
+<a href="index.html">Ana Sayfa</a>
+<a href="urunler.html">Ürünler</a>
+<a href="hesap.html">Hesabım</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+<div class="muted">ALIŞVERİŞ</div>
+<h1>Alışveriş Sepetim</h1>
+<p class="muted">Seçtiğin ürünleri buradan yönetebilirsin.</p>
+
+<div id="cartItems"></div>
+
+<div class="total">
+<div class="muted">GENEL TOPLAM</div>
+<strong id="cartTotal">0 TL</strong>
+<p class="muted" id="cartCount">0 ürün</p>
+<a class="btn" href="siparis.html" id="checkout">
+SİPARİŞE GEÇ →
+</a>
+</div>
+</main>
+
+<footer>
+<div class="wrap">© 2026 DKMN PRINT. Tüm hakları saklıdır.</div>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
+
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const cartCount = document.getElementById("cartCount");
+const checkout = document.getElementById("checkout");
+
+function saveCart(){
+  localStorage.setItem("dkmn_sepet",JSON.stringify(cart));
+  renderCart();
+}
+
+function renderCart(){
+  cartItems.replaceChildren();
+
+  let total=0;
+  let count=0;
+
+  if(cart.length===0){
+    const empty=document.createElement("p");
+    empty.className="muted";
+    empty.textContent="Sepetiniz henüz boş.";
+    cartItems.appendChild(empty);
+    checkout.style.pointerEvents="none";
+    checkout.style.opacity=".5";
+  }else{
+    checkout.style.pointerEvents="auto";
+    checkout.style.opacity="1";
+  }
+
+  cart.forEach(product=>{
+    const item=document.createElement("div");
+    item.className="item";
+
+    const info=document.createElement("div");
+    info.className="item-info";
+
+    const name=document.createElement("strong");
+    name.textContent=product.name;
+
+    const price=document.createElement("p");
+    price.className="muted";
+    price.textContent=
+      Number(product.price).toLocaleString("tr-TR")+" TL";
+
+    info.append(name,price);
+
+    const controls=document.createElement("div");
+    controls.className="controls";
+
+    const minus=document.createElement("button");
+    minus.textContent="−";
+    minus.onclick=()=>{
+      product.quantity--;
+      if(product.quantity<=0){
+        cart=cart.filter(p=>p.id!==product.id);
+      }
+      saveCart();
+    };
+
+    const quantity=document.createElement("span");
+    quantity.textContent=product.quantity;
+
+    const plus=document.createElement("button");
+    plus.textContent="+";
+    plus.disabled=product.quantity>=Number(product.stock);
+    plus.onclick=()=>{
+      if(product.quantity<Number(product.stock)){
+        product.quantity++;
+        saveCart();
+      }
+    };
+
+    const remove=document.createElement("button");
+    remove.textContent="Sil";
+    remove.className="remove";
+    remove.onclick=()=>{
+      cart=cart.filter(p=>p.id!==product.id);
+      saveCart();
+    };
+
+    controls.append(minus,quantity,plus,remove);
+    item.append(info,controls);
+    cartItems.appendChild(item);
+
+    total+=Number(product.price)*product.quantity;
+    count+=product.quantity;
+  });
+
+  cartTotal.textContent=total.toLocaleString("tr-TR")+" TL";
+  cartCount.textContent=count+" ürün";
+}
+
+renderCart();
+</script>
+</body>
+</html>
