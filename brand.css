@@ -1,0 +1,37 @@
+:root {
+  --bg:#090f20; --panel:#141d36; --line:#303b5c; --text:#f4f2ff;
+  --muted:#b1b8d0; --lime:#b494ef; --blue:#7545a6; --purple:#9d72df;
+  --accent:#b494ef;
+}
+body {background-color:var(--bg);color:var(--text)}
+header {border-color:var(--line)}
+.home-collections {display:flex;flex-direction:column}
+.home-collections > section {width:min(1160px,92%)}
+.collection-section h2 {font-size:clamp(28px,4vw,42px);margin:8px 0}
+.collection-head {display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.collection-kicker {color:var(--lime);font-size:12px;font-weight:700;letter-spacing:2px}
+.collection-muted {color:var(--muted)}
+.collection-more {color:var(--lime);font-weight:700}
+.collection-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.collection-card {overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel),#10172b)}
+.collection-image {display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#202943}
+.collection-placeholder {display:grid;place-items:center;color:var(--lime);font-size:30px}
+.collection-body {padding:16px}
+.collection-body h3 {margin:4px 0}
+.collection-body p,.collection-status {color:var(--muted)}
+.collection-body p {font-size:14px}
+.collection-price {font-weight:800;color:var(--lime)}
+.collection-button {width:100%;margin-top:12px;border:0;border-radius:9px;background:#7044a4;color:white;padding:10px;font-weight:700;cursor:pointer}
+.collection-button:disabled {opacity:.55;cursor:not-allowed}
+.collection-status {grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
+[hidden] {display:none!important}
+.mark {background:linear-gradient(135deg,#b494ef,#7545a6);color:#090f20}
+#salesAnalytics {padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#salesAnalytics p,#salesAnalytics li {line-height:1.7}
+#salesAnalytics label {display:block;margin:10px 0}
+#salesAnalytics input[type=checkbox] {width:auto;display:inline-block;margin:0 6px 0 0}
+#salesAnalytics section {margin:18px 0}
+#productHomeControls {max-height:360px;overflow:auto}
+@media(max-width:900px){.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.collection-body{padding:11px}}
+@media(max-width:370px){.collection-grid{grid-template-columns:1fr}}

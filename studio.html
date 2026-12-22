@@ -14,7 +14,7 @@
   --line: #263140;
   --text: #f3f6fa;
   --muted: #8995a5;
-  --accent: #c8ff3d;
+  --accent: #b494ef;
 } 
   
 * {
@@ -131,6 +131,7 @@ button:disabled {
   margin-top: 30px;
 }
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 
 <body>
@@ -206,7 +207,24 @@ button:disabled {
   </div>
 
   <div class="divider"></div>
-<div class="divider"></div>
+  <section id="salesAnalytics">
+    <h2>Satış Analizi</h2>
+    <p>Takvim ayı ve yılı için teslim edilen siparişlerdeki ürün adetleri.</p>
+    <button type="button" id="loadSales">ANALİZİ YÜKLE / YENİLE</button>
+    <p id="salesNotice" role="status"></p>
+    <div id="salesResults"></div>
+    <form id="collectionSettings" hidden>
+      <h3>Ana sayfa bölümleri</h3>
+      <label><input type="checkbox" name="show_popular"> Popüler ürünler bölümünü göster</label>
+      <label><input type="checkbox" name="show_new"> Bu ayın yenileri bölümünü göster</label>
+      <label>İlk bölüm
+        <select name="first"><option value="popular">Popüler ürünler</option><option value="new">Bu ayın yenileri</option></select>
+      </label>
+      <button type="submit">BÖLÜM AYARLARINI KAYDET</button>
+    </form>
+    <div id="productHomeControls"></div>
+  </section>
+  <div class="divider"></div>
 
 <h2>Kategori Yönetimi</h2>
 
@@ -913,7 +931,7 @@ document.getElementById("showProducts").addEventListener("click", async function
       width:auto;
       padding:10px 15px;
       margin-top:10px;
-      background:#c8ff3d;
+      background:#b494ef;
       color:#10150a;
       border-radius:7px;
     `;
@@ -1059,6 +1077,7 @@ document.getElementById("logoutButton").addEventListener("click", async function
 // Panel açıldığında verileri yükle
 </script>
 
+<script src="studio-collections.js"></script>
 </body>
 </html>
 

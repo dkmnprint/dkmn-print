@@ -14,8 +14,8 @@
   --line:#263244;
   --text:#f3f6fb;
   --muted:#9aa8ba;
-  --lime:#b7f36b;
-  --blue:#258bff;
+  --lime:#b494ef;
+  --blue:#7545a6;
   --purple:#985bff;
 }
 
@@ -138,7 +138,7 @@ header {
 }
 
 .hero h1 span {
-  background:linear-gradient(90deg,var(--lime),#8cc7ff 60%,#c5a2ff);
+  background:linear-gradient(90deg,var(--lime),#c9b2f6 60%,#c5a2ff);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
@@ -190,7 +190,7 @@ header {
   height:220px;
   border-radius:50%;
   background:radial-gradient(circle at 30% 25%,#d7ff9e,#4d8d83 35%,#1b4b76 68%,#111827);
-  box-shadow:0 0 80px #258bff44,inset -25px -25px 55px #07101b;
+  box-shadow:0 0 80px #7545a644,inset -25px -25px 55px #07101b;
   position:relative;
 }
 
@@ -198,7 +198,7 @@ header {
   content:'';
   position:absolute;
   inset:28px -22px;
-  border:2px solid #b7f36b99;
+  border:2px solid #b494ef99;
   border-radius:50%;
   transform:rotate(-28deg);
 }
@@ -297,8 +297,8 @@ header {
 }
 
 .notice {
-  border:1px solid #b7f36b44;
-  background:#b7f36b0b;
+  border:1px solid #b494ef44;
+  background:#b494ef0b;
   border-radius:16px;
   padding:18px;
   color:#cbd6e5;
@@ -341,6 +341,8 @@ footer {
   }
 }
 </style>
+<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="brand.css">
 </head>
 
 <body>
@@ -355,7 +357,6 @@ footer {
 
     <nav class="links">
       <a href="#urunler">Kategoriler</a>
-      <a href="#urun-katalogu">Ürünler</a>
       <a href="#hakkimizda">Hakkımızda</a>
       <a href="#iletisim">İletişim</a>
     </nav>
@@ -385,7 +386,7 @@ footer {
 
     <div class="actions">
       <a class="btn" href="#urun-katalogu">Ürünleri keşfet ↗</a>
-      <a class="btn secondary" href="#iletisim">Özel üretim iste</a>
+      <a class="btn secondary" href="teklif.html">Özel üretim iste</a>
     </div>
   </div>
 
@@ -412,21 +413,24 @@ footer {
 
 </section>
 
-<section class="wrap section" id="urun-katalogu">
-
-  <div class="section-head">
-    <div>
-      <span class="eyebrow">DKMN PRINT KOLEKSİYONU</span>
-      <h2>Ürünlerimiz</h2>
-      <p class="muted">Özgün tasarımlar, kaliteli 3D baskılar.</p>
+<div id="urun-katalogu" class="home-collections">
+  <section class="wrap collection-section" data-section="popular" style="order:1">
+    <div class="collection-head">
+      <div><span class="collection-kicker">DKMN PRINT KOLEKSİYONU</span><h2>Popüler Ürünler</h2>
+      <p class="collection-muted">Teslim edilen siparişlerde en çok tercih edilen tasarımlar.</p></div>
+      <a class="collection-more" href="populer-urunler.html">Tüm çok satanları gör →</a>
     </div>
-  </div>
-
-  <div class="grid" id="urun-listesi">
-    <div class="muted">Ürünler yükleniyor...</div>
-  </div>
-
-</section>
+    <div class="collection-grid" data-collection="popular" data-home="true"></div>
+  </section>
+  <section class="wrap collection-section" data-section="new" style="order:2">
+    <div class="collection-head">
+      <div><span class="collection-kicker">YENİ KOLEKSİYON</span><h2>Bu Ayın Yenileri</h2>
+      <p class="collection-muted">Bu ay mağazamıza eklenen tasarımlar.</p></div>
+      <a class="collection-more" href="yeni-urunler.html">Tüm yenileri gör →</a>
+    </div>
+    <div class="collection-grid" data-collection="new" data-home="true"></div>
+  </section>
+</div>
 
 <section class="wrap section" id="hakkimizda">
   <div class="notice">
@@ -449,8 +453,8 @@ footer {
     </div>
 
     <a class="btn"
-       href="mailto:dkmnprint@example.com?subject=DKMN%20PRINT%20-%20%C3%9Cr%C3%BCn%20talebi">
-      E-posta gönder ↗
+       href="teklif.html">
+       Teklif oluştur ↗
     </a>
   </div>
 </section>
@@ -701,10 +705,11 @@ window.addEventListener("storage", (event) => {
 
 /* Supabase verilerini yükle */
 yukleKategoriler();
-yukleUrunler();
 
 console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 </script>
 
+<script>document.body.dataset.collectionHome = "true";</script>
+<script src="collections.js"></script>
 </body>
 </html>
