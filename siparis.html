@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DKMN PRINT | Sipariş Bilgileri</title>
+<link rel="stylesheet" href="brand.css?v=3">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,Arial,sans-serif}
+a{color:#c3a8fa;text-decoration:none}
+header{border-bottom:1px solid #343b58;background:#11172a}
+.wrap{width:min(1100px,92%);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0}
+.brand{font-weight:900;letter-spacing:1.5px;color:#f6f3ff}.brand span{color:#c3a8fa}
+main{padding:38px 0 70px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:#c3a8fa;font-weight:800}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.045em;margin:10px 0}
+h2{font-size:23px;letter-spacing:-.025em;margin:0 0 14px}
+h3{margin:0 0 9px}
+.muted{color:#b7bed4}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.step{border:1px solid #343b58;border-radius:999px;padding:8px 14px;color:#b7bed4;font-size:13px;font-weight:700}
+.step.current{color:#e7d8ff;border-color:#9e7ad7;background:#2c2444}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:22px;align-items:start}
+.panel{background:linear-gradient(140deg,#191f36,#12182b);border:1px solid #343b58;border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 14px 36px #070a1733}
+fieldset{border:0;padding:0;margin:0 0 25px;min-width:0}
+legend{font-size:20px;font-weight:750;margin-bottom:14px;padding:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:650;color:#e0def0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #454b68;border-radius:10px;background:#0e1427;color:#f6f3ff;font:inherit}
+textarea{min-height:85px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #b494ef;outline-offset:2px}
+.check{display:flex;align-items:center;gap:9px;margin:10px 0 15px}
+.check input{width:auto;accent-color:#b494ef}
+button,.button{display:inline-block;border:0;border-radius:11px;padding:12px 17px;background:#c3a8fa;color:#111529;font:700 15px system-ui;cursor:pointer}
+button.secondary{background:#262d46;color:#eee7ff;border:1px solid #454b68}
+button:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #343b58}
+.total{font-size:21px;font-weight:800;color:#d8c3ff}
+.notice{border:1px solid #725632;background:#36291c;color:#ffdbac;border-radius:11px;padding:12px;margin:15px 0;font-size:14px}
+.detail{white-space:pre-wrap;overflow-wrap:anywhere;color:#d8d9e8}
+[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media print{header,.steps,.actions,.notice{display:none!important}body{background:white;color:black}.panel{background:white;border:1px solid #aaa;box-shadow:none}.muted,.detail,.total,h2,h3{color:black}.layout{display:block}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html">DKMN <span>PRINT</span></a><a href="sepet.html">← Sepete dön</a></nav></header>
+<main class="wrap">
+<div class="eyebrow">DKMN PRINT · ALIŞVERİŞ</div>
+<h1>Sipariş bilgileri</h1>
+<p class="muted">Teslimat ve fatura bilgilerinizi girerek ödeme özetini görüntüleyin.</p>
+<div class="notice">Sipariş sistemi henüz etkin değil. Bu ekrandaki bilgiler mağazaya gönderilmez.</div>
+<div class="steps" aria-label="Sipariş adımları"><span id="step1" class="step current">01 · Bilgiler</span><span id="step2" class="step">02 · Ödeme özeti</span></div>
+<div class="layout">
+<section class="panel">
+<form id="details">
+<fieldset>
+<legend>İletişim bilgileri</legend>
+<div class="fields">
+<div class="field"><label for="first">Ad</label><input id="first" autocomplete="given-name" required></div>
+<div class="field"><label for="last">Soyad</label><input id="last" autocomplete="family-name" required></div>
+<div class="field"><label for="email">E-posta</label><input id="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" autocomplete="tel" required></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Teslimat adresi</legend>
+<div class="fields">
+<div class="field"><label for="city">İl</label><input id="city" autocomplete="address-level1" required></div>
+<div class="field"><label for="district">İlçe</label><input id="district" autocomplete="address-level2" required></div>
+<div class="field"><label for="neighborhood">Mahalle</label><input id="neighborhood" required></div>
+<div class="field"><label for="zip">Posta kodu</label><input id="zip" autocomplete="postal-code"></div>
+<div class="field full"><label for="address">Açık adres</label><textarea id="address" autocomplete="street-address" required></textarea></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Fatura bilgileri</legend>
+<div class="field"><label for="invoiceType">Fatura türü</label><select id="invoiceType"><option value="individual">Bireysel</option><option value="company">Kurumsal</option></select></div>
+<div id="individualFields">
+<label class="check"><input type="checkbox" id="needIdentity"> Fatura için T.C. kimlik numarası gerekiyorsa ekle</label>
+<div class="field" id="identityField" hidden><label for="identity">T.C. kimlik numarası</label><input id="identity" inputmode="numeric" maxlength="11" pattern="[0-9]{11}"></div>
+</div>
+<div id="companyFields" hidden><div class="fields" style="margin-top:12px">
+<div class="field full"><label for="company">Firma unvanı</label><input id="company"></div>
+<div class="field"><label for="taxOffice">Vergi dairesi</label><input id="taxOffice"></div>
+<div class="field"><label for="taxNumber">Vergi numarası</label><input id="taxNumber" inputmode="numeric" maxlength="10"></div>
+</div></div>
+<label class="check"><input type="checkbox" id="same" checked> Fatura adresim teslimat adresimle aynı</label>
+<div id="invoiceFields" hidden class="fields">
+<div class="field"><label for="invoiceCity">İl</label><input id="invoiceCity"></div>
+<div class="field"><label for="invoiceDistrict">İlçe</label><input id="invoiceDistrict"></div>
+<div class="field full"><label for="invoiceAddress">Fatura açık adresi</label><textarea id="invoiceAddress"></textarea></div>
+</div>
+</fieldset>
+<div class="field"><label for="note">Sipariş notu (isteğe bağlı)</label><textarea id="note"></textarea></div>
+<div class="actions"><button type="submit" id="continue">Ödeme özetine geç →</button></div>
+</form>
+<section id="payment" hidden>
+<h2>Ödeme özeti</h2>
+<p class="muted">Ödeme yöntemi</p>
+<div class="line"><strong>Havale / EFT</strong><span>Beklemede</span></div>
+<div class="notice">Banka ve IBAN bilgileri henüz tanımlanmadı. Bu ekrandan ödeme alınmaz ve sipariş oluşturulmaz.</div>
+<h3>Alıcı ve teslimat</h3><p class="detail" id="deliverySummary"></p>
+<h3>Fatura bilgileri</h3><p class="detail" id="invoiceSummary"></p>
+<div class="actions"><button type="button" class="secondary" id="back">Bilgileri düzenle</button><button type="button" class="secondary" id="print">Özeti yazdır</button></div>
+</section>
+</section>
+<aside class="panel"><h2>Sepet özeti</h2><div id="items"></div><div class="line total"><span>Ara toplam</span><span id="subtotal">—</span></div><p class="muted">Kargo bedeli henüz belirlenmedi.</p></aside>
+</div>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const value = id => el(id).value.trim();
+const money = n => n.toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
+let cart = [];
+try { const saved=JSON.parse(localStorage.getItem("dkmn_sepet") || "[]"); if(Array.isArray(saved)) cart=saved; } catch {}
+let total=0;
+for(const p of cart) {
+  const price=Number(p.price), qty=Number(p.quantity);
+  if(!Number.isFinite(price)||price<0||!Number.isInteger(qty)||qty<1) continue;
+  const row=document.createElement("div"); row.className="line";
+  const name=document.createElement("span"); name.textContent=String(p.name || "Ürün")+" × "+qty;
+  const amount=document.createElement("strong"); amount.textContent=money(price*qty);
+  row.append(name,amount); el("items").append(row); total+=price*qty;
+}
+el("subtotal").textContent=money(total);
+if(!el("items").children.length){el("items").textContent="Sepetiniz boş.";el("continue").disabled=true;}
+function toggleFields(){
+  const company=el("invoiceType").value==="company";
+  el("companyFields").hidden=!company;
+  el("individualFields").hidden=company;
+  el("identityField").hidden=company || !el("needIdentity").checked;
+  el("identity").required=!company && el("needIdentity").checked;
+  el("identity").disabled=company || !el("needIdentity").checked;
+  for(const id of ["company","taxOffice","taxNumber"]) el(id).required=company;
+  const separate=!el("same").checked;
+  el("invoiceFields").hidden=!separate;
+  for(const id of ["invoiceCity","invoiceDistrict","invoiceAddress"]) el(id).required=separate;
+}
+el("needIdentity").addEventListener("change",toggleFields);
+el("invoiceType").addEventListener("change",toggleFields);
+el("same").addEventListener("change",toggleFields);
+toggleFields();
+function showStep(payment){
+  el("details").hidden=payment; el("payment").hidden=!payment;
+  el("step1").classList.toggle("current",!payment);el("step2").classList.toggle("current",payment);
+}
+el("details").addEventListener("submit",event=>{
+  event.preventDefault();
+  const address=[value("neighborhood"),value("address"),value("district"),value("city"),value("zip")].filter(Boolean).join(", ");
+  el("deliverySummary").textContent=value("first")+" "+value("last")+"\n"+value("email")+" · "+value("phone")+"\n"+address;
+  const invoiceAddress=el("same").checked?address:[value("invoiceAddress"),value("invoiceDistrict"),value("invoiceCity")].join(", ");
+  const who=el("invoiceType").value==="company"?[value("company"),value("taxOffice"),value("taxNumber")].join(" · "):value("first")+" "+value("last");
+  el("invoiceSummary").textContent=who+"\n"+invoiceAddress;
+  showStep(true);
+});
+el("back").addEventListener("click",()=>showStep(false));
+el("print").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>
