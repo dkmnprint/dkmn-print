@@ -334,7 +334,7 @@ footer {
   }
 }
 </style>
-<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="brand.css?v=3">
 </head>
 
 <body>
@@ -525,9 +525,9 @@ function urunleriGoster() {
 
     const stok = document.createElement("div");
     const stokMiktari = Number(urun.stock) || 0;
-    stok.className = stokMiktari > 0 ? "stock" : "stock out";
+    stok.className = stokMiktari === 0 ? "stock out" : stokMiktari <= 3 ? "stock low" : "stock";
     stok.textContent = stokMiktari > 0
-      ? `Stok: ${stokMiktari}`
+      ? stokMiktari === 1 ? "Son 1 adet" : stokMiktari <= 3 ? `Son ${stokMiktari} adet` : `Stok: ${stokMiktari}`
       : "Stokta yok";
 
     alt.append(fiyat, stok);
