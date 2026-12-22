@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DKMN PRINT ürün kataloğu. 3D baskı aksesuarlar, satranç takımları ve özel tasarımlar.">
+<title>Tüm Ürünler | DKMN PRINT</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg: #090F20;
+  --panel: #111B35;
+  --panel2: #172343;
+  --line: #29365A;
+  --text: #F4F2FF;
+  --muted: #A7AEC8;
+  --purple: #7545A6;
+  --purple-light: #A77BE0;
+  --purple-dark: #382052;
+  --success: #63D6A0;
+  --danger: #FF7777;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(117,69,166,.17), transparent 32%),
+    var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,15,32,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  min-height: 76px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--purple-light);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--purple-light);
+}
+
+.cart-link {
+  padding: 10px 15px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: var(--purple);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 22px 70px;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--purple-light);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 46px);
+}
+
+.page-description {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.search {
+  flex: 1;
+  min-width: 220px;
+  padding: 13px 15px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+
+.search:focus {
+  border-color: var(--purple-light);
+}
+
+.filter {
+  min-width: 190px;
+  padding: 13px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+
+.product-count {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product {
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--panel), #10172D);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  transition: .2s ease;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  object-fit: cover;
+  background: var(--panel2);
+}
+
+.no-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.product-body {
+  padding: 17px;
+}
+
+.product h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+
+.product-description {
+  min-height: 40px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.price {
+  color: var(--purple-light);
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.stock {
+  color: var(--success);
+  font-size: 12px;
+}
+
+.stock.out {
+  color: var(--danger);
+}
+
+.add-button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(110deg, var(--purple-dark), var(--purple));
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.add-button:hover {
+  filter: brightness(1.2);
+}
+
+.add-button:disabled {
+  background: #34394C;
+  color: #9BA1B5;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 950px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-body {
+    padding: 12px;
+  }
+
+  .product h3 {
+    font-size: 15px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 370px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">DKMN <span>PRINT</span></a>
+
+    <div class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="hesap.html">Hesabım</a>
+      <a href="sepet.html" class="cart-link">
+        🛒 Sepet <span class="cart-count" id="sepet-sayisi">0</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <div class="eyebrow">DKMN PRINT / KOLEKSİYON</div>
+    <h1>Tüm Ürünler</h1>
+    <p class="page-description">
+      Tasarımdan üretime, fikirlerin form kazandığı DKMN PRINT koleksiyonunu keşfet.
+    </p>
+  </section>
+
+  <div class="toolbar">
+    <input
+      type="search"
+      id="urun-arama"
+      class="search"
+      placeholder="Ürün ara..."
+      autocomplete="off"
+    >
+
+    <select id="kategori-filtre" class="filter">
+      <option value="">Tüm kategoriler</option>
+    </select>
+  </div>
+
+  <div class="product-count" id="urun-sayisi">Ürünler yükleniyor...</div>
+
+  <section class="products" id="urun-listesi">
+    <div class="message">Ürünler yükleniyor...</div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 DKMN PRINT — Fikirlerin form kazansın.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://gxdrgcsldneiazqknhgk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const urunListesi = document.getElementById("urun-listesi");
+const kategoriFiltre = document.getElementById("kategori-filtre");
+const aramaKutusu = document.getElementById("urun-arama");
+const urunSayisi = document.getElementById("urun-sayisi");
+
+let tumUrunler = [];
+
+function sepetiOku() {
+  try {
+    const sepet = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
+    return Array.isArray(sepet) ? sepet : [];
+  } catch {
+    return [];
+  }
+}
+
+function sepetSayisiniGuncelle() {
+  const sepet = sepetiOku();
+  const toplam = sepet.reduce(
+    (sonuc, urun) => sonuc + (Number(urun.quantity) || 0),
+    0
+  );
+
+  document.getElementById("sepet-sayisi").textContent = toplam;
+}
+
+function sepeteEkle(urun) {
+  if (Number(urun.stock) <= 0) return;
+
+  const sepet = sepetiOku();
+  const mevcut = sepet.find(item => String(item.id) === String(urun.id));
+
+  if (mevcut) {
+    if (Number(mevcut.quantity) >= Number(urun.stock)) {
+      alert("Bu ürünün mevcut stok miktarına ulaştınız.");
+      return;
+    }
+
+    mevcut.quantity += 1;
+  } else {
+    sepet.push({
+      id: urun.id,
+      name: urun.name,
+      price: Number(urun.price),
+      stock: Number(urun.stock),
+      quantity: 1
+    });
+  }
+
+  localStorage.setItem("dkmn_sepet", JSON.stringify(sepet));
+  sepetSayisiniGuncelle();
+
+  alert("Ürün sepetinize eklendi.");
+}
+
+function urunleriGoster() {
+  const arama = aramaKutusu.value.trim().toLocaleLowerCase("tr-TR");
+  const kategori = kategoriFiltre.value;
+
+  const filtrelenmis = tumUrunler.filter(urun => {
+    const isim = (urun.name || "").toLocaleLowerCase("tr-TR");
+    const aciklama = (urun.description || "").toLocaleLowerCase("tr-TR");
+
+    const aramayaUygun = isim.includes(arama) || aciklama.includes(arama);
+    const kategoriyeUygun =
+      !kategori || String(urun.category_id) === kategori;
+
+    return aramayaUygun && kategoriyeUygun;
+  });
+
+  urunSayisi.textContent = `${filtrelenmis.length} ürün listeleniyor`;
+
+  urunListesi.innerHTML = "";
+
+  if (filtrelenmis.length === 0) {
+    urunListesi.innerHTML = `
+      <div class="message">
+        Aradığınız kriterlere uygun ürün bulunamadı.
+      </div>
+    `;
+    return;
+  }
+
+  filtrelenmis.forEach(urun => {
+    const kart = document.createElement("article");
+    kart.className = "product";
+
+    if (urun.image_url) {
+      const resim = document.createElement("img");
+      resim.className = "product-image";
+      resim.src = urun.image_url;
+      resim.alt = urun.name || "DKMN PRINT ürünü";
+      resim.loading = "lazy";
+      resim.onerror = () => {
+        const alan = document.createElement("div");
+        alan.className = "no-image";
+        alan.textContent = "Görsel yüklenemedi";
+        resim.replaceWith(alan);
+      };
+      kart.appendChild(resim);
+    } else {
+      const alan = document.createElement("div");
+      alan.className = "no-image";
+      alan.textContent = "Ürün görseli";
+      kart.appendChild(alan);
+    }
+
+    const govde = document.createElement("div");
+    govde.className = "product-body";
+
+    const baslik = document.createElement("h3");
+    baslik.textContent = urun.name || "İsimsiz ürün";
+
+    const aciklama = document.createElement("p");
+    aciklama.className = "product-description";
+    aciklama.textContent = urun.description || "Ürün açıklaması bulunmuyor.";
+
+    const alt = document.createElement("div");
+    alt.className = "product-bottom";
+
+    const fiyat = document.createElement("div");
+    fiyat.className = "price";
+    fiyat.textContent = `${Number(urun.price).toLocaleString("tr-TR")} TL`;
+
+    const stok = document.createElement("div");
+    const stokMiktari = Number(urun.stock) || 0;
+    stok.className = stokMiktari > 0 ? "stock" : "stock out";
+    stok.textContent = stokMiktari > 0
+      ? `Stok: ${stokMiktari}`
+      : "Stokta yok";
+
+    alt.append(fiyat, stok);
+
+    const ekleButonu = document.createElement("button");
+    ekleButonu.className = "add-button";
+    ekleButonu.textContent = stokMiktari > 0
+      ? "Sepete Ekle"
+      : "Stokta Yok";
+    ekleButonu.disabled = stokMiktari <= 0;
+
+    ekleButonu.addEventListener("click", () => sepeteEkle(urun));
+
+    govde.append(baslik, aciklama, alt, ekleButonu);
+    kart.appendChild(govde);
+    urunListesi.appendChild(kart);
+  });
+}
+
+async function kategorileriYukle() {
+  const { data, error } = await supabaseClient
+    .from("Katagori")
+    .select("id, name")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    console.error("Kategori yükleme hatası:", error);
+    return;
+  }
+
+  (data || []).forEach(kategori => {
+    const option = document.createElement("option");
+    option.value = kategori.id;
+    option.textContent = kategori.name;
+    kategoriFiltre.appendChild(option);
+  });
+}
+
+async function urunleriYukle() {
+  urunListesi.innerHTML = `<div class="message">Ürünler yükleniyor...</div>`;
+
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id, name, description, price, stock, image_url, category_id, is_active, created_at")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Ürün yükleme hatası:", error);
+    urunListesi.innerHTML = `
+      <div class="message">
+        Ürünler şu anda yüklenemedi. Lütfen daha sonra tekrar deneyin.
+      </div>
+    `;
+    urunSayisi.textContent = "Ürünler yüklenemedi.";
+    return;
+  }
+
+  tumUrunler = data || [];
+  urunleriGoster();
+}
+
+aramaKutusu.addEventListener("input", urunleriGoster);
+kategoriFiltre.addEventListener("change", urunleriGoster);
+
+window.addEventListener("storage", event => {
+  if (event.key === "dkmn_sepet") {
+    sepetSayisiniGuncelle();
+  }
+});
+
+sepetSayisiniGuncelle();
+
+async function sayfayiBaslat() {
+  await kategorileriYukle();
+  await urunleriYukle();
+}
+
+sayfayiBaslat();
+</script>
+
+</body>
+</html>
