@@ -36,6 +36,9 @@
     body.append(make("div","collection-kicker",units == null ? "YENİ KOLEKSİYON" : "#" + (rank + 1) + " · " + units + " ADET SATILDI"),
       make("h3","",p.name || "Ürün"), make("p","",p.description || "DKMN PRINT özgün tasarımı."),
       make("div","collection-price",money(p.price)));
+    const stock = Number(p.stock);
+    const stockText = stock <= 0 ? "Stokta yok" : stock === 1 ? "Son 1 adet" : stock <= 3 ? "Son " + stock + " adet" : "Stokta";
+    body.append(make("div", "stock-note " + (stock <= 0 ? "empty" : stock <= 3 ? "low" : "available"), stockText));
     const button = make("button","collection-button", Number(p.stock) > 0 ? "Sepete ekle" : "Stokta yok");
     button.disabled = Number(p.stock) <= 0;
     button.addEventListener("click", () => addCart(p));
