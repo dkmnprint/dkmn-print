@@ -65,23 +65,30 @@ header {box-shadow:0 8px 30px #080a161f}
 .stock-note.empty {color:#d3b9c5;background:#482a3955;border:1px solid #75516655}
 .collection-body .stock-note {margin-top:9px}
 #kategori-listesi .photo {background:linear-gradient(145deg,#322747,#171d33)}
-.studio-page:has(#dashboard:not([hidden])) {display:block;padding:clamp(12px,3vw,40px)}
-.studio-page .login:has(#dashboard:not([hidden])) {
+body:has(#dashboard):has(#dashboard:not([hidden])) {display:block;padding:clamp(12px,3vw,40px)}
+body:has(#dashboard) .login:has(#dashboard:not([hidden])) {
   max-width:1180px!important;width:100%;margin:0 auto;padding:clamp(18px,3vw,40px);
   background:linear-gradient(145deg,#191f36,#111729);border-color:#383c59;
 }
-.studio-page #dashboard > h1 {font-size:clamp(28px,4vw,44px);letter-spacing:-.04em}
-.studio-page #dashboard h2 {letter-spacing:-.025em}
-.studio-page #dashboard > div:has(#totalProducts),.studio-page #dashboard > div:has(#totalCategories) {
+body:has(#dashboard) #dashboard > h1 {font-size:clamp(28px,4vw,44px);letter-spacing:-.04em}
+body:has(#dashboard) #dashboard h2 {letter-spacing:-.025em}
+body:has(#dashboard) #dashboard > div:has(#totalProducts),body:has(#dashboard) #dashboard > div:has(#totalCategories) {
   background:linear-gradient(130deg,#28233f,#151c31)!important;border:1px solid #4b406a!important;
   border-radius:16px!important;padding:20px!important;box-shadow:0 8px 24px #080a161f;
 }
-.studio-page #totalProducts,.studio-page #totalCategories {color:var(--lime);font-size:32px}
+body:has(#dashboard) #totalProducts,body:has(#dashboard) #totalCategories {color:var(--lime);font-size:32px}
 .studio-nav {display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .studio-nav a {color:#ddd0ff;text-decoration:none;border:1px solid #50456e;background:#29243e;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .studio-nav a:hover {background:#43345e}
-.studio-page #dashboard h2[id] {scroll-margin-top:20px}
-.studio-page #salesAnalytics {background:linear-gradient(145deg,#28233e,#161d32);border-color:#50456e}
-.studio-page #dashboard button {background:#a681e2;color:#101326}
-.studio-page #dashboard input,.studio-page #dashboard textarea,.studio-page #dashboard select {border-color:#45405e!important;border-radius:10px}
-@media(max-width:650px){.studio-nav a{padding:7px 10px;font-size:12px}.studio-page .login:has(#dashboard:not([hidden])){padding:16px}}
+body:has(#dashboard) #dashboard h2[id] {scroll-margin-top:20px}
+body:has(#dashboard) #salesAnalytics {background:linear-gradient(145deg,#28233e,#161d32);border-color:#50456e}
+body:has(#dashboard) #dashboard button {background:#a681e2;color:#101326}
+body:has(#dashboard) #dashboard input,body:has(#dashboard) #dashboard textarea,body:has(#dashboard) #dashboard select {border-color:#45405e!important;border-radius:10px}
+@media(max-width:650px){.studio-nav a{padding:7px 10px;font-size:12px}body:has(#dashboard) .login:has(#dashboard:not([hidden])){padding:16px}}
+
+/* Studio presentation */
+body:has(#dashboard) .login {border-radius:22px}
+body:has(#dashboard) .logo {color:#d4b8ff}
+body:has(#dashboard) #dashboard > h1 {color:#f3eaff}
+body:has(#dashboard) #dashboard .divider {background:linear-gradient(90deg,#7457a0,#343b58,transparent)}
+body:has(#dashboard) #dashboard > h2 {color:#ddcaff}
