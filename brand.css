@@ -26,6 +26,8 @@ header {border-color:var(--line)}
 .collection-status {grid-column:1/-1;padding:18px;border:1px solid var(--line);border-radius:12px}
 [hidden] {display:none!important}
 .mark {background:linear-gradient(135deg,#b494ef,#7545a6);color:#090f20}
+.orb {background:radial-gradient(circle at 30% 25%,#e1ceff,#9166c7 34%,#41346d 67%,#111827)}
+.visual {background:radial-gradient(ellipse at 55% 50%,#302650 0%,transparent 55%),linear-gradient(145deg,#18243a,#0d121c 65%)}
 #salesAnalytics {padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 #salesAnalytics p,#salesAnalytics li {line-height:1.7}
 #salesAnalytics label {display:block;margin:10px 0}
