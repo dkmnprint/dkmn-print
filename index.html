@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="DKMN PRINT — kişiye özel 3D baskı ürünleri, aksesuarlar ve tasarım çözümleri.">
 <title>DKMN PRINT | 3D Baskı & Tasarım</title>
+
 <style>
 :root {
   --bg:#090c12;
@@ -16,15 +18,23 @@
   --blue:#258bff;
   --purple:#985bff;
 }
+
 * { box-sizing:border-box; }
+
 body {
   margin:0;
   background:radial-gradient(ellipse at 80% 0%,#17223a 0,transparent 38%),var(--bg);
   color:var(--text);
   font:16px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif;
 }
+
 a { color:inherit; text-decoration:none; }
-.wrap { width:min(1160px,92%); margin:auto; }
+
+.wrap {
+  width:min(1160px,92%);
+  margin:auto;
+}
+
 header {
   height:78px;
   border-bottom:1px solid #ffffff12;
@@ -36,8 +46,21 @@ header {
   backdrop-filter:blur(14px);
   z-index:5;
 }
-.nav { display:flex; align-items:center; justify-content:space-between; }
-.brand { display:flex; gap:12px; align-items:center; font-weight:900; letter-spacing:1.5px; }
+
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
 .mark {
   width:38px;
   height:38px;
@@ -49,9 +72,48 @@ header {
   font-weight:1000;
   font-size:22px;
 }
-.links { display:flex; gap:26px; color:var(--muted); font-size:14px; }
+
+.links {
+  display:flex;
+  gap:26px;
+  color:var(--muted);
+  font-size:14px;
+}
+
 .links a:hover { color:var(--lime); }
-.cart { border:1px solid var(--line); padding:9px 14px; border-radius:12px; }
+
+.cart {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid var(--line);
+  padding:9px 14px;
+  border-radius:12px;
+  transition:.2s;
+}
+
+.cart:hover {
+  border-color:var(--lime);
+  color:var(--lime);
+}
+
+.cart-icon {
+  font-size:19px;
+}
+
+.cart-count {
+  min-width:22px;
+  height:22px;
+  padding:0 6px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  background:var(--lime);
+  color:#091018;
+  font-size:12px;
+  font-weight:900;
+}
+
 .hero {
   padding:94px 0 76px;
   display:grid;
@@ -59,6 +121,7 @@ header {
   gap:50px;
   align-items:center;
 }
+
 .eyebrow {
   color:var(--lime);
   font-size:12px;
@@ -66,20 +129,34 @@ header {
   letter-spacing:2.5px;
   text-transform:uppercase;
 }
+
 .hero h1 {
   font-size:clamp(42px,6vw,76px);
   line-height:1.02;
   letter-spacing:-3px;
   margin:18px 0;
 }
+
 .hero h1 span {
   background:linear-gradient(90deg,var(--lime),#8cc7ff 60%,#c5a2ff);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
-.hero p { color:var(--muted); max-width:570px; font-size:18px; }
-.actions { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+
+.hero p {
+  color:var(--muted);
+  max-width:570px;
+  font-size:18px;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  margin-top:28px;
+  flex-wrap:wrap;
+}
+
 .btn {
   display:inline-flex;
   padding:13px 19px;
@@ -90,7 +167,13 @@ header {
   border:0;
   cursor:pointer;
 }
-.btn.secondary { background:#ffffff08; color:var(--text); border:1px solid var(--line); }
+
+.btn.secondary {
+  background:#ffffff08;
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
 .visual {
   min-height:370px;
   border:1px solid #ffffff18;
@@ -101,6 +184,7 @@ header {
   display:grid;
   place-items:center;
 }
+
 .orb {
   width:220px;
   height:220px;
@@ -109,6 +193,7 @@ header {
   box-shadow:0 0 80px #258bff44,inset -25px -25px 55px #07101b;
   position:relative;
 }
+
 .orb:before {
   content:'';
   position:absolute;
@@ -117,6 +202,7 @@ header {
   border-radius:50%;
   transform:rotate(-28deg);
 }
+
 .orb:after {
   content:'';
   position:absolute;
@@ -125,6 +211,7 @@ header {
   border-radius:50%;
   transform:rotate(52deg);
 }
+
 .float {
   position:absolute;
   padding:10px 14px;
@@ -134,31 +221,81 @@ header {
   color:#dbe7f5;
   font-size:12px;
 }
+
 .f1 { top:45px; left:28px; }
 .f2 { right:25px; bottom:55px; }
+
 .section { padding:50px 0 80px; }
-.section-head { display:flex; justify-content:space-between; align-items:end; margin-bottom:25px; }
-.section h2 { font-size:32px; margin:6px 0; }
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:25px;
+}
+
+.section h2 {
+  font-size:32px;
+  margin:6px 0;
+}
+
 .muted { color:var(--muted); }
-.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
 .product {
   background:linear-gradient(160deg,#151e2b,#0e141e);
   border:1px solid var(--line);
   border-radius:18px;
   overflow:hidden;
 }
+
+.category-card {
+  display:block;
+  transition:transform .2s,border-color .2s;
+}
+
+.category-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--lime);
+}
+
 .photo {
   height:190px;
   display:grid;
   place-items:center;
   background:radial-gradient(circle,#26374d,#111722 70%);
   font-size:56px;
+  overflow:hidden;
 }
+
 .product-body { padding:18px; }
+
 .product h3 { margin:0 0 7px; }
-.product p { margin:0; color:var(--muted); font-size:14px; }
-.tag { display:inline-block; color:var(--lime); font-size:11px; letter-spacing:1px; margin-bottom:8px; }
-.price { font-weight:800; margin-top:15px; }
+
+.product p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.tag {
+  display:inline-block;
+  color:var(--lime);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.price {
+  font-weight:800;
+  margin-top:15px;
+}
+
 .notice {
   border:1px solid #b7f36b44;
   background:#b7f36b0b;
@@ -166,6 +303,7 @@ header {
   padding:18px;
   color:#cbd6e5;
 }
+
 .contact {
   display:flex;
   justify-content:space-between;
@@ -176,96 +314,90 @@ header {
   border-radius:20px;
   background:linear-gradient(110deg,#172238,#10151f);
 }
+
 footer {
   border-top:1px solid #ffffff14;
   padding:28px 0;
   color:var(--muted);
   font-size:13px;
 }
+
 @media(max-width:760px) {
   .links { display:none; }
-  .hero { grid-template-columns:1fr; padding-top:60px; }
+
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:60px;
+  }
+
   .visual { min-height:280px; }
+
   .grid { grid-template-columns:1fr; }
-  .section-head,.contact { align-items:flex-start; flex-direction:column; }
-}
-#sepet {
-  border-top: 1px solid var(--line);
-  margin-top: 30px;
-}
 
-#sepet-icerik {
-  display: grid;
-  gap: 12px;
-}
-
-.sepet-urun {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 18px;
-  background: #111722;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.sepet-urun button {
-  cursor: pointer;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #1c293b;
-  color: white;
-}
-
-.sepet-sil {
-  background: #51232a !important;
-}
-
-@media(max-width:760px) {
-  .sepet-urun {
-    flex-direction: column;
-    align-items: flex-start;
+  .section-head,
+  .contact {
+    align-items:flex-start;
+    flex-direction:column;
   }
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#">
+
+    <a class="brand" href="index.html">
       <span class="mark">D</span>
       <span>DKMN <span style="color:var(--lime)">PRINT</span></span>
     </a>
+
     <nav class="links">
-      <a href="#urunler">Ürünler</a>
+      <a href="#urunler">Kategoriler</a>
+      <a href="#urun-katalogu">Ürünler</a>
       <a href="#hakkimizda">Hakkımızda</a>
       <a href="#iletisim">İletişim</a>
     </nav>
-<a class="cart" href="sepet.html">
-    Sepet <span id="count">0</span>
-</a>
+
+    <a class="cart" href="sepet.html" aria-label="Alışveriş sepeti">
+      <span class="cart-icon">🛒</span>
+      <span>Sepet</span>
+      <span class="cart-count" id="count">0</span>
+    </a>
+
   </div>
 </header>
+
 <main>
+
 <section class="wrap hero">
   <div>
     <div class="eyebrow">Tasarım • Teknoloji • Üretim</div>
+
     <h1>Fikirlerin<br><span>form kazansın.</span></h1>
-    <p>Modern 3D baskı teknolojisiyle günlük yaşamına, çalışma alanına ve projelerine özel parçalar. Tasarımdan üretime, detaylarda fark yarat.</p>
+
+    <p>
+      Modern 3D baskı teknolojisiyle günlük yaşamına,
+      çalışma alanına ve projelerine özel parçalar.
+      Tasarımdan üretime, detaylarda fark yarat.
+    </p>
+
     <div class="actions">
-      <a class="btn" href="#urunler">Ürünleri keşfet ↗</a>
+      <a class="btn" href="#urun-katalogu">Ürünleri keşfet ↗</a>
       <a class="btn secondary" href="#iletisim">Özel üretim iste</a>
     </div>
   </div>
+
   <div class="visual">
     <div class="orb"></div>
     <div class="float f1">PRECISION 3D PRINT</div>
     <div class="float f2">MADE TO CREATE ✦</div>
   </div>
 </section>
+
 <section class="wrap section" id="urunler">
+
   <div class="section-head">
     <div>
       <div class="eyebrow">Seçili koleksiyon</div>
@@ -274,72 +406,14 @@ footer {
     </div>
   </div>
 
-<div class="grid" id="kategori-listesi">
-  <div class="muted">Kategoriler yükleniyor...</div>
-</div>
+  <div class="grid" id="kategori-listesi">
+    <div class="muted">Kategoriler yükleniyor...</div>
+  </div>
+
 </section>
-<section class="wrap section" id="sepet">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">ALIŞVERİŞ</div>
-      <h2>Alışveriş Sepetim</h2>
-      <div class="muted">Seçtiğin ürünleri buradan yönetebilirsin.</div>
-    </div>
-  </div>
 
-  <div id="sepet-icerik">
-    <p class="muted">Sepetin henüz boş.</p>
-  </div>
-
-  <div id="sepet-toplam" style="margin-top:20px;font-size:20px;font-weight:700;">
-    Toplam: 0 TL
-  </div>
-  <div id="siparis-formu" style="margin-top:30px;">
-  <h2>Sipariş Bilgileri</h2>
-  <p class="muted">Siparişini tamamlamak için bilgilerini doldur.</p>
-
-  <form id="orderForm">
-    <input
-      type="text"
-      id="customerName"
-      placeholder="Ad Soyad"
-      required
-    >
-
-    <input
-      type="tel"
-      id="customerPhone"
-      placeholder="Telefon"
-      required
-    >
-
-    <input
-      type="email"
-      id="customerEmail"
-      placeholder="E-posta (isteğe bağlı)"
-    >
-
-    <textarea
-      id="shippingAddress"
-      placeholder="Teslimat adresi"
-      required
-    ></textarea>
-
-    <textarea
-      id="customerNote"
-      placeholder="Sipariş notu (isteğe bağlı)"
-    ></textarea>
-
-    <button type="submit" class="btn">
-      SİPARİŞİ TAMAMLA
-    </button>
-  </form>
-
-  <p id="orderMessage" class="muted"></p>
-</div>
-</section>
-<!-- ÜRÜNLER BÖLÜMÜ -->
 <section class="wrap section" id="urun-katalogu">
+
   <div class="section-head">
     <div>
       <span class="eyebrow">DKMN PRINT KOLEKSİYONU</span>
@@ -351,25 +425,38 @@ footer {
   <div class="grid" id="urun-listesi">
     <div class="muted">Ürünler yükleniyor...</div>
   </div>
+
 </section>
 
 <section class="wrap section" id="hakkimizda">
   <div class="notice">
     <strong>DKMN PRINT hakkında</strong><br>
-    Amacımız; yaratıcı fikirleri ulaşılabilir, kaliteli ve özenli 3D baskı ürünlerine dönüştürmek. Ürün kataloğu ve sipariş seçenekleri hazırlık aşamasındadır.
+    Amacımız; yaratıcı fikirleri ulaşılabilir, kaliteli ve
+    özenli 3D baskı ürünlerine dönüştürmek.
+    Ürün kataloğu ve sipariş seçenekleri hazırlık aşamasındadır.
   </div>
 </section>
+
 <section class="wrap section" id="iletisim">
   <div class="contact">
     <div>
       <div class="eyebrow">Bir fikrin mi var?</div>
       <h2>Birlikte üretelim.</h2>
-      <div class="muted">Özel ölçü, kişiselleştirme veya ürün taleplerin için bizimle iletişime geç.</div>
+      <div class="muted">
+        Özel ölçü, kişiselleştirme veya ürün taleplerin için
+        bizimle iletişime geç.
+      </div>
     </div>
-    <a class="btn" href="mailto:dkmnprint@example.com?subject=DKMN%20PRINT%20-%20%C3%9Cr%C3%BCn%20talebi">E-posta gönder ↗</a>
+
+    <a class="btn"
+       href="mailto:dkmnprint@example.com?subject=DKMN%20PRINT%20-%20%C3%9Cr%C3%BCn%20talebi">
+      E-posta gönder ↗
+    </a>
   </div>
 </section>
+
 </main>
+
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <span>© 2026 DKMN PRINT. Tüm hakları saklıdır.</span>
@@ -377,27 +464,82 @@ footer {
   </div>
 </footer>
 
-<!-- SUPABASE BAĞLANTISI -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://gxdrgcsldneiazqknhgk.supabase.co";
-
-// Buraya mevcut publishable key değerini aynen koruyarak yaz.
 const SUPABASE_ANON_KEY = "sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
 const liste = document.getElementById("kategori-listesi");
+const urunListe = document.getElementById("urun-listesi");
+
+let sepet = [];
+
+try {
+  sepet = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
+
+  if (!Array.isArray(sepet)) {
+    sepet = [];
+  }
+} catch (error) {
+  sepet = [];
+}
+
+function sepetSayisiniGuncelle() {
+  const sayac = document.getElementById("count");
+
+  const toplamAdet = sepet.reduce(
+    (toplam, urun) => toplam + Number(urun.quantity || 0),
+    0
+  );
+
+  sayac.textContent = toplamAdet;
+}
+
+function sepetKaydet() {
+  localStorage.setItem("dkmn_sepet", JSON.stringify(sepet));
+  sepetSayisiniGuncelle();
+}
+
+function sepeteEkle(urun) {
+  const stok = Number(urun.stock);
+  const fiyat = Number(urun.price);
+
+  if (stok <= 0) {
+    alert("Bu ürün şu anda stokta yok.");
+    return;
+  }
+
+  const mevcut = sepet.find(u => u.id === urun.id);
+
+  if (mevcut) {
+    if (mevcut.quantity >= stok) {
+      alert("Stok sınırına ulaştınız.");
+      return;
+    }
+
+    mevcut.quantity++;
+  } else {
+    sepet.push({
+      id: urun.id,
+      name: urun.name,
+      price: fiyat,
+      stock: stok,
+      quantity: 1
+    });
+  }
+
+  sepetKaydet();
+  alert("Ürün sepetinize eklendi.");
+}
 
 async function yukleKategoriler() {
   try {
-    if (!window.supabase) {
-      throw new Error("Supabase kütüphanesi yüklenemedi.");
-    }
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY
-    );
-
     const { data, error } = await supabaseClient
       .from("Katagori")
       .select("id, name, description, sort_order")
@@ -406,21 +548,18 @@ async function yukleKategoriler() {
 
     if (error) throw error;
 
-    console.log("DKMN PRINT bağlantısı başarılı!", data);
-
     liste.replaceChildren();
 
     if (!data || data.length === 0) {
       liste.textContent = "Henüz aktif kategori bulunmuyor.";
-      liste.className = "muted";
       return;
     }
 
-    liste.className = "grid";
-
     data.forEach((kategori, index) => {
-      const kart = document.createElement("article");
-      kart.className = "product";
+      const kart = document.createElement("a");
+
+      kart.className = "product category-card";
+      kart.href = "kategori.html?id=" + encodeURIComponent(kategori.id);
 
       const foto = document.createElement("div");
       foto.className = "photo";
@@ -452,131 +591,12 @@ async function yukleKategoriler() {
 
   } catch (error) {
     console.error("Kategori yükleme hatası:", error);
-    liste.className = "muted";
-    liste.textContent =
-      "Kategoriler yüklenemedi. Bağlantıyı kontrol edin.";
+    liste.textContent = "Kategoriler yüklenemedi. Bağlantıyı kontrol edin.";
   }
 }
-
-const urunListe = document.getElementById("urun-listesi");
-  
-let sepet = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
-
-function sepetKaydet() {
-  localStorage.setItem("dkmn_sepet", JSON.stringify(sepet));
-  sepetGuncelle();
-}
-
-function sepetGuncelle() {
-  const alan = document.getElementById("sepet-icerik");
-  const toplamAlan = document.getElementById("sepet-toplam");
-  const sayac = document.getElementById("count");
-
-  alan.replaceChildren();
-
-  const toplamAdet = sepet.reduce((t, u) => t + u.quantity, 0);
-  const toplamFiyat = sepet.reduce(
-    (t, u) => t + u.price * u.quantity, 0
-  );
-
-  sayac.textContent = toplamAdet;
-
-  if (sepet.length === 0) {
-    alan.textContent = "Sepetin henüz boş.";
-  }
-
-  sepet.forEach(urun => {
-    const kart = document.createElement("div");
-    kart.className = "sepet-urun";
-
-    const bilgi = document.createElement("div");
-    const isim = document.createElement("strong");
-    isim.textContent = urun.name;
-
-    const fiyat = document.createElement("p");
-    fiyat.textContent =
-      (urun.price * urun.quantity).toLocaleString("tr-TR") + " TL";
-
-    bilgi.append(isim, fiyat);
-
-    const kontroller = document.createElement("div");
-
-    const azalt = document.createElement("button");
-    azalt.textContent = "−";
-    azalt.onclick = () => {
-      urun.quantity--;
-      if (urun.quantity <= 0) {
-        sepet = sepet.filter(u => u.id !== urun.id);
-      }
-      sepetKaydet();
-    };
-
-    const adet = document.createElement("span");
-    adet.textContent = " " + urun.quantity + " ";
-
-    const artir = document.createElement("button");
-    artir.textContent = "+";
-    artir.disabled = urun.quantity >= urun.stock;
-    artir.onclick = () => {
-      if (urun.quantity < urun.stock) {
-        urun.quantity++;
-        sepetKaydet();
-      }
-    };
-
-    const sil = document.createElement("button");
-    sil.textContent = "Sil";
-    sil.className = "sepet-sil";
-    sil.style.marginLeft = "8px";
-    sil.onclick = () => {
-      sepet = sepet.filter(u => u.id !== urun.id);
-      sepetKaydet();
-    };
-
-    kontroller.append(azalt, adet, artir, sil);
-    kart.append(bilgi, kontroller);
-    alan.appendChild(kart);
-  });
-
-  toplamAlan.textContent =
-    "Toplam: " + toplamFiyat.toLocaleString("tr-TR") + " TL";
-}
-
-function sepeteEkle(urun) {
-  if (urun.stock <= 0) {
-    alert("Bu ürün şu anda stokta yok.");
-    return;
-  }
-
-  const mevcut = sepet.find(u => u.id === urun.id);
-
-  if (mevcut) {
-    if (mevcut.quantity >= urun.stock) {
-      alert("Stok sınırına ulaştınız.");
-      return;
-    }
-    mevcut.quantity++;
-  } else {
-    sepet.push({
-      id: urun.id,
-      name: urun.name,
-      price: Number(urun.price),
-      stock: Number(urun.stock),
-      quantity: 1
-    });
-  }
-
-  sepetKaydet();
-}
-
 
 async function yukleUrunler() {
   try {
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY
-    );
-
     const { data, error } = await supabaseClient
       .from("products")
       .select("id, name, description, price, stock, image_url")
@@ -594,7 +614,7 @@ async function yukleUrunler() {
 
     data.forEach((urun, index) => {
       const kart = document.createElement("article");
-  kart.className = "product";
+      kart.className = "product";
 
       const foto = document.createElement("div");
       foto.className = "photo";
@@ -603,6 +623,7 @@ async function yukleUrunler() {
         const img = document.createElement("img");
         img.src = urun.image_url;
         img.alt = urun.name;
+        img.loading = "lazy";
         img.style.width = "100%";
         img.style.height = "100%";
         img.style.objectFit = "cover";
@@ -632,19 +653,21 @@ async function yukleUrunler() {
         style: "currency",
         currency: "TRY"
       });
-    const ekleButonu = document.createElement("button");
-ekleButonu.className = "btn";
-ekleButonu.textContent = "SEPETE EKLE";
-ekleButonu.style.marginTop = "15px";
 
-ekleButonu.onclick = () => {
-  sepeteEkle(urun);
-};
+      const ekleButonu = document.createElement("button");
+      ekleButonu.className = "btn";
+      ekleButonu.textContent = "SEPETE EKLE";
+      ekleButonu.style.marginTop = "15px";
 
-if (Number(urun.stock) <= 0) {
-  ekleButonu.disabled = true;
-  ekleButonu.textContent = "STOKTA YOK";
-}
+      ekleButonu.onclick = () => {
+        sepeteEkle(urun);
+      };
+
+      if (Number(urun.stock) <= 0) {
+        ekleButonu.disabled = true;
+        ekleButonu.textContent = "STOKTA YOK";
+      }
+
       govde.append(etiket, baslik, aciklama, fiyat, ekleButonu);
       kart.append(foto, govde);
       urunListe.appendChild(kart);
@@ -656,35 +679,32 @@ if (Number(urun.stock) <= 0) {
   }
 }
 
+/* Sayfa ilk açıldığında sepet sayısını göster */
+sepetSayisiniGuncelle();
+
+/* Diğer sekmelerde sepet değişirse sayacı yenile */
+window.addEventListener("storage", (event) => {
+  if (event.key === "dkmn_sepet") {
+    try {
+      sepet = JSON.parse(event.newValue || "[]");
+
+      if (!Array.isArray(sepet)) {
+        sepet = [];
+      }
+    } catch (error) {
+      sepet = [];
+    }
+
+    sepetSayisiniGuncelle();
+  }
+});
+
+/* Supabase verilerini yükle */
 yukleKategoriler();
 yukleUrunler();
-sepetGuncelle();
-const orderForm = document.getElementById("orderForm");
 
-orderForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  if (sepet.length === 0) {
-    alert("Sepetiniz boş!");
-    return;
-  }
-
-  const adSoyad = document.getElementById("customerName").value;
-  const telefon = document.getElementById("customerPhone").value;
-  const email = document.getElementById("customerEmail").value;
-  const adres = document.getElementById("shippingAddress").value;
-  const not = document.getElementById("customerNote").value;
-
-  console.log("Sipariş bilgileri:", {
-    adSoyad,
-    telefon,
-    email,
-    adres,
-    not,
-    sepet
-  });
-});
 console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 </script>
+
 </body>
 </html>
