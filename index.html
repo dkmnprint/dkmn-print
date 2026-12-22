@@ -294,6 +294,49 @@ footer {
   <div id="sepet-toplam" style="margin-top:20px;font-size:20px;font-weight:700;">
     Toplam: 0 TL
   </div>
+  <div id="siparis-formu" style="margin-top:30px;">
+  <h2>Sipariş Bilgileri</h2>
+  <p class="muted">Siparişini tamamlamak için bilgilerini doldur.</p>
+
+  <form id="orderForm">
+    <input
+      type="text"
+      id="customerName"
+      placeholder="Ad Soyad"
+      required
+    >
+
+    <input
+      type="tel"
+      id="customerPhone"
+      placeholder="Telefon"
+      required
+    >
+
+    <input
+      type="email"
+      id="customerEmail"
+      placeholder="E-posta (isteğe bağlı)"
+    >
+
+    <textarea
+      id="shippingAddress"
+      placeholder="Teslimat adresi"
+      required
+    ></textarea>
+
+    <textarea
+      id="customerNote"
+      placeholder="Sipariş notu (isteğe bağlı)"
+    ></textarea>
+
+    <button type="submit" class="btn">
+      SİPARİŞİ TAMAMLA
+    </button>
+  </form>
+
+  <p id="orderMessage" class="muted"></p>
+</div>
 </section>
 <!-- ÜRÜNLER BÖLÜMÜ -->
 <section class="wrap section" id="urun-katalogu">
@@ -589,20 +632,7 @@ async function yukleUrunler() {
         style: "currency",
         currency: "TRY"
       });
-      const ekleButonu = document.createElement("button");
-ekleButonu.className = "btn";
-ekleButonu.textContent = "SEPETE EKLE";
-ekleButonu.style.marginTop = "15px";
-
-ekleButonu.onclick = () => {
-  sepeteEkle(urun);
-};
-
-if (Number(urun.stock) <= 0) {
-  ekleButonu.disabled = true;
-  ekleButonu.textContent = "STOKTA YOK";
-}
-const ekleButonu = document.createElement("button");
+    const ekleButonu = document.createElement("button");
 ekleButonu.className = "btn";
 ekleButonu.textContent = "SEPETE EKLE";
 ekleButonu.style.marginTop = "15px";
@@ -629,7 +659,31 @@ if (Number(urun.stock) <= 0) {
 yukleKategoriler();
 yukleUrunler();
 sepetGuncelle();
+const orderForm = document.getElementById("orderForm");
 
+orderForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (sepet.length === 0) {
+    alert("Sepetiniz boş!");
+    return;
+  }
+
+  const adSoyad = document.getElementById("customerName").value;
+  const telefon = document.getElementById("customerPhone").value;
+  const email = document.getElementById("customerEmail").value;
+  const adres = document.getElementById("shippingAddress").value;
+  const not = document.getElementById("customerNote").value;
+
+  console.log("Sipariş bilgileri:", {
+    adSoyad,
+    telefon,
+    email,
+    adres,
+    not,
+    sepet
+  });
+});
 console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 </script>
 </body>
