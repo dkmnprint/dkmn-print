@@ -339,6 +339,13 @@ footer {
 <script src="compare.js?v=1"></script>
 <link rel="stylesheet" href="storefront.css?v=1">
 <script src="storefront.js?v=1" defer></script>
+<style>
+.shop-page .shop-empty{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,3vw,32px);padding:clamp(18px,3vw,32px);border:1px solid #473956;border-radius:19px;background:linear-gradient(120deg,#231c33,#151523)}
+.shop-empty-art{width:clamp(100px,20vw,210px);aspect-ratio:16/9;flex:none;border-radius:12px;background:#211b34 url("category-tiles.svg") center / contain no-repeat}
+.shop-empty h2{font-size:clamp(21px,3vw,30px);letter-spacing:-.035em;margin:0 0 5px;color:#f1e7ff}.shop-empty p{margin:0 0 12px;color:#bdb2ce;max-width:580px}
+.shop-empty-action{display:inline-block;background:#302340;color:#e3ccff;border:1px solid #654b82;border-radius:10px;padding:9px 13px;font:700 14px system-ui;cursor:pointer}
+@media(max-width:480px){.shop-page .shop-empty{align-items:flex-start;flex-direction:column}.shop-empty-art{width:100px}}
+</style>
 </head>
 
 <body class="shop-page">
@@ -484,11 +491,17 @@ function urunleriGoster() {
   urunListesi.innerHTML = "";
 
   if (filtrelenmis.length === 0) {
-    urunListesi.innerHTML = `
-      <div class="message">
-        Aradığınız kriterlere uygun ürün bulunamadı.
-      </div>
-    `;
+    const empty=document.createElement("div");
+    empty.className="shop-empty";
+    const art=document.createElement("div");art.className="shop-empty-art";art.setAttribute("aria-hidden","true");
+    const copy=document.createElement("div"),heading=document.createElement("h2"),desc=document.createElement("p");
+    const noProducts=tumUrunler.length===0;
+    heading.textContent=noProducts?"Koleksiyon henüz hazır değil":"Sonuç bulunamadı";
+    desc.textContent=noProducts?"Yeni tasarımlar yayımlandığında burada görünecek. Özel bir 3D baskı için talep oluşturabilirsiniz.":"Aramanızı veya kategori seçiminizi değiştirerek tekrar deneyin.";
+    const action=document.createElement(noProducts?"a":"button");action.className="shop-empty-action";
+    if(noProducts){action.href="teklif.html";action.textContent="Özel üretim iste →";}
+    else{action.type="button";action.textContent="Filtreleri temizle";action.onclick=()=>{aramaKutusu.value="";kategoriFiltre.value="";document.getElementById("urun-siralama").value="default";urunleriGoster();aramaKutusu.focus();};}
+    copy.append(heading,desc,action);empty.append(art,copy);urunListesi.append(empty);
     return;
   }
 
