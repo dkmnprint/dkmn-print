@@ -32,3 +32,14 @@ body:has(#dashboard:not([hidden])) .login > .footer{color:#88839e;border-top:1px
 .studio-workspace-nav a[aria-current=location]{background:#342846;color:#ebd9ff;border-color:#5b4772}
 .login-center-link{display:inline-block;margin-top:12px;text-decoration:none}
 body:has(#dashboard:not([hidden])) .login-center-link{display:none}
+
+/* Midnight navy surfaces with violet accents */
+body:has(#dashboard){background:radial-gradient(ellipse at 12% 0,#183452 0,transparent 40%),#071326}
+body:has(#dashboard) .login:has(#dashboard:not([hidden])){background:linear-gradient(145deg,#102641,#0b1b32);border-color:#2d4665}
+.studio-page-heading{background:radial-gradient(ellipse at 90% 0,#353060 0,transparent 45%),linear-gradient(115deg,#183452,#11243f);border-color:#3a5274}
+.studio-workspace-nav{background:#0d2038f5;border-color:#2d4665}
+#dashboard .studio-metrics > div{background:linear-gradient(135deg,#193251,#10243e)!important;border-color:#345173!important}
+#dashboard #salesAnalytics,#dashboard .production-tools{background:linear-gradient(145deg,#142d4b,#0e2038)!important;border-color:#304b6b!important}
+#dashboard .production-tools details,#dashboard #orderArea > div,#dashboard #categoryArea > div,#dashboard #productArea > div{background:#10233c!important;border-color:#304968!important}
+#dashboard input:not([type=checkbox]),#dashboard textarea,#dashboard select{background:#0b1c33;border-color:#365374!important}
+.studio-workspace-nav a[aria-current=location],.studio-back{background:#25365a;border-color:#4a527f;color:#e6d7ff}

@@ -20,24 +20,28 @@
 @media(max-width:720px){.quote-layout{grid-template-columns:1fr}.quote-form{padding:16px}}
 </style>
 <link rel="stylesheet" href="storefront.css?v=1">
-<script src="storefront.js?v=1" defer></script>
+<link rel="stylesheet" href="storefront-navigation.css?v=1">
+<script src="storefront.js?v=2" defer></script>
 </head>
 <body class="shop-page">
-<header class="shop-header"><div class="shop-header-inner">
-<a class="shop-logo" href="index.html" aria-label="DKMN PRINT ana sayfa"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a>
-<nav class="shop-nav-links" id="shopNav" aria-label="Mağaza menüsü">
-<a href="urunler.html">Ürünler</a>
-<a href="kategori-listesi.html">Kategoriler</a>
-<a href="teklif.html" aria-current="page">Özel üretim</a>
-<a href="hakkimizda.html">Hakkımızda</a>
-<a class="shop-mobile-link" href="hesap.html">Hesabım</a><a class="shop-mobile-link" href="favoriler.html">Favorilerim</a>
-</nav>
-<button class="shop-menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="shopNav" aria-expanded="false"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div class="shop-actions"><a class="shop-action" href="favoriler.html" aria-label="Favorilerim" title="Favorilerim"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.3-8.8 10.6-8.8 10.6S3.2 12.9 3.2 8.6c0-4.5 5.8-6.3 8.8-2.4 3-3.9 8.8-2.1 8.8 2.4z"/></svg></a>
-<a class="shop-action" href="hesap.html" aria-label="Hesabım" title="Hesabım"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></a>
-<a class="shop-cart" href="sepet.html" aria-label="Alışveriş sepeti"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6M9 20h.01M17 20h.01"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span class="cart-label">Sepet</span><span class="shop-cart-count" data-cart-count>0</span></a></div>
+<a class="shop-skip" href="#shop-main">İçeriğe geç</a>
+<aside class="shop-sidebar" id="shopSidebar" aria-label="Mağaza menüsü">
+<div class="shop-side-brand"><a class="shop-logo" href="index.html" aria-label="DKMN PRINT ana sayfa"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT<small>3D TASARIM</small></span></a>
+<button class="shop-sidebar-close" type="button" aria-label="Menüyü kapat"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<nav class="shop-side-links" aria-label="Mağaza bölümleri"><div class="shop-side-group"><div class="shop-side-label">Keşfet</div><a class="shop-side-link" href="index.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg><span>Ana sayfa</span></a><a class="shop-side-link" href="urunler.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg><span>Ürünler</span></a><a class="shop-side-link" href="kategori-listesi.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Kategoriler</span></a><a class="shop-side-link" href="teklif.html" aria-current="page"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg><span>Özel üretim</span><span class="shop-active-dot" aria-hidden="true"></span></a><a class="shop-side-link" href="onizleme.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>3D önizleme</span></a><a class="shop-side-link" href="fiyat-tahmini.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg><span>Fiyat tahmini</span></a></div>
+<div class="shop-side-group"><div class="shop-side-label">Alışverişim</div><a class="shop-side-link" href="favoriler.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.3-8.8 10.6-8.8 10.6S3.2 12.9 3.2 8.6c0-4.5 5.8-6.3 8.8-2.4 3-3.9 8.8-2.1 8.8 2.4z"/></svg><span>Favorilerim</span></a><a class="shop-side-link" href="karsilastir.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3M20 17H5l3 3M19 7l-3 3M5 17l3-3"/></svg><span>Karşılaştır</span></a></div>
+<div class="shop-side-group"><div class="shop-side-label">DKMN PRINT</div><a class="shop-side-link" href="hakkimizda.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Hakkımızda</span></a><a class="shop-side-link" href="iletisim.html"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>İletişim</span></a></div></nav>
+<div class="shop-side-foot"><span class="shop-side-foot-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><span>3D baskı<br><small>Tasarım · Üretim</small></span></div>
+</aside>
+<button class="shop-sidebar-backdrop" type="button" tabindex="-1" aria-label="Menüyü kapat" hidden></button>
+<header class="shop-header"><div class="shop-topbar-inner">
+<button class="shop-drawer-toggle" type="button" aria-label="Menüyü aç" aria-controls="shopSidebar" aria-expanded="false"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="shop-mobile-brand" href="index.html">DKMN PRINT</a>
+<div class="shop-breadcrumb"><a href="index.html">Mağaza</a><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>Özel üretim</span></div>
+<div class="shop-actions"><a class="shop-action" href="hesap.html" aria-label="Hesabım" title="Hesabım"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></a>
+<a class="shop-cart" href="sepet.html" aria-label="Alışveriş sepeti"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span class="cart-label">Sepet</span><span class="shop-cart-count" data-cart-count>0</span></a></div>
 </div></header>
-<main class="collection-wrap collection-section quote-layout">
+<main class="collection-wrap collection-section quote-layout" id="shop-main">
 <section><div class="collection-kicker">DKMN PRINT / ÖZEL ÜRETİM</div><h1>Fikrini üretime dönüştür.</h1>
 <p class="collection-muted">Tek bir prototipten seri üretime kadar projenin ayrıntılarını paylaş. Fiyat ve üretim süresi talebin incelendikten sonra belirlenir.</p><div class="quote-guide"><h2>Üretim araçları</h2><p><a href="onizleme.html">STL modelini önizle →</a></p><p><a href="fiyat-tahmini.html">Özel üretim fiyatını tahmin et →</a></p></div><div class="quote-guide"><h2>Üretim süreci</h2><ol><li>Proje bilgilerini ve ölçüleri gir.</li><li>Malzeme ve yüzey tercihini belirt.</li><li>Teklif özetini indir veya paylaş.</li></ol></div></section>
 <form id="quoteForm" class="quote-form">

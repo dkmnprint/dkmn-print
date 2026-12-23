@@ -29,3 +29,14 @@ footer{display:flex;justify-content:space-between;gap:8px;margin-top:34px;paddin
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .brand-mark{flex:none}.brand strong{white-space:nowrap}
 @media(max-width:1050px) and (min-width:721px){.brand strong{font-size:14px;letter-spacing:.035em}.brand{gap:9px}}
+
+/* Midnight navy surfaces with violet accents */
+:root{--bg:#071326;--panel:#112641;--line:#2b4565;--muted:#adbed5;--accent:#c3a6ff}
+body{background:radial-gradient(ellipse at 80% 0,#1b3152 0,transparent 43%),#071326}
+.sidebar{background:linear-gradient(180deg,#10233e,#0a192e);border-color:#294463}
+.side-bottom,.topbar,footer{border-color:#294463}
+.nav-item:hover,.nav-item.active{background:linear-gradient(110deg,#302c59,#1a3152);color:#efe7ff;border-color:#4c5080}
+.hero{background:radial-gradient(ellipse at 83% 42%,#373064 0,transparent 43%),linear-gradient(115deg,#15304f,#10233f 72%);border-color:#3a5075}
+.tool-card{background:linear-gradient(145deg,#152d4b,#0e2039);border-color:#2d4869}
+.tool-card:hover{border-color:#6c6298}.tool-icon,.pin:hover,.pin[aria-pressed=true]{background:#25375a;border-color:#45557e;color:#d3b9ff}
+.search,.count{background:#10233d;border-color:#2d4869}.tool-tag,.eyebrow,.side-label{color:#a9bcd9}
