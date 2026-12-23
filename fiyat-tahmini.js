@@ -14,7 +14,8 @@ function calculate(){
 }
 async function init(){
  const {data,error}=await client.from("storefront_settings").select("estimate_enabled,estimate_price_per_gram,estimate_price_per_hour,estimate_setup_fee").eq("id",1).maybeSingle();
- if(error||!data)throw Error();
+ if(error){el("state").textContent="Tahmin ayarları şu anda alınamıyor ("+String(error.code||"veri") +").";return;}
+ if(!data){el("state").textContent="Tahmin ayarları henüz bulunmuyor.";return;}
  const vals=[data.estimate_price_per_gram,data.estimate_price_per_hour,data.estimate_setup_fee];
  if(!data.estimate_enabled||vals.some(v=>v==null||!Number.isFinite(Number(v))||Number(v)<0)){
   el("state").textContent="Fiyat tahmini henüz etkin değil. Özel üretim talebi bağlantısından teklif isteyebilirsiniz.";return;
