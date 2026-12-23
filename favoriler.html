@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Favorilerim | DKMN PRINT</title><link rel="stylesheet" href="brand.css?v=4">
+<style>body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#0b1020;color:#f6f3ff} .fav-wrap{width:min(1160px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid #343b58}header .fav-wrap{display:flex;justify-content:space-between;gap:12px;align-items:center}a{color:#c3a8fa;text-decoration:none}.fav-brand{font-weight:900;letter-spacing:1px;color:#f6f3ff}main{padding:42px 0 70px}h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.04em;margin:8px 0}.fav-kicker{color:#c3a8fa;font-size:12px;letter-spacing:.16em;font-weight:800}.fav-muted{color:#b7bed4}.collection-grid{margin-top:25px}</style>
+<script src="favorites.js?v=1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body><header><div class="fav-wrap"><a class="fav-brand" href="index.html">DKMN PRINT</a><a href="urunler.html">← Ürünlere dön</a></div></header>
+<main class="fav-wrap"><div class="fav-kicker">KOLEKSİYONUM</div><h1>Favorilerim</h1><p class="fav-muted">Beğendiğiniz ürünler bu tarayıcıda saklanır.</p><div id="favStatus" role="status"></div><div id="favGrid" class="collection-grid"></div></main>
+<script>
+const client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");
+const grid=document.getElementById("favGrid"),status=document.getElementById("favStatus");
+let generation=0;
+function node(tag,cls,txt){const e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+async function render(){
+ const current=++generation, ids=window.dkmnFavorites.read().filter(x=>/^\d+$/.test(x));
+ grid.replaceChildren();
+ if(!ids.length){status.textContent="Henüz favori ürününüz yok. Ürünler sayfasından ekleyebilirsiniz.";return;}
+ status.textContent="Favoriler yükleniyor…";
+ const {data,error}=await client.from("products").select("id,name,price,stock,image_url").eq("is_active",true).in("id",ids);
+ if(current!==generation)return;
+ if(error){status.textContent="Favoriler yüklenemedi. Sayfayı yenileyin.";return;}
+ status.textContent=(data||[]).length?"":"Favori ürünler artık satışta olmayabilir.";
+ for(const p of data||[]){
+  const card=node("article","collection-card");
+  if(p.image_url){const img=node("img","collection-image");img.src=p.image_url;img.alt=p.name||"Ürün";img.loading="lazy";card.append(img);}
+  const body=node("div","collection-body");body.append(node("h3","",p.name||"Ürün"),node("div","collection-price",Number(p.price).toLocaleString("tr-TR",{style:"currency",currency:"TRY"})));
+  const remove=node("button","favorite-button","♥ Favorilerden çıkar");remove.type="button";remove.onclick=()=>window.dkmnFavorites.toggle(p.id);body.append(remove);
+  const link=node("a","collection-more","Ürün kataloğuna git →");link.href="urunler.html";body.append(link);card.append(body);grid.append(card);
+ }
+}
+window.addEventListener("dkmn-favorites",render);window.addEventListener("storage",render);render();
+</script></body></html>
