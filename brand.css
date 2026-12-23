@@ -106,3 +106,12 @@ body:has(#dashboard) #dashboard > h2 {color:#ddcaff}
   body:has(.hero) .hero .actions .btn{justify-content:center}
   .toolbar .filter,.toolbar .search{min-width:0;max-width:100%}
 }
+
+
+/* Product artwork shown while a product photograph is unavailable. */
+.no-image.no-image,.collection-placeholder.collection-placeholder,.short-placeholder {
+  background: #171c30 url("product-placeholder.svg") center / cover no-repeat;
+  color: transparent;
+  font-size: 0;
+}
+.short-placeholder { min-height: 180px; }
