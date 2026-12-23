@@ -1,0 +1,21 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shorts Taslağı | DKMN Studio</title><link rel="stylesheet" href="brand.css?v=5"><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,sans-serif}.wrap{width:min(960px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid #343b58}nav,.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#c3a8fa;text-decoration:none}main{padding:35px 0 70px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:5px 0}.muted{color:#b7bed4}.panel{padding:20px;border:1px solid #343b58;border-radius:16px;background:linear-gradient(140deg,#191f36,#12182b);margin:18px 0}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:block;font-weight:650;font-size:14px;margin:12px 0}input{display:block;width:100%;margin-top:6px;padding:10px;background:#0e1427;color:#f6f3ff;border:1px solid #454b68;border-radius:9px;font:inherit}video{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#101628;border-radius:12px}button{background:#302543;color:#e6d6ff;border:1px solid #604c7e;border-radius:9px;padding:10px 14px;font:700 14px system-ui;cursor:pointer}.notice{color:#ffdbac;background:#36291c;border:1px solid #725632;border-radius:10px;padding:12px;font-size:14px}.actions{justify-content:flex-start}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+</style></head><body><header><nav class="wrap"><a href="studio.html">← Studio</a><a href="index.html">Mağazayı aç ↗</a></nav></header>
+<main class="wrap"><div class="muted">DKMN STUDIO · İÇERİK TASLAĞI</div><h1>Shorts hazırlama</h1><p class="notice">Bu ekran videoyu cihazında önizler. Dosyayı sunucuya yüklemez ve ana sayfada yayımlamaz.</p>
+<div class="layout"><section class="panel"><h2>Video önizleme</h2><label>Video dosyası<input id="file" type="file" accept="video/*"></label><video id="preview" controls playsinline hidden></video><p id="fileInfo" class="muted" role="status">Henüz video seçilmedi.</p></section>
+<section class="panel"><h2>Kart bilgileri</h2><form id="draft"><label>Başlık<input id="title" required maxlength="120" placeholder="Ürün adı"></label><label>Ürün ID (isteğe bağlı)<input id="product" type="number" min="1" step="1"></label><label>Yayınlanmış video bağlantısı (varsa)<input id="url" placeholder="videos/urun.mp4 veya video bağlantısı"></label><label>Kapak bağlantısı (isteğe bağlı)<input id="poster" placeholder="Görsel bağlantısı"></label><div class="actions"><button type="submit">Taslak JSON indir</button></div><p id="status" class="muted" role="status"></p></form></section></div></main>
+<script>
+const el=id=>document.getElementById(id);let objectUrl="";
+el("file").onchange=()=>{
+ if(objectUrl)URL.revokeObjectURL(objectUrl);
+ const f=el("file").files[0];if(!f){el("preview").hidden=true;el("fileInfo").textContent="Henüz video seçilmedi.";return;}
+ objectUrl=URL.createObjectURL(f);el("preview").src=objectUrl;el("preview").hidden=false;el("fileInfo").textContent=f.name;
+};
+el("draft").onsubmit=e=>{
+ e.preventDefault();
+ const short={title:el("title").value.trim(),product_id:el("product").value,video_url:el("url").value.trim(),poster:el("poster").value.trim(),local_filename:el("file").files[0]?.name||""};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(short,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="DKMN-shorts-taslak.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ el("status").textContent="Taslak indirildi. Video dosyasının kendisi bu JSON dosyasına eklenmez.";
+};
+</script></body></html>
