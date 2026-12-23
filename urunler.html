@@ -551,7 +551,8 @@ function urunleriGoster() {
 
     ekleButonu.addEventListener("click", () => sepeteEkle(urun));
 
-    govde.append(baslik, aciklama, alt, ekleButonu, window.dkmnFavorites.button(urun.id), window.dkmnCompare.button(urun.id));
+    const detailLink=document.createElement("a");detailLink.href="urun-detay.html?id="+encodeURIComponent(urun.id);detailLink.textContent="Detay ve kişiselleştir →";detailLink.style.cssText="display:block;margin:10px 0;color:#d0b1ff";
+    govde.append(baslik, aciklama, alt, detailLink, ekleButonu, window.dkmnFavorites.button(urun.id), window.dkmnCompare.button(urun.id));
     kart.appendChild(govde);
     urunListesi.appendChild(kart);
   });
