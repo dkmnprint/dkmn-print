@@ -1,0 +1,21 @@
+
+#dkmn-help{position:fixed;right:clamp(12px,3vw,28px);bottom:clamp(12px,3vw,28px);z-index:30;font:15px/1.45 system-ui,Arial,sans-serif;color:#f5efff}
+#dkmn-help *{box-sizing:border-box}
+#dkmn-help button,#dkmn-help input{font:inherit}
+#dkmn-help button{cursor:pointer}
+#dkmn-help .help-toggle{display:block;margin-left:auto;border:1px solid #a681df;border-radius:24px;background:#bda0ef;color:#151126;padding:12px 18px;font-weight:800;box-shadow:0 10px 30px #06071370}
+#dkmn-help .help-panel{width:min(360px,calc(100vw - 24px));height:min(490px,calc(100dvh - 90px));margin-bottom:10px;display:flex;flex-direction:column;border:1px solid #66517e;border-radius:18px;background:#151a30;box-shadow:0 18px 50px #04051090;overflow:hidden}
+#dkmn-help [hidden]{display:none!important}
+#dkmn-help .help-head{padding:16px;background:linear-gradient(135deg,#342647,#1d2340);border-bottom:1px solid #493b60;display:flex;justify-content:space-between;align-items:center}
+#dkmn-help .help-head strong{font-size:17px}
+#dkmn-help .help-online{display:block;color:#c6bdd7;font-size:12px;margin-top:3px}
+#dkmn-help .help-dot{display:inline-block;width:8px;height:8px;background:#53d99b;border-radius:50%;margin-right:5px}
+#dkmn-help .help-close{border:0;background:transparent;color:#e4d3ff;font-size:23px}
+#dkmn-help .help-log{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+#dkmn-help .help-bubble{max-width:94%;padding:9px 12px;border-radius:12px;background:#29243f;color:#eee8ff;white-space:pre-wrap;overflow-wrap:anywhere}
+#dkmn-help .help-user{align-self:flex-end;background:#5c4384}
+#dkmn-help .help-options{display:flex;gap:6px;flex-wrap:wrap}
+#dkmn-help .help-options button,#dkmn-help .help-link{padding:7px 10px;border:1px solid #695287;border-radius:18px;background:#242039;color:#dfcaff;font-size:13px;text-decoration:none}
+#dkmn-help .help-form{display:flex;gap:7px;padding:10px;border-top:1px solid #493b60}
+#dkmn-help .help-form input{flex:1;min-width:0;background:#0e1427;color:#fff;border:1px solid #514568;border-radius:10px;padding:9px}
+#dkmn-help .help-form button{border:0;background:#bda0ef;color:#151126;border-radius:10px;padding:8px 11px;font-weight:700}
