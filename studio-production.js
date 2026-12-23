@@ -111,34 +111,25 @@ const estimatePanel=make("details");estimatePanel.append(make("summary","Özel �
 const ef=make("form"),enabled=field(ef,"Müşteriye tahmin göster","checkbox");
 const perGram=field(ef,"Satış tahmini · TL/gram","number"),perHour=field(ef,"Satış tahmini · TL/baskı saati","number"),setup=field(ef,"Sipariş başına başlangıç bedeli (TL)","number");
 for(const input of [perGram,perHour,setup]){input.min="0";input.step="any";}
-const es=make("button","Tahmin ayarlarını kaydet");es.type="submit";ef.append(es);
-const exportRates=make("button","Yayın dosyasını indir");exportRates.type="button";ef.append(exportRates);
-exportRates.onclick=()=>{
- const inputs=[perGram,perHour,setup];
+const exportRates=make("button","Yayın dosyasını indir");exportRates.type="submit";ef.append(exportRates);
+const en=make("p","","tool-note");en.setAttribute("role","status");estimatePanel.append(ef,en);
+estimatePanel.append(make("p","İndirilen estimate-rates.json dosyasını GitHub deposunda güncellediğinizde fiyat tahmini yayımlanır.","tool-note"));
+const estimateLink=make("a","Müşteri tahmin ekranını aç →");estimateLink.href="fiyat-tahmini.html";estimatePanel.append(estimateLink);
+let estimateLoaded=false;
+estimatePanel.addEventListener("toggle",async()=>{
+ if(!estimatePanel.open||estimateLoaded)return;
+ try{
+  const response=await fetch("estimate-rates.json",{cache:"no-store"});if(!response.ok)throw Error();
+  const data=await response.json();enabled.checked=!!data.enabled;perGram.value=data.price_per_gram??"";perHour.value=data.price_per_hour??"";setup.value=data.setup_fee??"";estimateLoaded=true;
+ }catch{en.textContent="Yayımlanan ayarlar yüklenemedi.";}
+});
+ef.onsubmit=e=>{
+ e.preventDefault();const inputs=[perGram,perHour,setup];
  if(enabled.checked&&inputs.some(x=>x.value===""||!Number.isFinite(Number(x.value))||Number(x.value)<0)){en.textContent="Üç satış tutarını da girin.";return;}
  const value=x=>x.value===""?null:Number(x.value);
  const data={enabled:enabled.checked,price_per_gram:value(perGram),price_per_hour:value(perHour),setup_fee:value(setup)};
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
  const a=make("a");a.href=url;a.download="estimate-rates.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
- en.textContent="Dosya indirildi. Canlıya almak için GitHub’daki estimate-rates.json dosyasını bununla güncelleyin.";
-};
-const en=make("p","","tool-note");en.setAttribute("role","status");estimatePanel.append(ef,en);
-const estimateLink=make("a","Müşteri tahmin ekranını aç →");estimateLink.href="fiyat-tahmini.html";estimatePanel.append(estimateLink);
-let estimateLoaded=false;es.disabled=true;
-estimatePanel.addEventListener("toggle",async()=>{
- if(!estimatePanel.open||estimateLoaded)return;
- try{
-  const {data,error}=await client.from("storefront_settings").select("estimate_enabled,estimate_price_per_gram,estimate_price_per_hour,estimate_setup_fee").eq("id",1).single();
-  if(error)throw error;enabled.checked=!!data.estimate_enabled;perGram.value=data.estimate_price_per_gram??"";perHour.value=data.estimate_price_per_hour??"";setup.value=data.estimate_setup_fee??"";
-  estimateLoaded=true;es.disabled=false;
- }catch{en.textContent="Ayarlar yüklenemedi.";}
-});
-ef.onsubmit=async e=>{
- e.preventDefault();
- if(enabled.checked&&[perGram,perHour,setup].some(x=>x.value===""||!Number.isFinite(Number(x.value))||Number(x.value)<0)){en.textContent="Etkinleştirmek için üç tutarı da girin.";return;}
- const val=x=>x.value===""?null:Number(x.value);es.disabled=true;
- try{const {error}=await client.from("storefront_settings").update({estimate_enabled:enabled.checked,estimate_price_per_gram:val(perGram),estimate_price_per_hour:val(perHour),estimate_setup_fee:val(setup)}).eq("id",1);
- if(error)throw error;en.textContent="Tahmin ayarları kaydedildi.";
- }catch{en.textContent="Tahmin ayarları kaydedilemedi.";}finally{es.disabled=false;}
+ en.textContent="Dosya indirildi. Canlıya almak için GitHub’daki estimate-rates.json dosyasını güncelleyin.";
 };
 })();
