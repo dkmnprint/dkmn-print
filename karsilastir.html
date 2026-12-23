@@ -1,0 +1,33 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ürün Karşılaştırma | DKMN PRINT</title><link rel="stylesheet" href="brand.css?v=5">
+<style>*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,sans-serif}.wrap{width:min(1100px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid #343b58}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#c3a8fa;text-decoration:none}main{padding:36px 0 70px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:8px 0}.muted{color:#b7bed4}.kicker{font-size:12px;color:#c3a8fa;letter-spacing:.15em;font-weight:800}.scroll{overflow:auto;margin-top:24px;border:1px solid #343b58;border-radius:16px}table{width:100%;border-collapse:collapse;background:#171d33}th,td{padding:15px;text-align:left;vertical-align:top;border-bottom:1px solid #343b58;min-width:180px;overflow-wrap:anywhere}th:first-child,td:first-child{min-width:110px;color:#c3a8fa}img{width:100%;max-width:230px;aspect-ratio:1;object-fit:cover;border-radius:10px}button{padding:8px 12px;border:1px solid #604c7e;border-radius:9px;background:#302543;color:#e6d6ff;cursor:pointer;font:700 14px system-ui}</style>
+<script src="compare.js?v=1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body><header><nav class="wrap"><a href="index.html">DKMN PRINT</a><a href="urunler.html">← Ürünlere dön</a></nav></header>
+<main class="wrap"><div class="kicker">DKMN PRINT · KOLEKSİYON</div><h1>Ürünleri karşılaştır</h1><p class="muted">Katalogdan en fazla üç ürün seçerek fiyat ve stok bilgilerini yan yana incele.</p><p id="status" role="status"></p><div id="table" class="scroll" hidden></div><p><a href="urunler.html">Katalogdan ürün seç →</a></p></main>
+<script>
+const client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");
+const box=document.getElementById("table"),status=document.getElementById("status");let generation=0;
+function node(tag,txt){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e;}
+async function render(){
+ const current=++generation,ids=window.dkmnCompare.read().filter(x=>/^\d+$/.test(x));box.hidden=true;box.replaceChildren();
+ if(!ids.length){status.textContent="Henüz ürün seçilmedi.";return;}
+ status.textContent="Ürünler yükleniyor…";
+ try{
+  const {data,error}=await client.from("products").select("id,name,description,price,stock,image_url").eq("is_active",true).in("id",ids);
+  if(current!==generation)return;if(error)throw error;
+  const products=ids.map(id=>(data||[]).find(p=>String(p.id)===id)).filter(Boolean);
+  if(!products.length){status.textContent="Seçilen ürünler şu anda satışta değil.";return;}
+  const table=node("table"),body=node("tbody");
+  const rows=[["Ürün",p=>p.name],["Görsel",p=>p.image_url],["Fiyat",p=>Number(p.price).toLocaleString("tr-TR",{style:"currency",currency:"TRY"})],["Stok",p=>String(p.stock)+" adet"],["Açıklama",p=>p.description||"—"],["Seçim",p=>""]];
+  for(const [label,get] of rows){
+   const row=node("tr");row.append(node("th",label));
+   for(const p of products){const cell=node("td");
+    if(label==="Görsel"&&get(p)){const img=node("img");img.src=get(p);img.alt=p.name||"Ürün";cell.append(img);}
+    else if(label==="Seçim"){const b=node("button","Kaldır");b.onclick=()=>window.dkmnCompare.toggle(p.id);cell.append(b);}
+    else cell.textContent=label==="Görsel"?"—":get(p);
+    row.append(cell);
+   }body.append(row);
+  }table.append(body);box.append(table);box.hidden=false;status.textContent=products.length+" ürün karşılaştırılıyor.";
+ }catch{status.textContent="Ürünler yüklenemedi. Sayfayı yenileyin.";}
+}
+window.addEventListener("dkmn-compare",render);window.addEventListener("storage",render);render();
+</script></body></html>
