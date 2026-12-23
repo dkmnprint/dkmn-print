@@ -42,7 +42,9 @@
     const button = make("button","collection-button", Number(p.stock) > 0 ? "Sepete ekle" : "Stokta yok");
     button.disabled = Number(p.stock) <= 0;
     button.addEventListener("click", () => addCart(p));
-    body.append(button); article.append(body); return article;
+    body.append(button);
+    if(window.dkmnFavorites) body.append(window.dkmnFavorites.button(p.id));
+    article.append(body); return article;
   }
   function monthBounds() {
     const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit"}).formatToParts(new Date());
