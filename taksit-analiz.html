@@ -1,0 +1,25 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taksit Maliyet Analizi | DKMN PRINT</title><link rel="stylesheet" href="brand.css?v=5">
+<style>*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,sans-serif}.wrap{width:min(1060px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid #343b58}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#c3a8fa;text-decoration:none}main{padding:36px 0 70px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:8px 0}.muted{color:#b7bed4}.kicker{color:#c3a8fa;font-size:12px;letter-spacing:.15em;font-weight:800}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:22px}.panel{padding:20px;border:1px solid #343b58;border-radius:17px;background:linear-gradient(140deg,#191f36,#12182b)}label{display:block;margin:12px 0;font-weight:650;font-size:14px}input{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #454b68;border-radius:9px;background:#0e1427;color:#f6f3ff;font:inherit}.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #343b58}.notice{padding:12px;border:1px solid #725632;border-radius:10px;color:#ffdbac;background:#36291c;font-size:14px}.result{color:#d8c3ff;font-weight:800;font-size:20px}@media(max-width:720px){.layout{grid-template-columns:1fr}}</style></head>
+<body><header><nav class="wrap"><a href="index.html">DKMN PRINT</a><a href="hesaplayici.html">Üretim hesaplayıcı →</a></nav></header>
+<main class="wrap"><div class="kicker">DKMN PRINT · İŞLETME ARAÇLARI</div><h1>Taksit maliyet analizi</h1><p class="muted">Ödeme kuruluşunuzun teklif ettiği oranlarla satışın katkısını karşılaştırın. Bu araç ödeme almaz.</p>
+<div class="layout"><form id="feeForm" class="panel">
+<label>Satış tutarı (TL)<input id="sale" type="number" min="0" step="any" required placeholder="Örn. 1000"></label>
+<label>Ürün ve işlem maliyetleri (TL)<input id="cost" type="number" min="0" step="any" required placeholder="Üretim, kargo vb."></label>
+<label>Tek çekim komisyonu (%)<input id="single" type="number" min="0" max="99" step="any" required placeholder="Sözleşme oranı"></label>
+<label>Taksitli işlem komisyonu (%)<input id="install" type="number" min="0" max="99" step="any" required placeholder="Sözleşme oranı"></label>
+<label>İşlem başına sabit ücret (TL)<input id="fixed" type="number" min="0" step="any" value="0" required></label>
+<label>Hedef katkı marjı (%)<input id="margin" type="number" min="0" max="99" step="any" value="0" required></label>
+</form><section class="panel"><h2>Karşılaştırma</h2><div id="result" aria-live="polite" class="muted">Oranları ve maliyetleri girin.</div><p class="notice">Vergi, iade, kur farkı ve diğer giderler ayrıca hesaba katılmalıdır. Gerçek taksit koşulları ödeme kuruluşu ve ürün kategorisine göre değişebilir.</p></section></div></main>
+<script>
+const form=document.getElementById("feeForm"),result=document.getElementById("result");
+const money=n=>n.toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
+function row(label,value){const r=document.createElement("div");r.className="line";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=label;b.textContent=value;r.append(a,b);return r;}
+function update(){
+ if(!form.checkValidity()){result.textContent="Oranları ve maliyetleri girin.";return;}
+ const [sale,cost,single,install,fixed,margin]=["sale","cost","single","install","fixed","margin"].map(id=>Number(document.getElementById(id).value));
+ const one=sale*single/100+fixed,multi=sale*install/100+fixed,contribution=sale-cost-multi,denom=1-(install+margin)/100;
+ const title=document.createElement("p");title.className="result";title.textContent="Taksitli katkı "+money(contribution);
+ result.replaceChildren(title,row("Tek çekim kesintisi",money(one)),row("Taksitli kesinti",money(multi)),row("Ek kesinti",money(multi-one)),row("Tek çekim katkısı",money(sale-cost-one)),row("Hedef marj için satış tutarı",denom>0?money((cost+fixed)/denom):"Bu oranlarla hesaplanamaz"));
+}
+form.addEventListener("input",update);form.addEventListener("submit",e=>e.preventDefault());update();
+</script></body></html>
