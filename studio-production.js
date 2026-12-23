@@ -107,4 +107,28 @@ edit.onsubmit=async e=>{
  Object.assign(selected,values);if(values.production_date){const [y,m]=values.production_date.split("-").map(Number);month=new Date(y,m-1,1);}render();note.textContent="Üretim planı kaydedildi.";
  }catch{note.textContent="Üretim planı kaydedilemedi.";}finally{save.disabled=false;}
 };
+const estimatePanel=make("details");estimatePanel.append(make("summary","Özel üretim fiyat tahmini ayarları"));section.append(estimatePanel);
+const ef=make("form"),enabled=field(ef,"Müşteriye tahmin göster","checkbox");
+const perGram=field(ef,"Satış tahmini · TL/gram","number"),perHour=field(ef,"Satış tahmini · TL/baskı saati","number"),setup=field(ef,"Sipariş başına başlangıç bedeli (TL)","number");
+for(const input of [perGram,perHour,setup]){input.min="0";input.step="any";}
+const es=make("button","Tahmin ayarlarını kaydet");es.type="submit";ef.append(es);
+const en=make("p","","tool-note");en.setAttribute("role","status");estimatePanel.append(ef,en);
+const estimateLink=make("a","Müşteri tahmin ekranını aç →");estimateLink.href="fiyat-tahmini.html";estimatePanel.append(estimateLink);
+let estimateLoaded=false;es.disabled=true;
+estimatePanel.addEventListener("toggle",async()=>{
+ if(!estimatePanel.open||estimateLoaded)return;
+ try{
+  const {data,error}=await client.from("storefront_settings").select("estimate_enabled,estimate_price_per_gram,estimate_price_per_hour,estimate_setup_fee").eq("id",1).single();
+  if(error)throw error;enabled.checked=!!data.estimate_enabled;perGram.value=data.estimate_price_per_gram??"";perHour.value=data.estimate_price_per_hour??"";setup.value=data.estimate_setup_fee??"";
+  estimateLoaded=true;es.disabled=false;
+ }catch{en.textContent="Ayarlar yüklenemedi.";}
+});
+ef.onsubmit=async e=>{
+ e.preventDefault();
+ if(enabled.checked&&[perGram,perHour,setup].some(x=>x.value===""||!Number.isFinite(Number(x.value))||Number(x.value)<0)){en.textContent="Etkinleştirmek için üç tutarı da girin.";return;}
+ const val=x=>x.value===""?null:Number(x.value);es.disabled=true;
+ try{const {error}=await client.from("storefront_settings").update({estimate_enabled:enabled.checked,estimate_price_per_gram:val(perGram),estimate_price_per_hour:val(perHour),estimate_setup_fee:val(setup)}).eq("id",1);
+ if(error)throw error;en.textContent="Tahmin ayarları kaydedildi.";
+ }catch{en.textContent="Tahmin ayarları kaydedilemedi.";}finally{es.disabled=false;}
+};
 })();
