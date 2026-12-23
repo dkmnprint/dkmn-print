@@ -26,6 +26,16 @@
     try{await navigator.clipboard.writeText(text.value);status.textContent="Teklif metni kopyalandı.";}
     catch{text.focus();text.select();status.textContent="Metin seçildi. Ctrl+C ile kopyalayabilirsin.";}
   });
+  document.getElementById("exportQuote").addEventListener("click",()=>{
+    const f=form.elements,model=f.model.files[0],fields={};
+    for(const key of ["project","purpose","dimensions","quantity","material","color","finish","tolerance","deadline","contact","notes"]) fields[key]=f[key].value.trim();
+    fields.modelName=model?model.name:"";
+    const data={format:"dkmn-quote-v1",createdAt:new Date().toISOString(),fields};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="DKMN-teklif.json";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status.textContent="Studio dosyası indirildi. 3D model dosyasını ayrıca paylaşın.";
+  });
   const share=document.getElementById("shareQuote");
   share.addEventListener("click",async()=>{
     const model=form.elements.model.files[0];
