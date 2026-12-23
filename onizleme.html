@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Önizleme | DKMN PRINT</title>
+<link rel="stylesheet" href="brand.css?v=4">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,Arial,sans-serif}
+.wrap{width:min(1160px,92%);margin:auto}header{border-bottom:1px solid #343b58;padding:18px 0}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#c3a8fa;text-decoration:none}.brand{color:#f6f3ff;font-weight:900;letter-spacing:1px}main{padding:38px 0 70px}h1{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.045em;margin:8px 0}h2{font-size:22px;margin:0 0 14px}.kicker{font-size:12px;letter-spacing:.16em;font-weight:800;color:#c3a8fa}.muted{color:#b7bed4}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:20px;margin-top:25px}.panel{background:linear-gradient(145deg,#191f36,#12182b);border:1px solid #343b58;border-radius:18px;padding:20px;min-width:0}
+canvas{display:block;width:100%;height:clamp(300px,48vw,530px);touch-action:none;cursor:grab;border-radius:12px;background:radial-gradient(ellipse at center,#29243e,#0c1325 72%)}canvas:active{cursor:grabbing}
+label{display:block;font-weight:650;margin:14px 0 6px}input,button{font:inherit}input[type=file]{width:100%;color:#ddd4f2}input[type=color]{width:60px;height:40px;border:1px solid #51476b;background:#171d33;border-radius:8px}button{cursor:pointer;border:1px solid #504568;border-radius:10px;background:#29223e;color:#eadbff;padding:9px 13px;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hint{font-size:13px;color:#b7bed4}.stat{margin-top:15px;color:#d8c3ff;overflow-wrap:anywhere}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+</style></head><body><header><nav class="wrap"><a class="brand" href="index.html">DKMN PRINT</a><a href="teklif.html">Özel üretim teklifi →</a></nav></header>
+<main class="wrap"><div class="kicker">DKMN PRINT · 3D STÜDYO</div><h1>Model önizleme</h1><p class="muted">Örnek modeli incele veya kendi STL dosyanı tarayıcıda aç.</p>
+<div class="layout"><section class="panel"><canvas id="view" aria-label="Döndürülebilir 3D model önizlemesi"></canvas><p class="hint">Döndürmek için sürükle. Yakınlaştırmak için tekerleği veya aşağıdaki düğmeleri kullan.</p><div class="actions"><button id="plus">Yakınlaştır +</button><button id="minus">Uzaklaştır −</button><button id="reset">Görünümü sıfırla</button></div></section>
+<aside class="panel"><h2>Model ayarları</h2><label for="file">STL dosyası aç</label><input id="file" type="file" accept=".stl"><p class="hint">Dosya bu cihazda görüntülenir, sunucuya gönderilmez. En fazla 25 MB.</p>
+<label for="color">Görünüm rengi</label><input type="color" id="color" value="#b494ef"><div class="stat" id="info" role="status"></div><div class="actions"><button id="sample">Örnek modele dön</button></div>
+<p><a href="teklif.html">Üretim teklifi oluştur →</a></p></aside></div></main>
+<script src="viewer.js?v=1"></script></body></html>
