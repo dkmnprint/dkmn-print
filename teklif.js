@@ -1,5 +1,6 @@
 (() => {
-  const QUOTE_EMAIL = "";
+  let QUOTE_EMAIL = "";
+  const emailReady=window.DKMNBrand.read().then(x=>{QUOTE_EMAIL=String(x.brand?.email||"").trim();}).catch(()=>{});
   const form=document.getElementById("quoteForm");
   const result=document.getElementById("quoteResult");
   const text=document.getElementById("quoteText");
@@ -13,7 +14,7 @@
   }
   form.addEventListener("input",()=>{result.hidden=true;});
   form.addEventListener("change",()=>{result.hidden=true;});
-  form.addEventListener("submit",event=>{
+  form.addEventListener("submit",async event=>{
     event.preventDefault();
     const f=form.elements, model=f.model.files[0];
     const val=name=>f[name].value.trim()||"—";
@@ -24,9 +25,9 @@
       "Tolerans: "+val("tolerance"),"İstenen teslim tarihi: "+val("deadline"),
       "Model dosyası: "+(model?model.name:"Yok"),"Referans resmi: "+(f.referenceImage.files[0]?.name||"Yok"),"İletişim: "+val("contact"),
       "Açıklama: "+val("notes")].join("\n");
-    result.hidden=false;email.hidden=!QUOTE_EMAIL;
+    result.hidden=false;await emailReady;email.hidden=!QUOTE_EMAIL;
     if(QUOTE_EMAIL) email.href="mailto:"+QUOTE_EMAIL+"?subject="+encodeURIComponent("DKMN PRINT teklif talebi")+"&body="+encodeURIComponent(text.value);
-    status.textContent="Özeti kopyalayabilir veya indirebilirsin. Model dosyasını paylaşırken ayrıca ekle.";
+    status.textContent="Özeti kopyalayabilir veya indirebilirsin. E-posta seçeneğinde dosyaları ayrıca ekle.";
   });
   document.getElementById("copyQuote").addEventListener("click",async()=>{
     try{await navigator.clipboard.writeText(text.value);status.textContent="Teklif metni kopyalandı.";}

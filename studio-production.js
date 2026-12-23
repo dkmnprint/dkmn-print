@@ -113,25 +113,46 @@ const estimatePanel=make("details");estimatePanel.id="estimate-tools";estimatePa
 const ef=make("form"),enabled=field(ef,"Müşteriye tahmin göster","checkbox");
 const perGram=field(ef,"Satış tahmini · TL/gram","number"),perHour=field(ef,"Satış tahmini · TL/baskı saati","number"),setup=field(ef,"Sipariş başına başlangıç bedeli (TL)","number");
 for(const input of [perGram,perHour,setup]){input.min="0";input.step="any";}
-const exportRates=make("button","Yayın dosyasını indir");exportRates.type="submit";ef.append(exportRates);
+const saveRates=make("button","Ayarları kaydet");saveRates.type="submit";ef.append(saveRates);
 const en=make("p","","tool-note");en.setAttribute("role","status");estimatePanel.append(ef,en);
-estimatePanel.append(make("p","İndirilen estimate-rates.json dosyasını GitHub deposunda güncellediğinizde fiyat tahmini yayımlanır.","tool-note"));
 const estimateLink=make("a","Müşteri tahmin ekranını aç →");estimateLink.href="fiyat-tahmini.html";estimatePanel.append(estimateLink);
 let estimateLoaded=false;
 estimatePanel.addEventListener("toggle",async()=>{
  if(!estimatePanel.open||estimateLoaded)return;
+ en.textContent="Ayarlar yükleniyor…";
  try{
-  const response=await fetch("estimate-rates.json",{cache:"no-store"});if(!response.ok)throw Error();
-  const data=await response.json();enabled.checked=!!data.enabled;perGram.value=data.price_per_gram??"";perHour.value=data.price_per_hour??"";setup.value=data.setup_fee??"";estimateLoaded=true;
- }catch{en.textContent="Yayımlanan ayarlar yüklenemedi.";}
+  const {data,error}=await client.from("storefront_settings").select("estimate_enabled,estimate_price_per_gram,estimate_price_per_hour,estimate_setup_fee").eq("id",1).single();
+  if(error)throw error;enabled.checked=!!data.estimate_enabled;perGram.value=data.estimate_price_per_gram??"";perHour.value=data.estimate_price_per_hour??"";setup.value=data.estimate_setup_fee??"";estimateLoaded=true;en.textContent="";
+ }catch{en.textContent="Ayarlar yüklenemedi. Bölümü yeniden açın.";}
 });
-ef.onsubmit=e=>{
- e.preventDefault();const inputs=[perGram,perHour,setup];
+ef.onsubmit=async e=>{
+ e.preventDefault();if(!estimateLoaded){en.textContent="Önce ayarları yükleyin.";return;}
+ const inputs=[perGram,perHour,setup];
  if(enabled.checked&&inputs.some(x=>x.value===""||!Number.isFinite(Number(x.value))||Number(x.value)<0)){en.textContent="Üç satış tutarını da girin.";return;}
  const value=x=>x.value===""?null:Number(x.value);
- const data={enabled:enabled.checked,price_per_gram:value(perGram),price_per_hour:value(perHour),setup_fee:value(setup)};
- const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
- const a=make("a");a.href=url;a.download="estimate-rates.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
- en.textContent="Dosya indirildi. Canlıya almak için GitHub’daki estimate-rates.json dosyasını güncelleyin.";
+ saveRates.disabled=true;en.textContent="Kaydediliyor…";
+ try{const {error}=await client.from("storefront_settings").update({estimate_enabled:enabled.checked,estimate_price_per_gram:value(perGram),estimate_price_per_hour:value(perHour),estimate_setup_fee:value(setup)}).eq("id",1);if(error)throw error;en.textContent="Fiyat tahmini ayarları kaydedildi.";}catch{en.textContent="Ayarlar kaydedilemedi.";}finally{saveRates.disabled=false;}
+};
+const checkoutPanel=make("details");checkoutPanel.id="checkout-tools";if(location.hash==="#checkout-tools")checkoutPanel.open=true;checkoutPanel.append(make("summary","Sipariş ve EFT ayarları"));section.append(checkoutPanel);
+const cf=make("form"),active=field(cf,"Sipariş alımını aç","checkbox"),shipping=field(cf,"Kargo bedeli (TL)","number"),bank=field(cf,"Banka adı"),holder=field(cf,"Alıcı unvanı"),iban=field(cf,"IBAN");
+shipping.min="0";shipping.step="0.01";iban.placeholder="TR…";
+const cs=make("button","Sipariş ayarlarını kaydet");cs.type="submit";cf.append(cs);
+const cn=make("p","","tool-note");cn.setAttribute("role","status");checkoutPanel.append(cf,cn);
+checkoutPanel.append(make("p","Banka ve kargo bilgileri tamamlanınca sipariş alımını açabilirsiniz.","tool-note"));
+let checkoutLoaded=false;
+checkoutPanel.addEventListener("toggle",async()=>{
+ if(!checkoutPanel.open||checkoutLoaded)return;cn.textContent="Yükleniyor…";
+ try{const {data,error}=await client.from("storefront_settings").select("checkout_enabled,checkout_shipping_fee,checkout_bank_name,checkout_account_holder,checkout_iban").eq("id",1).single();
+ if(error)throw error;active.checked=!!data.checkout_enabled;shipping.value=data.checkout_shipping_fee??"";bank.value=data.checkout_bank_name||"";holder.value=data.checkout_account_holder||"";iban.value=data.checkout_iban||"";checkoutLoaded=true;cn.textContent="";
+ }catch{cn.textContent="Ayarlar yüklenemedi. Bölümü yeniden açın.";}
+});
+cf.onsubmit=async e=>{
+ e.preventDefault();if(!checkoutLoaded)return;
+ const account=iban.value.replace(/\s/g,"").toUpperCase();
+ if(active.checked&&(shipping.value===""||Number(shipping.value)<0||!bank.value.trim()||!holder.value.trim()||!/^TR[0-9]{24}$/.test(account))){cn.textContent="Siparişi açmak için kargo, banka, alıcı ve geçerli biçimde IBAN girin.";return;}
+ cs.disabled=true;cn.textContent="Kaydediliyor…";
+ try{const {error}=await client.from("storefront_settings").update({checkout_enabled:active.checked,checkout_shipping_fee:shipping.value===""?null:Number(shipping.value),checkout_bank_name:bank.value.trim()||null,checkout_account_holder:holder.value.trim()||null,checkout_iban:account||null}).eq("id",1);
+ if(error)throw error;cn.textContent="Sipariş ayarları kaydedildi.";
+ }catch{cn.textContent="Ayarlar kaydedilemedi.";}finally{cs.disabled=false;}
 };
 })();

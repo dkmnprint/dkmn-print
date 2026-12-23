@@ -260,6 +260,11 @@ el("placeOrder").addEventListener("click",async()=>{
     el("receiptTotal").textContent="Toplam "+money(data.total);
     el("payment").hidden=true;el("receipt").hidden=false;
     try{localStorage.removeItem("dkmn_sepet");}catch{}
+    try{
+      const old=JSON.parse(localStorage.getItem("dkmn_receipts")||"[]"),list=Array.isArray(old)?old:[];
+      if(!list.some(r=>r.reference===data.reference))list.unshift({reference:data.reference,total:el("receiptTotal").textContent,date:new Date().toLocaleDateString("tr-TR")});
+      localStorage.setItem("dkmn_receipts",JSON.stringify(list));
+    }catch{}
     el("step2").textContent="02 · Sipariş oluşturuldu";
   }catch{
     el("orderMessage").textContent="Sipariş tamamlanamadı. Sepet ve stok durumunu kontrol edip tekrar deneyin.";
