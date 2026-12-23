@@ -26,6 +26,16 @@
     try{await navigator.clipboard.writeText(text.value);status.textContent="Teklif metni kopyalandı.";}
     catch{text.focus();text.select();status.textContent="Metin seçildi. Ctrl+C ile kopyalayabilirsin.";}
   });
+  const share=document.getElementById("shareQuote");
+  share.addEventListener("click",async()=>{
+    const model=form.elements.model.files[0];
+    if(!model){status.textContent="Önce bir model dosyası seçin.";return;}
+    if(!navigator.share || !navigator.canShare || !navigator.canShare({files:[model]})){
+      status.textContent="Bu tarayıcı dosya paylaşımını desteklemiyor. Metni indirin ve model dosyasını kullandığınız uygulamaya ayrıca ekleyin.";return;
+    }
+    try{await navigator.share({title:"DKMN PRINT özel üretim teklifi",text:text.value,files:[model]});status.textContent="Paylaşım penceresi kapandı.";}
+    catch{status.textContent="Paylaşım tamamlanmadı.";}
+  });
   document.getElementById("downloadQuote").addEventListener("click",()=>{
     const url=URL.createObjectURL(new Blob([text.value],{type:"text/plain;charset=utf-8"}));
     const a=document.createElement("a");a.href=url;a.download="DKMN-PRINT-teklif.txt";a.click();
