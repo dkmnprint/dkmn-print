@@ -11,7 +11,7 @@ function render(){
  if(!shown.length){box.append(node("p","Görüntülenecek teklif yok."));return;}
  for(const r of shown){
   const card=node("article");card.className="card";card.append(node("h2",r.fields.project));
-  const f=r.fields,detail=node("p",[["Amaç",f.purpose],["Ölçüler",f.dimensions],["Adet",f.quantity],["Malzeme",f.material],["Renk",f.color],["Yüzey",f.finish],["Tolerans",f.tolerance],["Tarih",f.deadline],["Model",f.modelName],["İletişim",f.contact],["Not",f.notes]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join("\n"));
+  const f=r.fields,detail=node("p",[["Çizim programı",f.designApp],["Referans resmi",f.referenceImageName],["Amaç",f.purpose],["Ölçüler",f.dimensions],["Adet",f.quantity],["Malzeme",f.material],["Renk",f.color],["Yüzey",f.finish],["Tolerans",f.tolerance],["Tarih",f.deadline],["Model",f.modelName],["İletişim",f.contact],["Not",f.notes]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join("\n"));
   detail.className="detail";card.append(detail);
   const label=node("label","Durum"),select=node("select");for(const s of statuses){const o=node("option",s);o.value=s;select.append(o);}select.value=statuses.includes(r.status)?r.status:"Yeni";
   select.onchange=()=>{r.status=select.value;msg("Değişiklikleri saklamak için kaydedin.");};label.append(select);card.append(label);
