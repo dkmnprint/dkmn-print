@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DKMN PRINT özel 3D üretim teklif talebi oluşturun.">
 <title>Özel Üretim Teklifi | DKMN PRINT</title>
-<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="brand.css?v=4">
 <style>
 .quote-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
 .quote-form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
@@ -12,6 +12,10 @@
 .quote-form input,.quote-form select,.quote-form textarea{display:block;width:100%;margin-top:6px;padding:12px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;font:inherit}
 .quote-form textarea{min-height:100px;resize:vertical}.quote-form button{border:0;border-radius:9px;background:#7044a4;color:white;padding:12px 18px;font-weight:700}
 .quote-form .secondary{background:var(--panel);border:1px solid var(--line)}
+.quote-form fieldset{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 20px;min-width:0}
+.quote-form legend{font-weight:800;color:#c3a8fa;padding:0 6px}
+.quote-guide{margin-top:25px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.quote-guide h2{font-size:20px}.quote-guide ol{padding-left:22px;line-height:1.8;color:var(--muted)}
 .quote-actions{display:flex;gap:10px;flex-wrap:wrap}.quote-form [hidden]{display:none!important}
 @media(max-width:720px){.quote-layout{grid-template-columns:1fr}.quote-form{padding:16px}}
 </style>
@@ -21,23 +25,37 @@
 <div class="collection-links"><a href="index.html">Ana sayfa</a><a href="yeni-urunler.html">Yeni ürünler</a><a href="sepet.html">Sepet</a></div></nav></header>
 <main class="collection-wrap collection-section quote-layout">
 <section><div class="collection-kicker">DKMN PRINT / ÖZEL ÜRETİM</div><h1>Fikrini üretime dönüştür.</h1>
-<p class="collection-muted">Ölçü, malzeme ve tasarım ayrıntılarını paylaşmak için bir teklif metni oluştur. Fiyat ve üretim süresi talebin incelendikten sonra belirlenir.</p></section>
+<p class="collection-muted">Tek bir prototipten seri üretime kadar projenin ayrıntılarını paylaş. Fiyat ve üretim süresi talebin incelendikten sonra belirlenir.</p><div class="quote-guide"><h2>Üretim süreci</h2><ol><li>Proje bilgilerini ve ölçüleri gir.</li><li>Malzeme ve yüzey tercihini belirt.</li><li>Teklif özetini indir veya paylaş.</li></ol></div></section>
 <form id="quoteForm" class="quote-form">
+<fieldset><legend>01 · Proje bilgileri</legend>
 <label>Proje adı<input name="project" required maxlength="120" placeholder="Örn. Masaüstü organizer"></label>
-<label>Ölçüler<input name="dimensions" required maxlength="120" placeholder="Örn. 150 × 80 × 40 mm"></label>
-<label>Malzeme<select name="material"><option value="Kararsızım">Kararsızım</option><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option><option>Diğer</option></select></label>
-<label>Renk<input name="color" required maxlength="100" placeholder="Örn. Mat siyah"></label>
+<label>Kullanım amacı<select name="purpose"><option>Prototip</option><option>Yedek parça</option><option>Dekorasyon</option><option>Fonksiyonel parça</option><option>Seri üretim</option><option>Diğer</option></select></label>
+<label>Ölçüler (mm)<input name="dimensions" required maxlength="120" placeholder="Örn. 150 × 80 × 40"></label>
 <label>Adet<input name="quantity" type="number" min="1" max="10000" step="1" value="1" required></label>
-<label>Tasarım ve açıklama<textarea name="notes" maxlength="3000" placeholder="Kullanım amacı, tasarım ayrıntıları ve istediğin yüzey kalitesi"></textarea></label>
-<div class="quote-actions"><button type="submit">Teklif metnini oluştur</button></div>
+</fieldset>
+<fieldset><legend>02 · Baskı tercihleri</legend>
+<label>Malzeme<select name="material"><option>Kararsızım</option><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option><option>Diğer</option></select></label>
+<label>Renk<input name="color" required maxlength="100" placeholder="Örn. Mat siyah"></label>
+<label>Yüzey tercihi<select name="finish"><option>Kararsızım</option><option>Standart baskı</option><option>İnce yüzey detayı</option><option>Boyama için hazırlık</option></select></label>
+<label>Ölçü hassasiyeti / tolerans<input name="tolerance" maxlength="100" placeholder="Örn. ±0,2 mm veya bilmiyorum"></label>
+<label>İstenen teslim tarihi (isteğe bağlı)<input name="deadline" type="date"></label>
+</fieldset>
+<fieldset><legend>03 · Dosya ve iletişim</legend>
+<label>3D model dosyası (isteğe bağlı)<input name="model" type="file" accept=".stl,.obj,.step,.stp,.3mf"></label>
+<p class="collection-muted">STL, OBJ, STEP veya 3MF seçebilirsin. Dosya yüklenmez. Paylaşırken ayrıca eklemelisin.</p>
+<label>İletişim e-postası (isteğe bağlı)<input name="contact" type="email" maxlength="254" placeholder="ornek@eposta.com"></label>
+<label>Tasarım ve açıklama<textarea name="notes" maxlength="3000" placeholder="Kullanım amacı, dayanım ve tasarım ayrıntıları"></textarea></label>
+</fieldset>
+<div class="quote-actions"><button type="submit">Teklif özetini oluştur</button></div>
 <div id="quoteResult" hidden>
 <label>Teklif metni<textarea id="quoteText" readonly></textarea></label>
 <div class="quote-actions"><button type="button" id="copyQuote" class="secondary">Metni kopyala</button>
+<button type="button" id="downloadQuote" class="secondary">Metni indir</button>
 <a id="emailQuote" class="collection-more" hidden>E-posta taslağını aç →</a></div>
 <p id="quoteStatus" role="status" class="collection-muted"></p>
 </div>
 </form>
 </main>
 <footer class="collection-footer"><div class="collection-wrap">© DKMN PRINT</div></footer>
-<script src="teklif.js"></script>
+<script src="teklif.js?v=2"></script>
 </body></html>
