@@ -17,6 +17,22 @@ function render(){
   select.onchange=()=>{r.status=select.value;msg("Değişiklikleri saklamak için kaydedin.");};label.append(select);card.append(label);
   const priceLabel=node("label","Teklif tutarı (TL)"),price=node("input");price.type="number";price.min="0";price.step="0.01";price.value=r.price||"";price.oninput=()=>r.price=price.value;priceLabel.append(price);card.append(priceLabel);
   const noteLabel=node("label","Studio notu"),note=node("textarea");note.value=r.studioNote||"";note.oninput=()=>r.studioNote=note.value;noteLabel.append(note);card.append(noteLabel);
+  const draftButton=node("button","Müşteri yanıtı hazırla");draftButton.type="button";
+  const draft=node("div"),draftText=node("textarea"),copy=node("button","Yanıtı kopyala"),mail=node("a","E-posta taslağını aç →");
+  draft.hidden=true;draftText.readOnly=true;copy.type="button";draft.append(draftText,copy,mail);
+  draftButton.onclick=()=>{
+    const amount=Number(r.price),hasPrice=r.price!=null && r.price!=="" && Number.isFinite(amount) && amount>=0;
+    draftText.value="Merhaba,\\n\\n"+(f.project||"Projeniz")+" için özel üretim talebinizi aldık.\\nDurum: "+(r.status||"Yeni")+
+      (hasPrice?"\\nTeklif tutarı: "+amount.toLocaleString("tr-TR",{style:"currency",currency:"TRY"}):"")+
+      "\\n\\nDKMN PRINT";
+    const address=typeof f.contact==="string"?f.contact.trim():"";
+    const valid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(address);
+    mail.hidden=!valid;
+    if(valid)mail.href="mailto:"+address+"?subject="+encodeURIComponent("DKMN PRINT · "+f.project)+"&body="+encodeURIComponent(draftText.value);
+    draft.hidden=false;
+  };
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(draftText.value);msg("Yanıt kopyalandı.");}catch{draftText.focus();draftText.select();msg("Yanıtı seçip kopyalayabilirsiniz.");}};
+  card.append(draftButton,draft);
   const del=node("button","Listeden kaldır");del.type="button";del.onclick=()=>{if(confirm("Bu teklifi listeden kaldırmak istiyor musunuz?")){records=records.filter(x=>x!==r);render();msg("Liste güncellendi. Kalıcılaştırmak için kaydedin.");}};card.append(del);box.append(card);
  }
 }
