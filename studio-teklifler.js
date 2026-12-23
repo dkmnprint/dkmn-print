@@ -22,11 +22,11 @@ function render(){
   draft.hidden=true;draftText.readOnly=true;copy.type="button";draft.append(draftText,copy,mail);
   draftButton.onclick=()=>{
     const amount=Number(r.price),hasPrice=r.price!=null && r.price!=="" && Number.isFinite(amount) && amount>=0;
-    draftText.value="Merhaba,\\n\\n"+(f.project||"Projeniz")+" için özel üretim talebinizi aldık.\\nDurum: "+(r.status||"Yeni")+
-      (hasPrice?"\\nTeklif tutarı: "+amount.toLocaleString("tr-TR",{style:"currency",currency:"TRY"}):"")+
-      "\\n\\nDKMN PRINT";
+    draftText.value="Merhaba,\n\n"+(f.project||"Projeniz")+" için özel üretim talebinizi aldık.\nDurum: "+(r.status||"Yeni")+
+      (hasPrice?"\nTeklif tutarı: "+amount.toLocaleString("tr-TR",{style:"currency",currency:"TRY"}):"")+
+      "\n\nDKMN PRINT";
     const address=typeof f.contact==="string"?f.contact.trim():"";
-    const valid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(address);
+    const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address);
     mail.hidden=!valid;
     if(valid)mail.href="mailto:"+address+"?subject="+encodeURIComponent("DKMN PRINT · "+f.project)+"&body="+encodeURIComponent(draftText.value);
     draft.hidden=false;
