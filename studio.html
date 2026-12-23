@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DKMN STUDIO | Control Center</title>
+<title>Mağaza Çalışma Alanı | DKMN Studio</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -132,6 +132,7 @@ button:disabled {
 }
 </style>
 <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="studio-workspace.css?v=1">
 </head>
 
 <body>
@@ -140,6 +141,7 @@ button:disabled {
 
   <div class="logo">DKMN PRINT</div>
   <div class="subtitle">STUDIO / CONTROL CENTER</div>
+  <a class="studio-back login-center-link" href="studio-merkez.html">← Kontrol merkezi</a>
 
   <div class="divider"></div>
 
@@ -187,14 +189,21 @@ button:disabled {
   </form>
 </div>
 <div id="dashboard" hidden>
+  <div class="studio-page-heading">
+    <div><div class="studio-kicker">DKMN PRINT · STUDIO</div><h1>Mağaza çalışma alanı</h1><p class="description">Ürünleri, siparişleri ve üretimi buradan yönetin.</p></div>
+    <a class="studio-back" href="studio-merkez.html">← Kontrol merkezi</a>
+  </div>
+  <nav class="studio-workspace-nav" aria-label="Studio bölümleri">
+    <a href="#studio-overview">Genel bakış</a><a href="#salesAnalytics">Satış analizi</a>
+    <a href="#studio-orders">Siparişler</a><a href="#studio-products">Ürünler</a>
+    <a href="#production-calendar">Üretim takvimi</a><a href="#product-tools">3D ayarları</a>
+    <a href="#estimate-tools">Fiyat tahmini</a>
+  </nav>
+
   <div class="divider"></div>
 
-  <h1>DKMN STUDIO</h1>
-  <p class="description">Yönetim Kontrol Merkezi</p>
-
-  <div class="divider"></div>
-
-  <h2>Genel Bakış</h2>
+  <h2 id="studio-overview" class="studio-section-title">Genel Bakış</h2>
+  <div class="studio-metrics">
 
   <div style="margin-top:20px;padding:18px;background:#090e17;border:1px solid #263140;border-radius:10px;">
     <p>Toplam Ürün</p>
@@ -206,6 +215,7 @@ button:disabled {
     <h2 id="totalCategories">0</h2>
   </div>
 
+  </div>
   <div class="divider"></div>
   <section id="salesAnalytics">
     <h2>Satış Analizi</h2>
@@ -226,7 +236,7 @@ button:disabled {
   </section>
   <div class="divider"></div>
 
-<h2>Kategori Yönetimi</h2>
+<h2 id="studio-categories" class="studio-section-title">Kategori Yönetimi</h2>
 
 <form id="addCategoryForm" style="margin-top:20px;">
 
@@ -262,7 +272,7 @@ button:disabled {
   
 <div class="divider"></div>
 
-<h2>Sipariş Yönetimi</h2>
+<h2 id="studio-orders" class="studio-section-title">Sipariş Yönetimi</h2>
 
 <div style="margin-top:15px;">
   <button type="button" id="showOrders">
@@ -276,7 +286,7 @@ button:disabled {
 
 
 <div class="divider"></div>
-  <h2>Ürün Yönetimi</h2>
+  <h2 id="studio-products" class="studio-section-title">Ürün Yönetimi</h2>
 <div class="divider"></div>
 
 <h2>Yeni Ürün Ekle</h2>
@@ -1079,7 +1089,8 @@ document.getElementById("logoutButton").addEventListener("click", async function
 </script>
 
 <script src="studio-collections.js"></script>
-<script src="studio-production.js?v=3"></script>
+<script src="studio-production.js?v=4"></script>
+<script src="studio-workspace.js?v=1"></script>
 </body>
 </html>
 
