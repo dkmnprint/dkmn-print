@@ -29,3 +29,6 @@ body:has(#dashboard:not([hidden])) .login > .footer{color:#88839e;border-top:1px
 #dashboard a:focus-visible,#dashboard button:focus-visible,#dashboard input:focus-visible,#dashboard summary:focus-visible,.studio-back:focus-visible{outline:2px solid #d9c2ff;outline-offset:3px}
 @media(max-width:650px){.studio-page-heading{flex-direction:column}.studio-metrics{gap:8px}#dashboard .studio-metrics > div{padding:14px!important}.studio-workspace-nav{top:3px;margin:12px 0}.studio-workspace-nav a{font-size:12px;padding:7px 9px}#dashboard button{max-width:100%}}
 @media(prefers-reduced-motion:reduce){#dashboard button{transition:none}}
+.studio-workspace-nav a[aria-current=location]{background:#342846;color:#ebd9ff;border-color:#5b4772}
+.login-center-link{display:inline-block;margin-top:12px;text-decoration:none}
+body:has(#dashboard:not([hidden])) .login-center-link{display:none}
