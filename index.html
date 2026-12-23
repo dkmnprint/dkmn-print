@@ -344,6 +344,7 @@ footer {
 <link rel="stylesheet" href="collection.css">
 <link rel="stylesheet" href="brand.css?v=5">
 <script src="favorites.js?v=1"></script>
+<link rel="stylesheet" href="home-highlights.css?v=1">
 </head>
 
 <body>
@@ -400,6 +401,11 @@ footer {
   </div>
 </section>
 
+<section class="home-feature" id="urun-shortlar">
+<div class="feature-head"><div><div class="feature-kicker">DKMN PRINT · KISA VİDEOLAR</div><h2>Ürün Shorts</h2><p class="feature-sub">Ürünleri küçük kare vitrinde keşfet.</p></div>
+<div class="feature-controls"><button id="shortPrev" aria-label="Önceki ürünler">←</button><button id="shortNext" aria-label="Sonraki ürünler">→</button></div></div>
+<div id="shortsTrack" class="shorts-track" tabindex="0" aria-label="Ürün kısa videoları"></div>
+</section>
 <section class="wrap section" id="urunler">
 
   <div class="section-head">
@@ -435,6 +441,10 @@ footer {
   </section>
 </div>
 
+<section class="home-feature" id="musteri-yorumlari">
+<div class="feature-head"><div><div class="feature-kicker">DKMN PRINT · MÜŞTERİ DENEYİMLERİ</div><h2>Müşterilerimiz ne diyor?</h2><p class="feature-sub">Öne çıkan deneyimler ve değerlendirmeler.</p></div></div>
+<div id="reviewGrid" class="review-grid" aria-live="polite"></div>
+</section>
 <section class="wrap section" id="hakkimizda">
   <div class="notice">
     <strong>DKMN PRINT hakkında</strong><br>
@@ -714,5 +724,6 @@ console.log("DKMN PRINT - Supabase bağlantısı hazır.");
 
 <script>document.body.dataset.collectionHome = "true";</script>
 <script src="collections.js?v=4"></script>
+<script src="home-highlights.js?v=1"></script>
 </body>
 </html>
