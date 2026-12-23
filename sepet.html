@@ -144,6 +144,11 @@ function renderCart(){
       Number(product.price).toLocaleString("tr-TR")+" TL";
 
     info.append(name,price);
+    const custom=product.custom;
+    if(custom&&(custom.color||custom.material||custom.name)){
+      const line=document.createElement("p");line.className="muted";
+      line.textContent=[custom.color&&"Renk: "+custom.color,custom.material&&"Malzeme: "+custom.material,custom.name&&"Yazı: "+custom.name].filter(Boolean).join(" · ");info.append(line);
+    }
 
     const controls=document.createElement("div");
     controls.className="controls";
