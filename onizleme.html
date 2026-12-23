@@ -10,10 +10,28 @@ label{display:block;font-weight:650;margin:14px 0 6px}input,button{font:inherit}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
 body.embed header,body.embed main > .kicker,body.embed main > h1,body.embed main > .muted,body.embed aside{display:none}
 body.embed main{width:100%;padding:0;margin:0}body.embed .layout{display:block;margin:0}body.embed .panel{padding:10px;border:0}body.embed canvas{height:245px}body.embed .hint{margin:6px 0}body.embed .stat{margin:6px}
-</style><script>if(new URLSearchParams(location.search).has("model"))document.documentElement.classList.add("model-embed");</script></head><body><script>if(document.documentElement.classList.contains("model-embed"))document.body.classList.add("embed");</script><header><nav class="wrap"><a class="brand" href="index.html">DKMN PRINT</a><a href="teklif.html">Özel üretim teklifi →</a></nav></header>
+</style><script>if(new URLSearchParams(location.search).has("model"))document.documentElement.classList.add("model-embed");</script><link rel="stylesheet" href="storefront.css?v=1">
+<script src="storefront.js?v=1" defer></script>
+</head><body class="shop-page"><script>if(document.documentElement.classList.contains("model-embed"))document.body.classList.add("embed");</script><header class="shop-header"><div class="shop-header-inner">
+<a class="shop-logo" href="index.html" aria-label="DKMN PRINT ana sayfa"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a>
+<nav class="shop-nav-links" id="shopNav" aria-label="Mağaza menüsü">
+<a href="urunler.html">Ürünler</a>
+<a href="kategori-listesi.html">Kategoriler</a>
+<a href="teklif.html">Özel üretim</a>
+<a href="hakkimizda.html">Hakkımızda</a>
+<a class="shop-mobile-link" href="hesap.html">Hesabım</a><a class="shop-mobile-link" href="favoriler.html">Favorilerim</a>
+</nav>
+<button class="shop-menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="shopNav" aria-expanded="false"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="shop-actions"><a class="shop-action" href="favoriler.html" aria-label="Favorilerim" title="Favorilerim"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.3-8.8 10.6-8.8 10.6S3.2 12.9 3.2 8.6c0-4.5 5.8-6.3 8.8-2.4 3-3.9 8.8-2.1 8.8 2.4z"/></svg></a>
+<a class="shop-action" href="hesap.html" aria-label="Hesabım" title="Hesabım"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></a>
+<a class="shop-cart" href="sepet.html" aria-label="Alışveriş sepeti"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6M9 20h.01M17 20h.01"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span class="cart-label">Sepet</span><span class="shop-cart-count" data-cart-count>0</span></a></div>
+</div></header>
 <main class="wrap"><div class="kicker">DKMN PRINT · 3D STÜDYO</div><h1>Model önizleme</h1><p class="muted">Örnek modeli incele veya kendi STL dosyanı tarayıcıda aç.</p>
 <div class="layout"><section class="panel"><canvas id="view" aria-label="Döndürülebilir 3D model önizlemesi"></canvas><p class="hint">Döndürmek için sürükle. Yakınlaştırmak için tekerleği veya aşağıdaki düğmeleri kullan.</p><div class="actions"><button id="plus">Yakınlaştır +</button><button id="minus">Uzaklaştır −</button><button id="reset">Görünümü sıfırla</button></div></section>
 <aside class="panel"><h2>Model ayarları</h2><label for="file">STL dosyası aç</label><input id="file" type="file" accept=".stl"><p class="hint">Dosya bu cihazda görüntülenir, sunucuya gönderilmez. En fazla 25 MB.</p>
 <label for="color">Görünüm rengi</label><input type="color" id="color" value="#b494ef"><div class="stat" id="info" role="status"></div><div class="actions"><button id="sample">Örnek modele dön</button></div>
 <p><a href="teklif.html">Üretim teklifi oluştur →</a></p></aside></div></main>
-<script src="viewer.js?v=2"></script></body></html>
+<script src="viewer.js?v=2"></script><footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
+<nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
+<div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>
+</body></html>

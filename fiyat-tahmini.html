@@ -1,7 +1,22 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Özel Üretim Fiyat Tahmini | DKMN PRINT</title><link rel="stylesheet" href="brand.css?v=6">
 <style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#0a0d18;color:#f4efff;font:16px/1.55 system-ui,sans-serif}.wrap{width:min(920px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid #39334b}nav{display:flex;justify-content:space-between;gap:12px}a{color:#d0b0ff;text-decoration:none}main{padding:40px 0}.tag{color:#c7a5ff;font-weight:800;font-size:12px;letter-spacing:2px}h1{font-size:clamp(30px,5vw,48px);line-height:1.15}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#171a2d;border:1px solid #37314d;border-radius:18px;padding:22px}.muted{color:#b2a9c3}label{display:block;margin:14px 0}input{display:block;width:100%;margin-top:5px;padding:12px;background:#101426;border:1px solid #49415e;color:#fff;border-radius:9px;font:inherit}.amount{font-size:32px;font-weight:800;color:#d3b6ff}.btn{display:inline-block;margin-top:14px;padding:12px 16px;border-radius:10px;background:#c8a4ff;color:#170d29;font-weight:800}@media(max-width:640px){.layout{grid-template-columns:1fr}}</style>
-</head><body><header><nav class="wrap"><a href="index.html">DKMN PRINT</a><a href="teklif.html">Özel üretim talebi →</a></nav></header>
+<link rel="stylesheet" href="storefront.css?v=1">
+<script src="storefront.js?v=1" defer></script>
+</head><body class="shop-page"><header class="shop-header"><div class="shop-header-inner">
+<a class="shop-logo" href="index.html" aria-label="DKMN PRINT ana sayfa"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a>
+<nav class="shop-nav-links" id="shopNav" aria-label="Mağaza menüsü">
+<a href="urunler.html">Ürünler</a>
+<a href="kategori-listesi.html">Kategoriler</a>
+<a href="teklif.html" aria-current="page">Özel üretim</a>
+<a href="hakkimizda.html">Hakkımızda</a>
+<a class="shop-mobile-link" href="hesap.html">Hesabım</a><a class="shop-mobile-link" href="favoriler.html">Favorilerim</a>
+</nav>
+<button class="shop-menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="shopNav" aria-expanded="false"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="shop-actions"><a class="shop-action" href="favoriler.html" aria-label="Favorilerim" title="Favorilerim"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.3-8.8 10.6-8.8 10.6S3.2 12.9 3.2 8.6c0-4.5 5.8-6.3 8.8-2.4 3-3.9 8.8-2.1 8.8 2.4z"/></svg></a>
+<a class="shop-action" href="hesap.html" aria-label="Hesabım" title="Hesabım"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></a>
+<a class="shop-cart" href="sepet.html" aria-label="Alışveriş sepeti"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6M9 20h.01M17 20h.01"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span class="cart-label">Sepet</span><span class="shop-cart-count" data-cart-count>0</span></a></div>
+</div></header>
 <main class="wrap"><div class="tag">DKMN PRINT · ÖZEL ÜRETİM</div><h1>Fiyat tahmini</h1><p class="muted">Baskı bilgilerinle yaklaşık bir tutar hesapla. Kesin fiyat, model incelendikten sonra belirlenir.</p>
 <p id="state" role="status">Tahmin ayarları yükleniyor…</p><div id="layout" class="layout" hidden>
 <form id="estimate" class="panel"><h2>Baskı bilgileri</h2>
@@ -9,4 +24,7 @@
 <label>Parça başına baskı süresi (saat)<input id="hours" type="number" min="0.01" step="any" required></label>
 <label>Adet<input id="qty" type="number" min="1" step="1" value="1" required></label></form>
 <section class="panel"><h2>Tahmini toplam</h2><div id="amount" class="amount" aria-live="polite">—</div><p id="unit" class="muted">Baskı bilgilerini girin.</p><p class="muted">Malzeme ve süre tahminlerini dilimleyicinizden alabilirsiniz. Kargo ve özel yüzey işlemleri ayrıca değerlendirilebilir.</p><a id="quote" class="btn" href="teklif.html">Teklif iste →</a></section>
-</div></main><script src="fiyat-tahmini.js?v=3"></script></body></html>
+</div></main><script src="fiyat-tahmini.js?v=3"></script><footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
+<nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
+<div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>
+</body></html>

@@ -1,7 +1,22 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ürün Karşılaştırma | DKMN PRINT</title><link rel="stylesheet" href="brand.css?v=5">
 <style>*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,sans-serif}.wrap{width:min(1100px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid #343b58}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#c3a8fa;text-decoration:none}main{padding:36px 0 70px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:8px 0}.muted{color:#b7bed4}.kicker{font-size:12px;color:#c3a8fa;letter-spacing:.15em;font-weight:800}.scroll{overflow:auto;margin-top:24px;border:1px solid #343b58;border-radius:16px}table{width:100%;border-collapse:collapse;background:#171d33}th,td{padding:15px;text-align:left;vertical-align:top;border-bottom:1px solid #343b58;min-width:180px;overflow-wrap:anywhere}th:first-child,td:first-child{min-width:110px;color:#c3a8fa}img{width:100%;max-width:230px;aspect-ratio:1;object-fit:cover;border-radius:10px}button{padding:8px 12px;border:1px solid #604c7e;border-radius:9px;background:#302543;color:#e6d6ff;cursor:pointer;font:700 14px system-ui}</style>
-<script src="compare.js?v=1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><header><nav class="wrap"><a href="index.html">DKMN PRINT</a><a href="urunler.html">← Ürünlere dön</a></nav></header>
+<script src="compare.js?v=1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link rel="stylesheet" href="storefront.css?v=1">
+<script src="storefront.js?v=1" defer></script>
+</head>
+<body class="shop-page"><header class="shop-header"><div class="shop-header-inner">
+<a class="shop-logo" href="index.html" aria-label="DKMN PRINT ana sayfa"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a>
+<nav class="shop-nav-links" id="shopNav" aria-label="Mağaza menüsü">
+<a href="urunler.html">Ürünler</a>
+<a href="kategori-listesi.html">Kategoriler</a>
+<a href="teklif.html">Özel üretim</a>
+<a href="hakkimizda.html">Hakkımızda</a>
+<a class="shop-mobile-link" href="hesap.html">Hesabım</a><a class="shop-mobile-link" href="favoriler.html">Favorilerim</a>
+</nav>
+<button class="shop-menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="shopNav" aria-expanded="false"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="shop-actions"><a class="shop-action" href="favoriler.html" aria-label="Favorilerim" title="Favorilerim"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.3-8.8 10.6-8.8 10.6S3.2 12.9 3.2 8.6c0-4.5 5.8-6.3 8.8-2.4 3-3.9 8.8-2.1 8.8 2.4z"/></svg></a>
+<a class="shop-action" href="hesap.html" aria-label="Hesabım" title="Hesabım"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></a>
+<a class="shop-cart" href="sepet.html" aria-label="Alışveriş sepeti"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6M9 20h.01M17 20h.01"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span class="cart-label">Sepet</span><span class="shop-cart-count" data-cart-count>0</span></a></div>
+</div></header>
 <main class="wrap"><div class="kicker">DKMN PRINT · KOLEKSİYON</div><h1>Ürünleri karşılaştır</h1><p class="muted">Katalogdan en fazla üç ürün seçerek fiyat ve stok bilgilerini yan yana incele.</p><p id="status" role="status"></p><div id="table" class="scroll" hidden></div><p><a href="urunler.html">Katalogdan ürün seç →</a></p></main>
 <script>
 const client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");
@@ -30,4 +45,7 @@ async function render(){
  }catch{status.textContent="Ürünler yüklenemedi. Sayfayı yenileyin.";}
 }
 window.addEventListener("dkmn-compare",render);window.addEventListener("storage",render);render();
-</script></body></html>
+</script><footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
+<nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
+<div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>
+</body></html>
