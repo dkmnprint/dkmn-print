@@ -1,6 +1,5 @@
 (() => {
 const el=id=>document.getElementById(id);
-const client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");
 const money=n=>n.toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
 let rates;
 function calculate(){
@@ -13,11 +12,11 @@ function calculate(){
  el("quote").href="teklif.html?"+new URLSearchParams({grams:g,hours:h,qty:q}).toString();
 }
 async function init(){
- const {data,error}=await client.from("storefront_settings").select("estimate_enabled,estimate_price_per_gram,estimate_price_per_hour,estimate_setup_fee").eq("id",1).maybeSingle();
- if(error){el("state").textContent="Tahmin ayarları şu anda alınamıyor ("+String(error.code||"veri") +").";return;}
- if(!data){el("state").textContent="Tahmin ayarları henüz bulunmuyor.";return;}
- const vals=[data.estimate_price_per_gram,data.estimate_price_per_hour,data.estimate_setup_fee];
- if(!data.estimate_enabled||vals.some(v=>v==null||!Number.isFinite(Number(v))||Number(v)<0)){
+ const response=await fetch("estimate-rates.json",{cache:"no-store"});
+ if(!response.ok)throw Error();
+ const data=await response.json();
+ const vals=[data.price_per_gram,data.price_per_hour,data.setup_fee];
+ if(!data.enabled||vals.some(v=>v==null||!Number.isFinite(Number(v))||Number(v)<0)){
   el("state").textContent="Fiyat tahmini henüz etkin değil. Özel üretim talebi bağlantısından teklif isteyebilirsiniz.";return;
  }
  rates={gram:Number(vals[0]),hour:Number(vals[1]),setup:Number(vals[2])};
