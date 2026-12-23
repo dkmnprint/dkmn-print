@@ -92,3 +92,7 @@ body:has(#dashboard) .logo {color:#d4b8ff}
 body:has(#dashboard) #dashboard > h1 {color:#f3eaff}
 body:has(#dashboard) #dashboard .divider {background:linear-gradient(90deg,#7457a0,#343b58,transparent)}
 body:has(#dashboard) #dashboard > h2 {color:#ddcaff}
+
+.favorite-button{display:block;width:100%;margin-top:10px;padding:9px 12px;border:1px solid #584773;border-radius:10px;background:#26213b;color:#decaff;font:700 13px system-ui;cursor:pointer}
+.favorite-button:hover,.favorite-button[aria-pressed=true]{background:#40305c;border-color:#a882df;color:#f2e7ff}
+.collection-body .collection-more{display:block;margin-top:12px}
