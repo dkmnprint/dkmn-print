@@ -718,6 +718,7 @@ document.getElementById("showOrders").addEventListener("click", async function()
       <p><strong>Adres:</strong> ${escapeHtml(order.shipping_address)}</p>
       <p><strong>Tutar:</strong> ${Number(order.total).toFixed(2)} TL</p>
       <p><strong>Ödeme:</strong> ${escapeHtml(order.payment_status)}</p>
+      <p><strong>Sipariş notu:</strong> ${escapeHtml(order.customer_note || "-")}</p>
     `;
 
     const statusLabel = document.createElement("p");
@@ -1078,6 +1079,7 @@ document.getElementById("logoutButton").addEventListener("click", async function
 </script>
 
 <script src="studio-collections.js"></script>
+<script src="studio-production.js?v=1"></script>
 </body>
 </html>
 
