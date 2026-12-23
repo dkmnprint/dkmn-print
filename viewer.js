@@ -73,4 +73,16 @@ el("file").onchange=async()=>{const file=el("file").files[0];if(!file)return;try
  setMesh(parseSTL(await file.arrayBuffer()),file.name);
 }catch(e){el("info").textContent=e.message||"Model açılamadı.";}};
 new ResizeObserver(schedule).observe(canvas);sample();
+const modelUrl=new URLSearchParams(location.search).get("model");
+if(modelUrl){
+ el("info").textContent="Model yükleniyor…";
+ (async()=>{
+  const response=await fetch(modelUrl);
+  if(!response.ok)throw Error("Model indirilemedi.");
+  if(Number(response.headers.get("content-length"))>25*1024*1024)throw Error("Model 25 MB sınırını aşıyor.");
+  const data=await response.arrayBuffer();
+  if(data.byteLength>25*1024*1024)throw Error("Model 25 MB sınırını aşıyor.");
+  setMesh(parseSTL(data),"Ürün modeli");
+ })().catch(e=>{mesh=[];schedule();el("info").textContent=e.message||"Model görüntülenemedi.";});
+}
 })();
