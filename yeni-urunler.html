@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bu Ayın Yenileri | DKMN PRINT</title><link rel="stylesheet" href="collection.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="favorites.js?v=1"></script></head>
 <body>
 <header><nav class="collection-wrap collection-nav"><a class="collection-brand" href="index.html">DKMN <span>PRINT</span></a>
 <div class="collection-links"><a href="index.html">Ana sayfa</a><a href="populer-urunler.html">Çok satanlar</a><a href="sepet.html">Sepet <span id="sepet-sayisi">0</span></a></div></nav></header>
@@ -10,6 +10,6 @@
 <div class="collection-grid" data-collection="new"></div></main>
 <footer class="collection-footer"><div class="collection-wrap">© DKMN PRINT</div></footer>
 <script>const supabaseClient=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");</script>
-<script src="collections.js"></script>
+<script src="collections.js?v=4"></script>
 <script>document.getElementById("sepet-sayisi").textContent=(()=>{try{return JSON.parse(localStorage.getItem("dkmn_sepet")||"[]").reduce((n,p)=>n+Number(p.quantity||0),0)}catch{return 0}})();</script>
 </body></html>
