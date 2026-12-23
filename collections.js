@@ -90,6 +90,10 @@
       const type = box.dataset.collection;
       try {
         const products=await allProducts(type,box.dataset.home==="true");
+        if (!products.length) {
+          status(box, type === "popular" ? "Henüz popüler ürün verisi bulunmuyor." : "Bu ay eklenen ürün bulunmuyor.");
+          continue;
+        }
         let rows = (products || []).map(p => ({p,units:null}));
         if (type === "popular") {
           const result = await client.rpc("storefront_sales_totals");
@@ -103,7 +107,11 @@
         else box.replaceChildren(...rows.map((r,i) => card(r.p,i,r.units)));
       } catch (error) {
         console.error("Koleksiyon yüklenemedi", error);
-        status(box,"Koleksiyon şu anda yüklenemiyor.");
+        status(box,"Ürünler şu anda yüklenemiyor.");
+        const retry = make("button", "collection-button", "Yeniden dene");
+        retry.type = "button";
+        retry.addEventListener("click", () => load());
+        box.append(retry);
       }
     }
   }
