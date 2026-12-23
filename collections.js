@@ -42,7 +42,9 @@
     const button = make("button","collection-button", Number(p.stock) > 0 ? "Sepete ekle" : "Stokta yok");
     button.disabled = Number(p.stock) <= 0;
     button.addEventListener("click", () => addCart(p));
-    body.append(button);
+    const detail=make("a","collection-more","Detay ve kişiselleştir →");
+    detail.href="urun-detay.html?id="+encodeURIComponent(p.id);
+    body.append(detail,button);
     if(window.dkmnFavorites) body.append(window.dkmnFavorites.button(p.id));
     article.append(body); return article;
   }
