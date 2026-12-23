@@ -96,3 +96,13 @@ body:has(#dashboard) #dashboard > h2 {color:#ddcaff}
 .favorite-button{display:block;width:100%;margin-top:10px;padding:9px 12px;border:1px solid #584773;border-radius:10px;background:#26213b;color:#decaff;font:700 13px system-ui;cursor:pointer}
 .favorite-button:hover,.favorite-button[aria-pressed=true]{background:#40305c;border-color:#a882df;color:#f2e7ff}
 .collection-body .collection-more{display:block;margin-top:12px}
+
+@media(max-width:760px){
+  body:has(.hero) header{height:auto;min-height:68px}
+  body:has(.hero) header .nav{flex-wrap:wrap;gap:10px;padding:12px 0}
+  body:has(.hero) header .links{display:flex;order:3;width:100%;gap:8px;overflow-x:auto;padding:2px 0 5px;white-space:nowrap}
+  body:has(.hero) header .links a{padding:5px 9px;border:1px solid #343b58;border-radius:20px;font-size:12px}
+  body:has(.hero) .hero{padding:38px 0 32px;gap:22px}
+  body:has(.hero) .hero .actions .btn{justify-content:center}
+  .toolbar .filter,.toolbar .search{min-width:0;max-width:100%}
+}
