@@ -187,7 +187,7 @@ async function loadSettings(){
         for(const p of cart){
           const current=byId.get(Number(p.id));p.price=Number(current.price);p.name=current.name;
           const row=document.createElement("div");row.className="line";
-          const name=document.createElement("span");name.textContent=p.name+" × "+p.quantity;
+          const name=document.createElement("span");name.textContent=p.name+" × "+p.quantity+(p.custom?[p.custom.color,p.custom.material,p.custom.name].filter(Boolean).map(x=>" · "+x).join(""):"");
           const amount=document.createElement("strong");amount.textContent=money(p.price*Number(p.quantity));
           row.append(name,amount);el("items").append(row);total+=p.price*Number(p.quantity);
         }
@@ -218,9 +218,12 @@ el("placeOrder").addEventListener("click",async()=>{
   busy=true;el("placeOrder").disabled=true;el("back").disabled=true;
   el("orderMessage").textContent="Sipariş oluşturuluyor…";
   const company=el("invoiceType").value==="company";
+  const customNotes=cart.filter(p=>p.custom&&(p.custom.color||p.custom.material||p.custom.name)).map(p=>
+    [p.name+" × "+p.quantity,p.custom.color&&"Renk: "+p.custom.color,p.custom.material&&"Malzeme: "+p.custom.material,p.custom.name&&"Yazı: "+p.custom.name].filter(Boolean).join(" · ")
+  ).join("\n");
   const details={
     customer_name:value("first")+" "+value("last"),customer_email:value("email"),customer_phone:value("phone"),
-    shipping_address:deliveryAddress(),customer_note:value("note"),invoice_type:value("invoiceType"),
+    shipping_address:deliveryAddress(),customer_note:[value("note"),customNotes&&"Ürün kişiselleştirmeleri:\n"+customNotes].filter(Boolean).join("\n\n"),invoice_type:value("invoiceType"),
     invoice_name:invoiceName(),invoice_address:invoiceAddress(),
     expected_total:(total+Number(settings.checkout_shipping_fee)).toFixed(2),
     invoice_tax_office:company?value("taxOffice"):"",
