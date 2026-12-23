@@ -484,14 +484,11 @@ function urunKartiniOlustur(urun, index) {
     sepeteEkle(urun);
   };
 
-  govde.append(
-    etiket,
-    baslik,
-    aciklama,
-    fiyat,
-    stok,
-    ekleButonu
-  );
+  const detailLink=document.createElement("a");
+  detailLink.href="urun-detay.html?id="+encodeURIComponent(urun.id);
+  detailLink.textContent="Detay ve kişiselleştir →";
+  detailLink.style.cssText="display:block;margin:10px 0;color:#d0b1ff";
+  govde.append(etiket,baslik,aciklama,fiyat,stok,detailLink,ekleButonu);
 
   kart.append(foto, govde);
 
