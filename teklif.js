@@ -12,11 +12,11 @@
     const f=form.elements, model=f.model.files[0];
     const val=name=>f[name].value.trim()||"—";
     text.value=["DKMN PRINT özel üretim teklif talebi",
-      "Proje: "+val("project"),"Kullanım amacı: "+val("purpose"),
+      "Proje: "+val("project"),"Çizim programı: "+val("designApp"),"Kullanım amacı: "+val("purpose"),
       "Ölçüler (mm): "+val("dimensions"),"Adet: "+val("quantity"),
       "Malzeme: "+val("material"),"Renk: "+val("color"),"Yüzey: "+val("finish"),
       "Tolerans: "+val("tolerance"),"İstenen teslim tarihi: "+val("deadline"),
-      "Model dosyası: "+(model?model.name:"Yok"),"İletişim: "+val("contact"),
+      "Model dosyası: "+(model?model.name:"Yok"),"Referans resmi: "+(f.referenceImage.files[0]?.name||"Yok"),"İletişim: "+val("contact"),
       "Açıklama: "+val("notes")].join("\n");
     result.hidden=false;email.hidden=!QUOTE_EMAIL;
     if(QUOTE_EMAIL) email.href="mailto:"+QUOTE_EMAIL+"?subject="+encodeURIComponent("DKMN PRINT teklif talebi")+"&body="+encodeURIComponent(text.value);
@@ -28,22 +28,30 @@
   });
   document.getElementById("exportQuote").addEventListener("click",()=>{
     const f=form.elements,model=f.model.files[0],fields={};
-    for(const key of ["project","purpose","dimensions","quantity","material","color","finish","tolerance","deadline","contact","notes"]) fields[key]=f[key].value.trim();
+    for(const key of ["project","purpose","dimensions","quantity","material","color","finish","tolerance","deadline","contact","notes","designApp"]) fields[key]=f[key].value.trim();
     fields.modelName=model?model.name:"";
+    fields.referenceImageName=f.referenceImage.files[0]?.name||"";
     const data={format:"dkmn-quote-v1",createdAt:new Date().toISOString(),fields};
     const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
     const a=document.createElement("a");a.href=url;a.download="DKMN-teklif.json";a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
     status.textContent="Studio dosyası indirildi. 3D model dosyasını ayrıca paylaşın.";
   });
+  let previewUrl="";
+  form.elements.referenceImage.addEventListener("change",()=>{
+    if(previewUrl)URL.revokeObjectURL(previewUrl);
+    const image=form.elements.referenceImage.files[0],preview=document.getElementById("referencePreview");
+    if(!image){preview.hidden=true;preview.removeAttribute("src");return;}
+    previewUrl=URL.createObjectURL(image);preview.src=previewUrl;preview.hidden=false;
+  });
   const share=document.getElementById("shareQuote");
   share.addEventListener("click",async()=>{
-    const model=form.elements.model.files[0];
-    if(!model){status.textContent="Önce bir model dosyası seçin.";return;}
-    if(!navigator.share || !navigator.canShare || !navigator.canShare({files:[model]})){
+    const files=[form.elements.model.files[0],form.elements.referenceImage.files[0]].filter(Boolean);
+    if(!files.length){status.textContent="Önce bir model veya resim seçin.";return;}
+    if(!navigator.share || !navigator.canShare || !navigator.canShare({files})){
       status.textContent="Bu tarayıcı dosya paylaşımını desteklemiyor. Metni indirin ve model dosyasını kullandığınız uygulamaya ayrıca ekleyin.";return;
     }
-    try{await navigator.share({title:"DKMN PRINT özel üretim teklifi",text:text.value,files:[model]});status.textContent="Paylaşım penceresi kapandı.";}
+    try{await navigator.share({title:"DKMN PRINT özel üretim teklifi",text:text.value,files});status.textContent="Paylaşım penceresi kapandı.";}
     catch{status.textContent="Paylaşım tamamlanmadı.";}
   });
   document.getElementById("downloadQuote").addEventListener("click",()=>{
