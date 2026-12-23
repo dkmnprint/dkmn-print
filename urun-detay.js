@@ -36,7 +36,8 @@ async function loadRelated(p){
 async function init(){
  if(!Number.isSafeInteger(id)||id<1)throw Error("Geçersiz ürün bağlantısı.");
  const {data:p,error}=await client.from("products").select("id,name,description,price,stock,image_url,model_url,customization_colors,customization_materials,allow_name_customization,estimated_production_days,category_id").eq("id",id).eq("is_active",true).maybeSingle();
- if(error||!p)throw Error("Ürün bulunamadı veya şu anda görüntülenemiyor.");
+ if(error)throw Error("Ürün bilgileri şu anda yüklenemiyor.");
+ if(!p)throw Error("Ürün bulunamadı veya satışta değil.");
  document.title=p.name+" | DKMN PRINT";el("name").textContent=p.name;el("description").textContent=p.description||"";
  el("price").textContent=money(p.price);el("availability").textContent=Number(p.stock)>0?"Stokta · "+p.stock+" adet":"Stokta yok";
  el("lead").textContent=Number(p.estimated_production_days)>0?"Tahmini üretim süresi: "+p.estimated_production_days+" gün":"";
