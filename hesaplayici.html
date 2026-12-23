@@ -1,0 +1,21 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Üretim Hesaplayıcı | DKMN PRINT</title><link rel="stylesheet" href="brand.css?v=4">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,Arial,sans-serif}.wrap{width:min(1000px,92%);margin:auto}header{border-bottom:1px solid #343b58;padding:18px 0}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#c3a8fa;text-decoration:none}.brand{color:#f6f3ff;font-weight:900;letter-spacing:1px}main{padding:36px 0 70px}h1{font-size:clamp(34px,5vw,50px);line-height:1.1;letter-spacing:-.04em;margin:8px 0}.kicker{color:#c3a8fa;font-size:12px;letter-spacing:.16em;font-weight:800}.muted{color:#b7bed4}.layout{display:grid;grid-template-columns:1.3fr .8fr;gap:20px;align-items:start;margin-top:25px}.panel{background:linear-gradient(145deg,#191f36,#12182b);border:1px solid #343b58;border-radius:18px;padding:22px}fieldset{border:1px solid #414761;border-radius:12px;margin:0 0 18px;padding:14px;min-width:0}legend{font-weight:800;color:#c3a8fa;padding:0 5px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;font-size:14px;font-weight:650}input{width:100%;margin-top:5px;padding:11px;background:#0e1427;border:1px solid #454b68;color:#f6f3ff;border-radius:9px;font:inherit}button{background:#29223e;color:#eadbff;border:1px solid #504568;border-radius:10px;padding:10px 15px;font:700 14px system-ui;cursor:pointer}.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #343b58;padding:10px 0}.total{font-size:23px;font-weight:800;color:#d8c3ff}.notice{color:#ffdbac;background:#36291c;border:1px solid #725632;border-radius:10px;padding:12px;font-size:14px;margin:15px 0}@media(max-width:700px){.layout,.fields{grid-template-columns:1fr}}
+</style></head><body><header><nav class="wrap"><a class="brand" href="index.html">DKMN PRINT</a><a href="teklif.html">Özel üretim teklifi →</a></nav></header>
+<main class="wrap"><div class="kicker">DKMN PRINT · ÜRETİM ARAÇLARI</div><h1>Üretim maliyeti hesapla</h1><p class="muted">Baskı süresi ve malzeme tüketimi üzerinden kendi maliyet tahminini oluştur.</p>
+<div class="layout"><form id="calc" class="panel">
+<fieldset><legend>Baskı bilgileri</legend><div class="fields">
+<label>Parça başına malzeme (g)<input id="grams" type="number" min="0" step="any" value="50" required></label>
+<label>Parça başına süre (saat)<input id="hours" type="number" min="0" step="any" value="3" required></label>
+<label>Adet<input id="qty" type="number" min="1" step="1" value="1" required></label>
+<label>Fire (%)<input id="waste" type="number" min="0" max="100" step="any" value="10" required></label>
+</div></fieldset>
+<fieldset><legend>Birim maliyetler</legend><div class="fields">
+<label>Malzeme (TL/kg)<input id="material" type="number" min="0" step="any" placeholder="Tutar girin" required></label>
+<label>Makine (TL/saat)<input id="machine" type="number" min="0" step="any" placeholder="Tutar girin" required></label>
+<label>Toplam işçilik (TL)<input id="labor" type="number" min="0" step="any" value="0" required></label>
+<label>Diğer maliyetler (TL)<input id="other" type="number" min="0" step="any" value="0" required></label>
+</div></fieldset><button type="reset">Sıfırla</button></form>
+<aside class="panel"><h2>Hesap özeti</h2><div id="result" aria-live="polite"><p class="muted">Birim maliyetleri girerek tahmini hesapla.</p></div>
+<div class="notice">Başlangıç ölçüleri örnektir. Sonuç satış fiyatı veya bağlayıcı teklif içermez.</div><a href="teklif.html">Teklif formuna git →</a></aside></div></main>
+<script src="hesaplayici.js?v=1"></script></body></html>
