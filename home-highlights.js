@@ -11,9 +11,9 @@ function shortCard(p,clip){
   video.addEventListener("play",()=>{for(const v of track.querySelectorAll("video"))if(v!==video)v.pause();});
   media.append(video,make("span","short-label","VİDEO"));
  }else{
-  if(poster){const img=make("img");img.src=poster;img.alt=p.name||"Ürün";img.loading="lazy";media.append(img);}
-  else media.append(make("span","short-label","GÖRSEL YOK"));
-  if(poster)media.append(make("span","short-label","ÜRÜN VİTRİNİ"));
+  const placeholder=()=>{media.replaceChildren();media.classList.add("short-placeholder");media.setAttribute("role","img");media.setAttribute("aria-label","Ürün görseli hazırlanıyor");};
+  if(poster){const img=make("img");img.src=poster;img.alt=p.name||"Ürün";img.loading="lazy";img.onerror=placeholder;media.append(img,make("span","short-label","ÜRÜN VİTRİNİ"));}
+  else placeholder();
  }
  const body=make("div","short-body");body.append(make("h3","",clip?.title||p.name||"Ürün"));
  if(p.price!=null)body.append(make("p","",Number(p.price).toLocaleString("tr-TR",{style:"currency",currency:"TRY"})));
