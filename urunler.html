@@ -375,9 +375,10 @@ footer {
       autocomplete="off"
     >
 
-    <select id="kategori-filtre" class="filter">
+    <select id="kategori-filtre" class="filter" aria-label="Kategori">
       <option value="">Tüm kategoriler</option>
     </select>
+    <select id="urun-siralama" class="filter" aria-label="Ürünleri sırala"><option value="default">Varsayılan sıralama</option><option value="new">En yeni</option><option value="low">Fiyat artan</option><option value="high">Fiyat azalan</option><option value="name">Ada göre</option></select>
   </div>
 
   <div class="product-count" id="urun-sayisi">Ürünler yükleniyor...</div>
@@ -471,6 +472,11 @@ function urunleriGoster() {
     return aramayaUygun && kategoriyeUygun;
   });
 
+  const sort = document.getElementById("urun-siralama").value;
+  if (sort === "low") filtrelenmis.sort((a,b)=>Number(a.price)-Number(b.price));
+  if (sort === "high") filtrelenmis.sort((a,b)=>Number(b.price)-Number(a.price));
+  if (sort === "new") filtrelenmis.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if (sort === "name") filtrelenmis.sort((a,b)=>(a.name||"").localeCompare(b.name||"","tr"));
   urunSayisi.textContent = `${filtrelenmis.length} ürün listeleniyor`;
 
   urunListesi.innerHTML = "";
@@ -595,6 +601,7 @@ async function urunleriYukle() {
 
 aramaKutusu.addEventListener("input", urunleriGoster);
 kategoriFiltre.addEventListener("change", urunleriGoster);
+document.getElementById("urun-siralama").addEventListener("change", urunleriGoster);
 
 window.addEventListener("storage", event => {
   if (event.key === "dkmn_sepet") {
