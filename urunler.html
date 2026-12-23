@@ -336,6 +336,7 @@ footer {
 </style>
 <link rel="stylesheet" href="brand.css?v=3">
 <script src="favorites.js?v=1"></script>
+<script src="compare.js?v=1"></script>
 </head>
 
 <body>
@@ -349,6 +350,7 @@ footer {
       <a href="urunler.html">Ürünler</a>
       <a href="hesap.html">Hesabım</a>
       <a href="favoriler.html">Favorilerim</a>
+      <a href="karsilastir.html">Karşılaştır</a>
       <a href="sepet.html" class="cart-link">
         🛒 Sepet <span class="cart-count" id="sepet-sayisi">0</span>
       </a>
@@ -549,7 +551,7 @@ function urunleriGoster() {
 
     ekleButonu.addEventListener("click", () => sepeteEkle(urun));
 
-    govde.append(baslik, aciklama, alt, ekleButonu, window.dkmnFavorites.button(urun.id));
+    govde.append(baslik, aciklama, alt, ekleButonu, window.dkmnFavorites.button(urun.id), window.dkmnCompare.button(urun.id));
     kart.appendChild(govde);
     urunListesi.appendChild(kart);
   });
