@@ -118,7 +118,7 @@ exportRates.onclick=()=>{
  if(enabled.checked&&inputs.some(x=>x.value===""||!Number.isFinite(Number(x.value))||Number(x.value)<0)){en.textContent="Üç satış tutarını da girin.";return;}
  const value=x=>x.value===""?null:Number(x.value);
  const data={enabled:enabled.checked,price_per_gram:value(perGram),price_per_hour:value(perHour),setup_fee:value(setup)};
- const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\\n"],{type:"application/json"}));
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
  const a=make("a");a.href=url;a.download="estimate-rates.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  en.textContent="Dosya indirildi. Canlıya almak için GitHub’daki estimate-rates.json dosyasını bununla güncelleyin.";
 };
