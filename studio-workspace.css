@@ -1,0 +1,31 @@
+/* Studio workspace presentation */
+body:has(#dashboard){background:radial-gradient(ellipse at 12% 0,#29213e 0,transparent 38%),#0b0c16;color:#f5f1ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body:has(#dashboard) .login:has(#dashboard:not([hidden])){max-width:1440px!important;background:linear-gradient(145deg,#171827,#10111d);border:1px solid #302b44;border-radius:24px;padding:clamp(18px,3vw,42px);box-shadow:0 22px 75px #0005}
+body:has(#dashboard:not([hidden])) .login > .logo,body:has(#dashboard:not([hidden])) .login > .subtitle{display:none}
+body:has(#dashboard:not([hidden])) .login > .footer{color:#88839e;border-top:1px solid #302b44;padding-top:18px;margin-top:25px}
+#dashboard{min-width:0}#dashboard [hidden]{display:none!important}
+.studio-page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:clamp(20px,3vw,36px);border:1px solid #4b3c64;border-radius:19px;background:radial-gradient(ellipse at 90% 0,#493363 0,transparent 45%),linear-gradient(115deg,#252037,#171a2c)}
+.studio-kicker{color:#c6a5ff;font-weight:800;letter-spacing:.17em;font-size:11px}.studio-page-heading h1{font-size:clamp(29px,4.5vw,52px);line-height:1.12;letter-spacing:-.05em;margin:9px 0;color:#fff}
+.studio-page-heading .description{font-size:15px;color:#c4bbd5;margin:0}.studio-back{color:#dac3ff;background:#29223c;border:1px solid #514365;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:750;white-space:nowrap;text-decoration:none}
+.studio-workspace-nav{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:9px;margin:16px 0 22px;border:1px solid #39324b;border-radius:13px;background:#171724f5;backdrop-filter:blur(12px);scrollbar-width:thin}
+.studio-workspace-nav a{color:#c7bed8;border:1px solid transparent;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:none}
+.studio-workspace-nav a:hover,.studio-back:hover{background:#362945;border-color:#685383;color:#f0e4ff}
+#dashboard .studio-section-title{font-size:clamp(22px,2.5vw,30px);color:#e6d7ff;letter-spacing:-.035em;margin:12px 0}
+.studio-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#dashboard .studio-metrics > div{margin:0!important;background:linear-gradient(135deg,#28233d,#181a2c)!important;border:1px solid #473b5c!important;border-radius:15px!important;padding:20px!important;min-width:0}
+#dashboard .studio-metrics p{font-size:13px;color:#bfb4d0;font-weight:650}
+#dashboard .studio-metrics h2{font-size:clamp(30px,4vw,42px);line-height:1.2;color:#d5baff}
+#dashboard .divider{height:1px;margin:22px 0;background:linear-gradient(90deg,#51416b,#302b43,transparent)}
+#dashboard #salesAnalytics,#dashboard .production-tools{background:linear-gradient(145deg,#1d1b30,#141625)!important;border:1px solid #3c3450!important;border-radius:16px!important;padding:clamp(16px,2.5vw,26px)!important;margin:16px 0!important}
+#dashboard .production-tools details{background:#151626;border-color:#3b3450}
+#dashboard .production-tools summary{color:#d8beff}
+#dashboard button{width:auto;border-radius:10px;font-family:inherit;letter-spacing:.015em;transition:background .15s,transform .15s}
+#dashboard button:hover:not(:disabled){filter:brightness(1.1)}
+#dashboard input[type=checkbox]{width:auto;margin:0 7px 0 0;vertical-align:middle}
+#dashboard input:not([type=checkbox]),#dashboard textarea,#dashboard select{background:#111321;color:#f5efff;border:1px solid #49405b;border-radius:10px;font-family:inherit}
+#dashboard label{color:#c7bdd5;font-size:13px}
+#dashboard #orderArea > div,#dashboard #categoryArea > div,#dashboard #productArea > div{border-radius:13px!important;border-color:#3e3651!important;background:#151626!important}
+#dashboard [id],#dashboard .production-tools details{scroll-margin-top:80px}
+#dashboard a:focus-visible,#dashboard button:focus-visible,#dashboard input:focus-visible,#dashboard summary:focus-visible,.studio-back:focus-visible{outline:2px solid #d9c2ff;outline-offset:3px}
+@media(max-width:650px){.studio-page-heading{flex-direction:column}.studio-metrics{gap:8px}#dashboard .studio-metrics > div{padding:14px!important}.studio-workspace-nav{top:3px;margin:12px 0}.studio-workspace-nav a{font-size:12px;padding:7px 9px}#dashboard button{max-width:100%}}
+@media(prefers-reduced-motion:reduce){#dashboard button{transition:none}}
