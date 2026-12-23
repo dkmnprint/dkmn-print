@@ -5,6 +5,12 @@
   const text=document.getElementById("quoteText");
   const status=document.getElementById("quoteStatus");
   const email=document.getElementById("emailQuote");
+  const estimate=new URLSearchParams(location.search);
+  const quantity=Number(estimate.get("qty")),grams=Number(estimate.get("grams")),hours=Number(estimate.get("hours"));
+  if(Number.isInteger(quantity)&&quantity>=1&&quantity<=10000&&Number.isFinite(grams)&&grams>0&&Number.isFinite(hours)&&hours>0){
+    form.elements.quantity.value=String(quantity);
+    form.elements.notes.value="Tahmin için parça başına malzeme: "+grams+" g, baskı süresi: "+hours+" saat.";
+  }
   form.addEventListener("input",()=>{result.hidden=true;});
   form.addEventListener("change",()=>{result.hidden=true;});
   form.addEventListener("submit",event=>{
