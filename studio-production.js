@@ -18,8 +18,10 @@ const style=make("style");style.textContent=`
 .production-tools .tool-note{color:#c3b5d5;font-size:14px}
 @media(max-width:600px){.production-tools{padding:10px}.production-tools .cal-day{min-height:48px;padding:3px}.production-tools .cal-day button{font-size:10px}}
 `;document.head.append(style);
-const section=make("section",null,"production-tools");section.append(make("h2","Üretim ve ürün araçları"));root.prepend(section);
+const section=make("section",null,"production-tools");section.append(make("h2","Üretim ve ürün araçları"));section.id="production-tools";
+root.insertBefore(section,document.getElementById("logoutButton"));
 const productPanel=make("details"),calendarPanel=make("details");
+productPanel.id="product-tools";calendarPanel.id="production-calendar";
 productPanel.append(make("summary","3D model ve kişiselleştirme ayarları"));
 calendarPanel.append(make("summary","Üretim takvimi"));
 section.append(productPanel,calendarPanel);
@@ -107,7 +109,7 @@ edit.onsubmit=async e=>{
  Object.assign(selected,values);if(values.production_date){const [y,m]=values.production_date.split("-").map(Number);month=new Date(y,m-1,1);}render();note.textContent="Üretim planı kaydedildi.";
  }catch{note.textContent="Üretim planı kaydedilemedi.";}finally{save.disabled=false;}
 };
-const estimatePanel=make("details");estimatePanel.append(make("summary","Özel üretim fiyat tahmini ayarları"));section.append(estimatePanel);
+const estimatePanel=make("details");estimatePanel.id="estimate-tools";estimatePanel.append(make("summary","Özel üretim fiyat tahmini ayarları"));section.append(estimatePanel);
 const ef=make("form"),enabled=field(ef,"Müşteriye tahmin göster","checkbox");
 const perGram=field(ef,"Satış tahmini · TL/gram","number"),perHour=field(ef,"Satış tahmini · TL/baskı saati","number"),setup=field(ef,"Sipariş başına başlangıç bedeli (TL)","number");
 for(const input of [perGram,perHour,setup]){input.min="0";input.step="any";}
