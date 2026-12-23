@@ -69,7 +69,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </div>
 </fieldset>
 <fieldset>
-<legend>Teslimat adresi</legend>
+<legend>Teslimat adresi</legend><button type="button" class="secondary" id="useAddress">Kayıtlı adres tercihimi kullan</button>
 <div class="fields">
 <div class="field"><label for="city">İl</label><input id="city" autocomplete="address-level1" required></div>
 <div class="field"><label for="district">İlçe</label><input id="district" autocomplete="address-level2" required></div>
@@ -109,7 +109,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <h3>Fatura bilgileri</h3><p class="detail" id="invoiceSummary"></p>
 <div class="actions"><button type="button" class="secondary" id="back">Bilgileri düzenle</button><button type="button" id="placeOrder" disabled>Siparişi oluştur</button></div><p id="orderMessage" role="status"></p>
 </section>
-<section id="receipt" hidden><h2>Siparişiniz oluşturuldu</h2><p class="muted">Sipariş numaranızı saklayın. Ödeme, havale/EFT ile tamamlanacaktır.</p><div class="line"><strong>Sipariş numarası</strong><span id="reference"></span></div><p class="detail" id="receiptBank"></p><p class="total" id="receiptTotal"></p><div class="actions"><button type="button" class="secondary" id="print">Yazdır</button><a href="index.html">Mağazaya dön →</a></div></section>
+<section id="receipt" hidden><h2>Siparişiniz oluşturuldu</h2><p class="muted">Sipariş numaranızı saklayın. Ödeme, havale/EFT ile tamamlanacaktır.</p><div class="line"><strong>Sipariş numarası</strong><span id="reference"></span></div><p class="detail" id="receiptBank"></p><p class="total" id="receiptTotal"></p><div class="actions"><button type="button" class="secondary" id="print">Yazdır</button><button type="button" class="secondary" id="saveReceipt">Fişi bu cihaza kaydet</button><a href="hesap.html">Müşteri paneli →</a><a href="index.html">Mağazaya dön →</a></div></section>
 </section>
 <aside class="panel"><h2>Sepet özeti</h2><div id="items"></div><div class="line total"><span>Ara toplam</span><span id="subtotal">—</span></div><div class="line"><span>Kargo</span><span id="shipping">Belirlenmedi</span></div><div class="line total"><span>Genel toplam</span><span id="grandTotal">—</span></div></aside>
 </div>
@@ -246,5 +246,6 @@ el("placeOrder").addEventListener("click",async()=>{
 el("print").addEventListener("click",()=>window.print());
 loadSettings();
 </script>
+<script src="fis-kaydet.js?v=1"></script>
 </body>
 </html>
