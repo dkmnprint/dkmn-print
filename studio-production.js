@@ -112,6 +112,16 @@ const ef=make("form"),enabled=field(ef,"Müşteriye tahmin göster","checkbox");
 const perGram=field(ef,"Satış tahmini · TL/gram","number"),perHour=field(ef,"Satış tahmini · TL/baskı saati","number"),setup=field(ef,"Sipariş başına başlangıç bedeli (TL)","number");
 for(const input of [perGram,perHour,setup]){input.min="0";input.step="any";}
 const es=make("button","Tahmin ayarlarını kaydet");es.type="submit";ef.append(es);
+const exportRates=make("button","Yayın dosyasını indir");exportRates.type="button";ef.append(exportRates);
+exportRates.onclick=()=>{
+ const inputs=[perGram,perHour,setup];
+ if(enabled.checked&&inputs.some(x=>x.value===""||!Number.isFinite(Number(x.value))||Number(x.value)<0)){en.textContent="Üç satış tutarını da girin.";return;}
+ const value=x=>x.value===""?null:Number(x.value);
+ const data={enabled:enabled.checked,price_per_gram:value(perGram),price_per_hour:value(perHour),setup_fee:value(setup)};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\\n"],{type:"application/json"}));
+ const a=make("a");a.href=url;a.download="estimate-rates.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ en.textContent="Dosya indirildi. Canlıya almak için GitHub’daki estimate-rates.json dosyasını bununla güncelleyin.";
+};
 const en=make("p","","tool-note");en.setAttribute("role","status");estimatePanel.append(ef,en);
 const estimateLink=make("a","Müşteri tahmin ekranını aç →");estimateLink.href="fiyat-tahmini.html";estimatePanel.append(estimateLink);
 let estimateLoaded=false;es.disabled=true;
