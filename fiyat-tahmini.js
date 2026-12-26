@@ -13,7 +13,7 @@ function calculate(){
 }
 async function init(){
  const client=await window.DKMNBrand.client();
- const {data,error}=await client.from("storefront_settings").select("estimate_enabled,estimate_price_per_gram,estimate_price_per_hour,estimate_setup_fee").eq("id",1).single();
+ const {data,error}=await client.rpc("storefront_display_settings");
  if(error)throw error;
  const vals=[data.estimate_price_per_gram,data.estimate_price_per_hour,data.estimate_setup_fee];
  if(!data.estimate_enabled||vals.some(v=>v==null||!Number.isFinite(Number(v))||Number(v)<0)){

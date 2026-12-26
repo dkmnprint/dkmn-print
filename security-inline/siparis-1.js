@@ -53,9 +53,7 @@ function ready(){
 async function loadSettings(){
   try{
     client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");
-    const {data,error}=await client.from("storefront_settings")
-      .select("checkout_enabled,checkout_shipping_fee,checkout_bank_name,checkout_account_holder,checkout_iban")
-      .eq("id",1).maybeSingle();
+    const {data,error}=await client.rpc("storefront_display_settings");
     if(error) throw error;
     settings=data;
     if(cart.length){

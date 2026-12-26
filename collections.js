@@ -77,7 +77,7 @@
     boxes.forEach(b => status(b,"Ürünler yükleniyor…"));
     let settings = null;
     if (document.body.dataset.collectionHome === "true") {
-      const result = await client.from("storefront_settings").select("*").eq("id",1).maybeSingle();
+      const result = await client.rpc("storefront_display_settings");
       if (!result.error) settings = result.data;
       if (settings) {
         const sections = [...document.querySelectorAll("[data-section]")];

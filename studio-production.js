@@ -136,15 +136,15 @@ ef.onsubmit=async e=>{
 };
 const checkoutPanel=make("details");checkoutPanel.id="checkout-tools";if(location.hash==="#checkout-tools")checkoutPanel.open=true;checkoutPanel.append(make("summary","Sipariş ve EFT ayarları"));section.append(checkoutPanel);
 const cf=make("form"),active=field(cf,"Sipariş alımını aç","checkbox"),shipping=field(cf,"Kargo bedeli (TL)","number"),bank=field(cf,"Banka adı"),holder=field(cf,"Alıcı unvanı"),iban=field(cf,"IBAN");
-shipping.min="0";shipping.step="0.01";iban.placeholder="TR…";
+shipping.min="0";shipping.step="0.01";iban.placeholder="TR…";active.disabled=true;
 const cs=make("button","Sipariş ayarlarını kaydet");cs.type="submit";cf.append(cs);
 const cn=make("p","","tool-note");cn.setAttribute("role","status");checkoutPanel.append(cf,cn);
-checkoutPanel.append(make("p","Banka ve kargo bilgileri tamamlanınca sipariş alımını açabilirsiniz.","tool-note"));
+checkoutPanel.append(make("p","Sipariş alımı güvenli ödeme, bot koruması ve doğrulama tamamlanana kadar kapalıdır. Banka ve kargo taslağınızı yalnızca yönetici olarak kaydedebilirsiniz.","tool-note"));
 let checkoutLoaded=false;
 checkoutPanel.addEventListener("toggle",async()=>{
  if(!checkoutPanel.open||checkoutLoaded)return;cn.textContent="Yükleniyor…";
  try{const {data,error}=await client.from("storefront_settings").select("checkout_enabled,checkout_shipping_fee,checkout_bank_name,checkout_account_holder,checkout_iban").eq("id",1).single();
- if(error)throw error;active.checked=!!data.checkout_enabled;shipping.value=data.checkout_shipping_fee??"";bank.value=data.checkout_bank_name||"";holder.value=data.checkout_account_holder||"";iban.value=data.checkout_iban||"";checkoutLoaded=true;cn.textContent="";
+ if(error)throw error;active.checked=false;shipping.value=data.checkout_shipping_fee??"";bank.value=data.checkout_bank_name||"";holder.value=data.checkout_account_holder||"";iban.value=data.checkout_iban||"";checkoutLoaded=true;cn.textContent="";
  }catch{cn.textContent="Ayarlar yüklenemedi. Bölümü yeniden açın.";}
 });
 cf.onsubmit=async e=>{
@@ -152,7 +152,7 @@ cf.onsubmit=async e=>{
  const account=iban.value.replace(/\s/g,"").toUpperCase();
  if(active.checked&&(shipping.value===""||Number(shipping.value)<0||!bank.value.trim()||!holder.value.trim()||!/^TR[0-9]{24}$/.test(account))){cn.textContent="Siparişi açmak için kargo, banka, alıcı ve geçerli biçimde IBAN girin.";return;}
  cs.disabled=true;cn.textContent="Kaydediliyor…";
- try{const {error}=await client.from("storefront_settings").update({checkout_enabled:active.checked,checkout_shipping_fee:shipping.value===""?null:Number(shipping.value),checkout_bank_name:bank.value.trim()||null,checkout_account_holder:holder.value.trim()||null,checkout_iban:account||null}).eq("id",1);
+ try{const {error}=await client.from("storefront_settings").update({checkout_enabled:false,checkout_shipping_fee:shipping.value===""?null:Number(shipping.value),checkout_bank_name:bank.value.trim()||null,checkout_account_holder:holder.value.trim()||null,checkout_iban:account||null}).eq("id",1);
  if(error)throw error;cn.textContent="Sipariş ayarları kaydedildi.";
  }catch{cn.textContent="Ayarlar kaydedilemedi.";}finally{cs.disabled=false;}
 };
