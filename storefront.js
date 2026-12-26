@@ -2,6 +2,8 @@
 const sidebar=document.getElementById("shopSidebar"),toggle=document.querySelector(".shop-drawer-toggle"),close=sidebar?.querySelector(".shop-sidebar-close"),backdrop=document.querySelector(".shop-sidebar-backdrop");
 if(!sidebar||!toggle||!close||!backdrop)return;
 document.documentElement.classList.add("shop-ready");
+if(!sidebar.querySelector('a[href="teknik-servis.html"]')){const link=document.createElement("a");link.className="shop-side-link";link.href="teknik-servis.html";const title=document.createElement("span");title.textContent="Teknik servis";link.append(title);sidebar.querySelector('a[href="teklif.html"]')?.after(link);}
+const footer=document.querySelector(".shop-footer-links");if(footer&&!footer.querySelector('a[href="teknik-servis.html"]')){const link=document.createElement("a");link.href="teknik-servis.html";link.textContent="Teknik servis";footer.querySelector('a[href="teklif.html"]')?.after(link);}
 const mobile=matchMedia("(max-width:820px)");let open=false,previousFocus=null;
 function closeMenu(restore=true){
  const wasOpen=open;open=false;document.body.classList.remove("drawer-open");backdrop.hidden=true;

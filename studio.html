@@ -200,7 +200,7 @@ button:disabled {
     <a href="#studio-overview">Genel bakış</a><a href="#salesAnalytics">Satış analizi</a>
     <a href="#studio-orders">Siparişler</a><a href="#studio-products">Ürünler</a>
     <a href="#production-calendar">Üretim takvimi</a><a href="#product-tools">3D ayarları</a>
-    <a href="#estimate-tools">Fiyat tahmini</a>
+    <a href="#estimate-tools">Fiyat tahmini</a><a href="#studio-repair">Teknik servis</a>
   </nav>
 
   <div class="divider"></div>
@@ -330,7 +330,7 @@ button:disabled {
 
   <div id="productArea" style="margin-top:20px;"></div>
 
-  <button type="button" id="logoutButton" style="margin-top:25px;background:#293446;color:white;">
+  <section id="studio-repair" class="studio-section-title" style="margin:24px 0;padding:20px;border:1px solid #42405d;border-radius:16px;background:#171a2d"><h2>Teknik servis ve tamir</h2><p>Fiyat teklifleri, tamir durumları ve randevu talepleri.</p><button id="repair-load" type="button">Talepleri yükle / yenile</button><p id="repair-notice" role="status"></p><div id="repair-list"></div><button id="repair-more" type="button" hidden>Sonraki 50 talep</button></section><button type="button" id="logoutButton" style="margin-top:25px;background:#293446;color:white;">
     GÜVENLİ ÇIKIŞ
   </button>
 </div>
@@ -344,7 +344,7 @@ button:disabled {
 
 <script src="studio-collections.js"></script>
 <script src="studio-production.js?v=security2"></script>
-<script src="studio-workspace.js?v=1"></script>
+<script src="studio-repair.js"></script><script src="studio-workspace.js?v=repair1"></script>
 </body>
 </html>
 
