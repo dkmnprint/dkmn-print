@@ -18,9 +18,6 @@ function renderReceipts(){
   row.append(text,del);box.append(row);
  }
 }
-const a=read("dkmn_address",{});for(const k of ["city","district","street"])el(k).value=a[k]||"";
-el("addressForm").onsubmit=e=>{e.preventDefault();const a={city:el("city").value.trim(),district:el("district").value.trim(),street:el("street").value.trim()};
- try{localStorage.setItem("dkmn_address",JSON.stringify(a));message("Adres bu tarayıcıya kaydedildi.");}catch{message("Adres kaydedilemedi.");}};
-el("clearAddress").onclick=()=>{try{localStorage.removeItem("dkmn_address");el("addressForm").reset();message("Yerel adres kaldırıldı.");}catch{message("Adres kaldırılamadı.");}};
+try{localStorage.removeItem("dkmn_address");}catch{}
 window.addEventListener("hashchange",switchTab);switchTab();renderReceipts();
 })();

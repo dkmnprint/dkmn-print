@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' https://gxdrgcsldneiazqknhgk.supabase.co wss://gxdrgcsldneiazqknhgk.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Çok Satanlar | DKMN PRINT</title><link rel="stylesheet" href="collection.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="favorites.js?v=1"></script><link rel="stylesheet" href="storefront.css?v=1">
 <link rel="stylesheet" href="storefront-navigation.css?v=1">
 <script src="storefront.js?v=2" defer></script>
 <link rel="stylesheet" href="brand-content.css?v=1">
-<script src="brand-content.js?v=1" defer></script>
+<script src="brand-content.js?v=security1" defer></script>
 </head>
 <body class="shop-page">
 <a class="shop-skip" href="#shop-main">İçeriğe geç</a>
@@ -31,7 +34,7 @@
 <footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
 <nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
 <div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>
-<script>const supabaseClient=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");</script>
+<script src="security-inline/populer-urunler-1.js"></script>
 <script src="collections.js?v=6"></script>
-<script>document.getElementById("sepet-sayisi").textContent=(()=>{try{return JSON.parse(localStorage.getItem("dkmn_sepet")||"[]").reduce((n,p)=>n+Number(p.quantity||0),0)}catch{return 0}})();</script>
+<script src="security-inline/populer-urunler-2.js"></script>
 </body></html>

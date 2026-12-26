@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Önizleme | DKMN PRINT</title>
+<html lang="tr"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Önizleme | DKMN PRINT</title>
 <link rel="stylesheet" href="brand.css?v=4">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f6f3ff;font:16px/1.55 system-ui,Arial,sans-serif}
@@ -10,12 +13,12 @@ label{display:block;font-weight:650;margin:14px 0 6px}input,button{font:inherit}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
 body.embed header,body.embed main > .kicker,body.embed main > h1,body.embed main > .muted,body.embed aside{display:none}
 body.embed main{width:100%;padding:0;margin:0}body.embed .layout{display:block;margin:0}body.embed .panel{padding:10px;border:0}body.embed canvas{height:245px}body.embed .hint{margin:6px 0}body.embed .stat{margin:6px}
-</style><script>if(new URLSearchParams(location.search).has("model"))document.documentElement.classList.add("model-embed");</script><link rel="stylesheet" href="storefront.css?v=1">
+</style><script src="security-inline/onizleme-1.js"></script><link rel="stylesheet" href="storefront.css?v=1">
 <link rel="stylesheet" href="storefront-navigation.css?v=1">
 <script src="storefront.js?v=2" defer></script>
 <link rel="stylesheet" href="brand-content.css?v=1">
-<script src="brand-content.js?v=1" defer></script>
-</head><body class="shop-page"><script>if(document.documentElement.classList.contains("model-embed"))document.body.classList.add("embed");</script><a class="shop-skip" href="#shop-main">İçeriğe geç</a>
+<script src="brand-content.js?v=security1" defer></script>
+</head><body class="shop-page"><script src="security-inline/onizleme-2.js"></script><a class="shop-skip" href="#shop-main">İçeriğe geç</a>
 <aside class="shop-sidebar" id="shopSidebar" aria-label="Mağaza menüsü">
 <div class="shop-side-brand"><a class="shop-logo" href="index.html" aria-label="DKMN PRINT ana sayfa"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT<small>3D TASARIM</small></span></a>
 <button class="shop-sidebar-close" type="button" aria-label="Menüyü kapat"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -37,7 +40,7 @@ body.embed main{width:100%;padding:0;margin:0}body.embed .layout{display:block;m
 <aside class="panel"><h2>Model ayarları</h2><label for="file">STL dosyası aç</label><input id="file" type="file" accept=".stl"><p class="hint">Dosya bu cihazda görüntülenir, sunucuya gönderilmez. En fazla 25 MB.</p>
 <label for="color">Görünüm rengi</label><input type="color" id="color" value="#b494ef"><div class="stat" id="info" role="status"></div><div class="actions"><button id="sample">Örnek modele dön</button></div>
 <p><a href="teklif.html">Üretim teklifi oluştur →</a></p></aside></div></main>
-<script src="viewer.js?v=2"></script><footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
+<script src="viewer.js?v=security1"></script><footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
 <nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
 <div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>
 </body></html>
