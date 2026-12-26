@@ -1,0 +1,11 @@
+(() => {
+"use strict";
+const dashboard=document.getElementById("dashboard"),button=document.getElementById("studio-activity-load"),list=document.getElementById("studio-activity-list"),pending=document.getElementById("studio-pending");if(!dashboard||!button)return;
+const labels={products:"Ürünler",Katagori:"Kategoriler",orders:"Siparişler",repair_requests:"Servis talepleri",storefront_settings:"Mağaza ayarları",repair_slots:"Randevu saatleri"};
+const op={INSERT:"Eklendi",UPDATE:"Güncellendi",DELETE:"Silindi"};
+let busy=false;
+const make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
+async function refresh(){if(busy||dashboard.hidden)return;busy=true;button.disabled=true;try{const auth=await supabaseClient.rpc("is_admin");if(auth.error||auth.data!==true)throw Error("Yetki");
+const [activity,repair,orders]=await Promise.all([supabaseClient.from("studio_activity").select("occurred_at,source,operation").order("occurred_at",{ascending:false}).limit(100),supabaseClient.from("repair_requests").select("id",{count:"exact",head:true}).eq("status","new"),supabaseClient.from("orders").select("id",{count:"exact",head:true}).eq("status","pending")]);if(activity.error)throw activity.error;if(dashboard.hidden)return;pending.textContent="Yeni servis talepleri: "+(repair.error?"—":repair.count??0)+" · Bekleyen siparişler: "+(orders.error?"—":orders.count??0);list.replaceChildren();if(!activity.data.length)list.append(make("p","Henüz kayıtlı işlem yok."));for(const r of activity.data){const line=make("p",new Date(r.occurred_at).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"})+" · "+(labels[r.source]||r.source)+" · "+(op[r.operation]||r.operation));line.style.cssText="padding:8px 0;border-bottom:1px solid #393651";list.append(line);}}catch{pending.textContent="İşlem geçmişi yüklenemedi.";list.replaceChildren();}finally{button.disabled=false;busy=false;}}
+button.addEventListener("click",refresh);new MutationObserver(()=>{if(!dashboard.hidden)refresh();else{list.replaceChildren();pending.textContent="";}}).observe(dashboard,{attributes:true,attributeFilter:["hidden"]});setInterval(()=>{if(!dashboard.hidden&&document.visibilityState==="visible")refresh();},60000);
+})();
