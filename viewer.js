@@ -77,12 +77,18 @@ const modelUrl=new URLSearchParams(location.search).get("model");
 if(modelUrl){
  el("info").textContent="Model yükleniyor…";
  (async()=>{
-  const response=await fetch(modelUrl);
-  if(!response.ok)throw Error("Model indirilemedi.");
-  if(Number(response.headers.get("content-length"))>25*1024*1024)throw Error("Model 25 MB sınırını aşıyor.");
-  const data=await response.arrayBuffer();
-  if(data.byteLength>25*1024*1024)throw Error("Model 25 MB sınırını aşıyor.");
-  setMesh(parseSTL(data),"Ürün modeli");
+  const url=new URL(modelUrl,location.href);
+   if(url.protocol!=="https:"||url.username||url.password)throw Error("HTTPS model bağlantısı gerekli.");
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+   try{
+     const response=await fetch(url.href,{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:controller.signal});
+     if(!response.ok||!response.body)throw Error("Model indirilemedi.");
+     const limit=25*1024*1024;if(Number(response.headers.get("content-length"))>limit)throw Error("Model 25 MB sınırını aşıyor.");
+     const reader=response.body.getReader(),chunks=[];let size=0;
+     while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw Error("Model 25 MB sınırını aşıyor.");}chunks.push(value);}
+     const data=new Uint8Array(size);let offset=0;for(const chunk of chunks){data.set(chunk,offset);offset+=chunk.byteLength;}
+     setMesh(parseSTL(data.buffer),"Ürün modeli");
+   }finally{clearTimeout(timeout);}
  })().catch(e=>{mesh=[];schedule();el("info").textContent=e.message||"Model görüntülenemedi.";});
 }
 })();

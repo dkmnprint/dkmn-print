@@ -9,12 +9,6 @@ b.onclick=()=>{
   localStorage.setItem("dkmn_receipts",JSON.stringify(list));b.textContent="Fiş bu cihaza kaydedildi";b.disabled=true;
  }catch{b.textContent="Fiş kaydedilemedi";}
 };
-const use=document.getElementById("useAddress");
-if(use)use.onclick=()=>{
- try{const a=JSON.parse(localStorage.getItem("dkmn_address")||"null");
-  if(!a){use.textContent="Kayıtlı adres tercihi yok";return;}
-  for(const [id,key] of [["city","city"],["district","district"],["address","street"]])if(a[key])document.getElementById(id).value=a[key];
-  use.textContent="Adres tercihi dolduruldu";
- }catch{use.textContent="Adres tercihi okunamadı";}
-};
+const use=document.getElementById("useAddress");if(use)use.hidden=true;
+try{localStorage.removeItem("dkmn_address");}catch{}
 })();

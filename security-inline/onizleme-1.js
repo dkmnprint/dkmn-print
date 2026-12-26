@@ -1,0 +1,1 @@
+if(new URLSearchParams(location.search).has("model"))document.documentElement.classList.add("model-embed");

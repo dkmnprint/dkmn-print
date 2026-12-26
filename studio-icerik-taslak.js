@@ -42,13 +42,13 @@ function renderReviews(){
  });
 }
 function setData(d){
- if(!d||!Array.isArray(d.shorts)||!Array.isArray(d.reviews))throw Error();
+ if(!d||!Array.isArray(d.shorts)||!Array.isArray(d.reviews)||d.shorts.length>100||d.reviews.length>500||[...d.shorts,...d.reviews].some(x=>!x||typeof x!=="object"||Array.isArray(x)))throw Error();
  for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();
  shorts=d.shorts.map(x=>({...x}));reviews=d.reviews.map(x=>({...x}));renderShorts();renderReviews();
 }
 el("addShort").onclick=()=>{shorts.push({title:"",product_id:"",video_url:"",poster:""});renderShorts();};
 el("addReview").onclick=()=>{reviews.push({name:"",text:"",rating:5,approved:false,featured:false});renderReviews();};
-el("import").onchange=async()=>{const f=el("import").files[0];if(!f)return;try{setData(JSON.parse(await f.text()));msg("Taslak açıldı.");}catch{msg("Geçerli bir vitrin JSON dosyası seçin.");}finally{el("import").value="";}};
+el("import").onchange=async()=>{const f=el("import").files[0];if(!f)return;try{if(f.size>1024*1024)throw Error();setData(JSON.parse(await f.text()));msg("Taslak açıldı.");}catch{msg("Geçerli bir vitrin JSON dosyası seçin.");}finally{el("import").value="";}};
 el("reload").onclick=async()=>{if((shorts.length||reviews.length)&&!confirm("Mevcut taslak değiştirilsin mi?"))return;try{const r=await fetch("home-highlights.json",{cache:"no-store"});if(!r.ok)throw Error();setData(await r.json());msg("Yayındaki içerik yüklendi.");}catch{msg("İçerik yüklenemedi.");}};
 el("export").onclick=()=>{
  if(shorts.some(s=>!String(s.video_url||"").trim())){msg("Her Shorts için yayınlanmış video bağlantısı girin.");return;}

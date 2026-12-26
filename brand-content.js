@@ -9,7 +9,7 @@ function apply(raw){
  document.querySelectorAll("[data-brand-text]").forEach(el=>{const k=el.dataset.brandText;if(typeof b[k]==="string")el.textContent=b[k];});
  document.querySelectorAll("[data-brand-contact]").forEach(el=>{const k=el.dataset.brandContact,v=String(b[k]||"").trim();el.hidden=!v;const t=el.querySelector("[data-value]");if(t){t.textContent=v;if(k==="email")t.href="mailto:"+v;if(k==="phone")t.href="tel:"+v.replace(/[^+0-9]/g,"");}});
  if(b.name){document.querySelectorAll(".shop-logo > span:last-child").forEach(el=>{if(el.firstChild?.nodeType===3)el.firstChild.textContent=b.name;});document.querySelectorAll(".shop-mobile-brand").forEach(el=>el.textContent=b.name);}
- document.querySelectorAll(".shop-logo-mark").forEach(el=>{const img=document.createElement("img");img.alt="";img.src=b.logoData||"dkmn-logo.svg";el.replaceChildren(img);});
+ document.querySelectorAll(".shop-logo-mark").forEach(el=>{const img=document.createElement("img");img.alt="";img.src=typeof b.logoData==="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(b.logoData)?b.logoData:"dkmn-logo.svg";el.replaceChildren(img);});
 }
 window.DKMNBrand={defaults,client,read,apply};
 if(!document.body?.hasAttribute("data-brand-editor"))read().then(x=>apply(x.brand)).catch(()=>apply());

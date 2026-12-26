@@ -1,0 +1,1 @@
+if(document.documentElement.classList.contains("model-embed"))document.body.classList.add("embed");

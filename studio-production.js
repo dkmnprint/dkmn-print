@@ -64,7 +64,8 @@ const list=s=>[...new Set(s.split(",").map(x=>x.trim()).filter(Boolean))];
 productForm.onsubmit=async e=>{
  e.preventDefault();const p=products.find(x=>String(x.id)===productSelect.value);if(!p)return;
  saveProduct.disabled=true;pNote.textContent="Kaydediliyor…";
- const values={model_url:model.value.trim()||null,customization_colors:list(colors.value),customization_materials:list(materials.value),allow_name_customization:allow.checked,estimated_production_days:days.value?Number(days.value):null};
+ const entered=model.value.trim();if(entered){try{const u=new URL(entered);if(u.protocol!=="https:"||u.username||u.password)throw Error();}catch{pNote.textContent="Güvenli HTTPS model bağlantısı girin.";saveProduct.disabled=false;return;}}
+  const values={model_url:entered||null,customization_colors:list(colors.value),customization_materials:list(materials.value),allow_name_customization:allow.checked,estimated_production_days:days.value?Number(days.value):null};
  try{const {error}=await client.from("products").update(values).eq("id",p.id);if(error)throw error;Object.assign(p,values);pNote.textContent="Ürün ayarları kaydedildi.";}
  catch{pNote.textContent="Ürün ayarları kaydedilemedi.";}finally{saveProduct.disabled=false;}
 };
