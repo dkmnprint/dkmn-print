@@ -23,6 +23,57 @@ const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const button = document.getElementById("loginButton");
 
+async function verifyTotp(factorId,code){
+ if(!/^\d{6}$/.test(code))throw Error("Altı haneli kod gerekli.");
+ const challenge=await supabaseClient.auth.mfa.challenge({factorId});
+ if(challenge.error)throw challenge.error;
+ const verified=await supabaseClient.auth.mfa.verify({factorId,challengeId:challenge.data.id,code});
+ if(verified.error)throw verified.error;
+ const level=await supabaseClient.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(level.error||level.data.currentLevel!=="aal2")throw Error("İkinci aşama doğrulanamadı.");
+}
+async function challengeExistingMfa(){
+ const level=await supabaseClient.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(level.error)throw level.error;
+ if(level.data.nextLevel!=="aal2"||level.data.currentLevel==="aal2")return;
+ const factors=await supabaseClient.auth.mfa.listFactors();
+ if(factors.error)throw factors.error;
+ const factor=factors.data.totp.find(f=>f.status==="verified");
+ if(!factor)throw Error("Doğrulayıcı bulunamadı.");
+ const code=prompt("Doğrulayıcı uygulamandaki altı haneli kodu gir.");
+ if(code===null)throw Error("Giriş iptal edildi.");
+ await verifyTotp(factor.id,code.trim());
+}
+async function setupMfa(){
+ const panel=document.createElement("section");
+ panel.style.cssText="margin:20px 0;padding:16px;border:1px solid #41385d;border-radius:12px";
+ const title=document.createElement("h2");title.textContent="İki aşamalı doğrulama";panel.append(title);
+ const info=document.createElement("p");info.setAttribute("role","status");panel.append(info);
+ const start=document.createElement("button");start.type="button";start.textContent="Doğrulayıcı uygulaması bağla";panel.append(start);
+ const logout=document.getElementById("logoutButton");logout.parentNode.insertBefore(panel,logout);
+ const level=await supabaseClient.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(level.error){start.disabled=true;info.textContent="Güvenlik ayarları yüklenemedi.";return;}
+ if(level.data.nextLevel==="aal2"){start.hidden=true;info.textContent="İki aşamalı doğrulama etkin.";return;}
+ info.textContent="Hesabını korumak için telefonundaki doğrulayıcı uygulamasını bağla.";
+ start.onclick=async()=>{
+   start.disabled=true;
+   try{
+     const enroll=await supabaseClient.auth.mfa.enroll({factorType:"totp",friendlyName:"DKMN Studio "+Date.now()});
+     if(enroll.error)throw enroll.error;
+     const factorId=enroll.data.id,qr=document.createElement("img");
+     qr.alt="Doğrulayıcı kurulum kodu";qr.src=enroll.data.totp.qr_code;qr.style.cssText="max-width:200px;background:#fff;padding:8px;display:block;";
+     const secret=document.createElement("p");secret.textContent="Elle kurulum anahtarı: "+enroll.data.totp.secret;secret.style.overflowWrap="anywhere";
+     const code=document.createElement("input");code.placeholder="6 haneli kod";code.inputMode="numeric";code.autocomplete="one-time-code";code.maxLength=6;
+     const verify=document.createElement("button");verify.type="button";verify.textContent="Doğrulamayı etkinleştir";
+     const cancel=document.createElement("button");cancel.type="button";cancel.textContent="İptal";
+     const enrollment=document.createElement("div");enrollment.append(qr,secret,code,verify,cancel);panel.append(enrollment);
+     start.hidden=true;info.textContent="QR kodunu telefonunla tara. Kurulum anahtarını kimseyle paylaşma.";
+     verify.onclick=async()=>{verify.disabled=true;try{await verifyTotp(factorId,code.value.trim());enrollment.remove();info.textContent="İki aşamalı doğrulama etkin. Sonraki girişlerde kod istenecek.";}catch{info.textContent="Kod doğrulanamadı. Güncel kodu girip tekrar dene.";verify.disabled=false;}};
+     cancel.onclick=async()=>{cancel.disabled=true;try{const result=await supabaseClient.auth.mfa.unenroll({factorId});if(result.error)throw result.error;enrollment.remove();start.hidden=false;start.disabled=false;info.textContent="Kurulum iptal edildi.";}catch{cancel.disabled=false;info.textContent="Kurulum iptal edilemedi. Tekrar deneyin.";}}; 
+   }catch{start.disabled=false;info.textContent="Doğrulayıcı kurulamadı. Supabase MFA ayarlarını kontrol edin.";}
+ };
+}
+
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -40,7 +91,7 @@ form.addEventListener("submit", async function(event) {
         password
       });
 if (error) throw error;
-    
+await challengeExistingMfa();
     const { data: isAdmin, error: adminError } =
   await supabaseClient.rpc("is_admin");
 
@@ -63,6 +114,7 @@ document.querySelector(".description").hidden = true;
 
 document.getElementById("dashboard").hidden = false;
 await loadDashboard();
+setupMfa().catch(()=>{});
 document.querySelector(".login").style.maxWidth = "900px";
 document.querySelector(".login").style.width = "100%";
   } catch (error) {
