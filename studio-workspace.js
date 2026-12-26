@@ -1,6 +1,6 @@
 (() => {
 const dashboard=document.getElementById("dashboard"),nav=document.querySelector(".studio-workspace-nav");if(!dashboard||!nav)return;
-const loads={"studio-orders":"showOrders","studio-products":"showProducts","studio-categories":"showCategories"};
+const loads={"studio-orders":"showOrders","studio-products":"showProducts","studio-categories":"showCategories","studio-repair":"repair-load"};
 function follow(){
  const id=location.hash.slice(1);
  for(const a of nav.querySelectorAll("a")){if(a.hash==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");}
