@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' https://gxdrgcsldneiazqknhgk.supabase.co wss://gxdrgcsldneiazqknhgk.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ürünler | DKMN Studio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg: #090c12;
+  --panel: #111722;
+  --line: #263140;
+  --text: #f3f6fa;
+  --muted: #8995a5;
+  --accent: #b494ef;
+} 
+  
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 20%, #192334 0, transparent 42%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(17, 23, 34, .96);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 38px;
+  box-shadow: 0 25px 80px #0008;
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 30px 0;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #b8c2d0;
+  margin-bottom: 9px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #090e17;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  margin-bottom: 20px;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #10150a;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#message {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 18px;
+  color: var(--accent);
+}
+
+.footer {
+  text-align: center;
+  color: #687486;
+  font-size: 11px;
+  margin-top: 30px;
+}
+</style>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="studio-workspace.css?v=pages1">
+</head>
+
+<body>
+
+<main class="login">
+
+  <div class="logo">DKMN PRINT</div>
+  <div class="subtitle">STUDIO / CONTROL CENTER</div>
+  <a class="studio-back login-center-link" href="studio-merkez.html">← Kontrol merkezi</a>
+
+  <div class="divider"></div>
+
+  <h1>Yönetici Girişi</h1>
+
+  <p class="description">
+    DKMN PRINT yönetim merkezine hoş geldiniz.
+    Devam etmek için hesabınızla giriş yapın.
+  </p>
+
+  <form id="loginForm">
+
+    <label for="email">E-posta adresi</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="E-posta adresiniz"
+      required
+    >
+
+    <label for="password">Şifre</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Şifreniz"
+      required
+    >
+
+    <button type="submit" id="loginButton">
+      GÜVENLİ GİRİŞ YAP
+    </button>
+
+  </form>
+
+  <div id="message"></div>
+  <button type="button" id="forgotPassword" style="width:100%;margin-top:15px;padding:12px;background:#202938;color:white;border:1px solid #46536a;border-radius:8px;cursor:pointer;">
+  ŞİFREMİ UNUTTUM
+</button>
+
+<div id="recoveryBox" hidden>
+  <h2>Yeni Şifre Belirle</h2>
+  <form id="recoveryForm">
+    <input id="newPassword" type="password" minlength="8" placeholder="Yeni şifren" required>
+    <button type="submit">ŞİFREYİ KAYDET</button>
+  </form>
+</div>
+<div id="dashboard" data-studio-page="products" data-section="studio-products" hidden>
+  <div class="studio-page-heading">
+    <div><div class="studio-kicker">DKMN PRINT · STUDIO</div><h1>Ürünler</h1><p class="description">Ürünlerinizi, görsellerini ve stoklarını yönetin.</p></div>
+    <a class="studio-back" href="studio-merkez.html">← Kontrol merkezi</a>
+  </div>
+  <nav class="studio-workspace-nav" aria-label="Studio bölümleri"><a href="studio.html">Genel bakış</a><a href="studio-acilis.html">Açılış kontrolü</a><a href="studio-satis.html">Satış analizi</a><a href="studio-kategoriler.html">Kategoriler</a><a href="studio-siparisler.html">Siparişler</a><a href="studio-urunler.html" aria-current="page">Ürünler</a><a href="studio-uretim.html">Üretim takvimi</a><a href="studio-3d.html">3D ayarları</a><a href="studio-fiyat.html">Fiyat tahmini</a><a href="studio-odeme.html">Havale / EFT</a><a href="studio-servis.html">Teknik servis</a><a href="studio-gecmis.html">İşlem geçmişi</a><a href="studio-guvenlik.html">Giriş güvenliği</a></nav>
+  <h2 id="studio-products" class="studio-section-title">Ürün Yönetimi</h2>
+<div class="divider"></div>
+
+<h2>Yeni Ürün Ekle</h2>
+
+<form id="addProductForm" style="margin-top:20px;">
+
+  <label for="productName">Ürün Adı</label>
+  <input type="text" id="productName" placeholder="Ürün adını yaz" required>
+
+  <label for="productDescription">Ürün Açıklaması</label>
+  <textarea id="productDescription" placeholder="Ürün açıklamasını yaz" required
+  style="width:100%;min-height:100px;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;"></textarea>
+
+  <label for="productImage">Ürün Görseli</label>
+<input
+  type="file"
+  id="productImage"
+  accept="image/*"
+>
+  <label for="productPrice">Fiyat (TL)</label>
+  <input type="number" id="productPrice" min="0" step="0.01" placeholder="Örn. 249.90" required>
+
+  <label for="productStock">Stok</label>
+  <input type="number" id="productStock" min="0" step="1" placeholder="Örn. 10" required>
+
+  <label for="productCategory">Kategori</label>
+  <select id="productCategory" required
+  style="width:100%;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;">
+    <option value="">Kategori seç</option>
+  </select>
+
+  <button type="submit">ÜRÜNÜ KAYDET</button>
+
+</form>
+  <button type="button" id="showProducts" style="margin-top:15px;">
+    ÜRÜNLERİ GÖRÜNTÜLE
+  </button>
+
+  <div id="productArea" style="margin-top:20px;"></div>
+  <button type="button" id="logoutButton" style="margin-top:25px;background:#293446;color:white;">GÜVENLİ ÇIKIŞ</button>
+</div>
+<div class="footer">
+    DKMN STUDIO © 2026 · CONTROL CENTER
+  </div>
+
+</main>
+<script src="security-inline/studio-1.js?v=pages1"></script>
+<script src="studio-workspace.js?v=pages1"></script>
+</body>
+</html>

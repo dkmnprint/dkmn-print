@@ -14,14 +14,14 @@ async function refresh(){
  supabaseClient.from("storefront_settings").select("checkout_enabled,checkout_bank_name,checkout_account_holder,checkout_iban,home_content").eq("id",1).maybeSingle(),
  supabaseClient.auth.mfa.listFactors()]);
  if(dashboard.hidden)return;
- const bank=cfg.data,brand=bank?.home_content?.brand||{};
+ const bank=cfg.data,brand=bank?.home_content||{};
  const available=products.error?null:(products.count||0)>0,open=slots.error?null:(slots.count||0)>0,contact=cfg.error?null:!!(String(brand.email||"").trim()||String(brand.phone||"").trim()),hasBank=cfg.error?null:!!(String(bank?.checkout_bank_name||"").trim()&&String(bank?.checkout_account_holder||"").trim()&&String(bank?.checkout_iban||"").trim()),hasMfa=mfa.error?null:!!mfa.data?.totp?.some(f=>f.status==="verified");
- add("Satışa hazır ürünler",available,products.error?"Ürünler kontrol edilemedi.":products.count+" aktif ve stoklu ürün.","#studio-products","Ürünleri yönet →");
+ add("Satışa hazır ürünler",available,products.error?"Ürünler kontrol edilemedi.":products.count+" aktif ve stoklu ürün.","studio-urunler.html","Ürünleri yönet →");
  add("Müşteri iletişim kanalı",contact,"Yayınlanmış işletme telefonu veya e-posta adresi gerekir.","studio-markam.html","Marka ve iletişim ayarları →");
- add("Servis randevu saatleri",open,slots.error?"Randevu saatleri kontrol edilemedi.":slots.count+" açık gelecek saat.","#studio-repair","Müsait saatleri ekle →");
- add("Yönetici iki aşamalı giriş",hasMfa,"Doğrulayıcı uygulamasıyla giriş güvenliğini tamamlayın.","#studio-overview","Studio giriş güvenliği →");
- add("Havale yapılandırması",hasBank,"Banka, alıcı ve IBAN değerleri yalnızca yetkili panelde tutulur.","#checkout-tools","Ödeme ayarlarını kontrol et →");
- add("Canlı sipariş alımı",false,"Satış, güvenli sunucu akışı ve bot koruması doğrulanana kadar kapalı tutulur.","#checkout-tools","Sipariş hazırlığı →");
+ add("Servis randevu saatleri",open,slots.error?"Randevu saatleri kontrol edilemedi.":slots.count+" açık gelecek saat.","studio-servis.html","Müsait saatleri ekle →");
+ add("Yönetici iki aşamalı giriş",hasMfa,"Doğrulayıcı uygulamasıyla giriş güvenliğini tamamlayın.","studio-guvenlik.html","Studio giriş güvenliği →");
+ add("Havale yapılandırması",hasBank,"Banka, alıcı ve IBAN değerleri yalnızca yetkili panelde tutulur.","studio-odeme.html","Ödeme ayarlarını kontrol et →");
+ add("Canlı sipariş alımı",false,"Satış, güvenli sunucu akışı ve bot koruması doğrulanana kadar kapalı tutulur.","studio-odeme.html","Sipariş hazırlığı →");
  add("Müşteri doğrulama e-postası",null,"SMTP ve bağlantı yönlendirmesi gerçek müşteri hesabıyla doğrulanmalıdır.");
  add("Yasal metinler ve işletme bilgileri",null,"Resmî işletme bilgileri ve geçerli satış koşulları doğrulanmadan satış açılmamalıdır.");
  summary.textContent="Bu kontrol ekranı yalnızca açılış hazırlığını gösterir; otomatik olarak satış veya ödeme başlatmaz.";
