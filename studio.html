@@ -6,7 +6,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mağaza Çalışma Alanı | DKMN Studio</title>
+<title>Genel bakış | DKMN Studio</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -135,7 +135,8 @@ button:disabled {
 }
 </style>
 <link rel="stylesheet" href="brand.css">
-<link rel="stylesheet" href="studio-workspace.css?v=2">
+<link rel="stylesheet" href="studio-workspace.css?v=pages1">
+<script src="studio-route.js"></script>
 </head>
 
 <body>
@@ -191,21 +192,13 @@ button:disabled {
     <button type="submit">ŞİFREYİ KAYDET</button>
   </form>
 </div>
-<div id="dashboard" hidden>
+<div id="dashboard" data-studio-page="overview" data-section="studio-overview" hidden>
   <div class="studio-page-heading">
-    <div><div class="studio-kicker">DKMN PRINT · STUDIO</div><h1>Mağaza çalışma alanı</h1><p class="description">Ürünleri, siparişleri ve üretimi buradan yönetin.</p></div>
+    <div><div class="studio-kicker">DKMN PRINT · STUDIO</div><h1>Genel bakış</h1><p class="description">Mağaza durumunu görüntüleyin.</p></div>
     <a class="studio-back" href="studio-merkez.html">← Kontrol merkezi</a>
   </div>
-  <nav class="studio-workspace-nav" aria-label="Studio bölümleri">
-    <a href="#studio-launch">Açılış kontrolü</a><a href="#studio-overview">Genel bakış</a><a href="#salesAnalytics">Satış analizi</a>
-    <a href="#studio-orders">Siparişler</a><a href="#studio-products">Ürünler</a>
-    <a href="#production-calendar">Üretim takvimi</a><a href="#product-tools">3D ayarları</a>
-    <a href="#estimate-tools">Fiyat tahmini</a><a href="#studio-repair">Teknik servis</a><a href="#studio-activity">İşlem geçmişi</a>
-  </nav>
-
-  <div class="divider"></div>
-
-  <section id="studio-launch" style="margin:24px 0;padding:20px;border:1px solid #42405d;border-radius:16px;background:#171a2d"><h2>Açılış kontrol listesi</h2><p id="studio-launch-summary" role="status">Yönetici girişi sonrası kontrol edilir.</p><button type="button" id="studio-launch-refresh">Kontrolü yenile</button><ul id="studio-launch-list" style="padding:0"></ul></section><h2 id="studio-overview" class="studio-section-title">Genel Bakış</h2>
+  <nav class="studio-workspace-nav" aria-label="Studio bölümleri"><a href="studio.html" aria-current="page">Genel bakış</a><a href="studio-acilis.html">Açılış kontrolü</a><a href="studio-satis.html">Satış analizi</a><a href="studio-kategoriler.html">Kategoriler</a><a href="studio-siparisler.html">Siparişler</a><a href="studio-urunler.html">Ürünler</a><a href="studio-uretim.html">Üretim takvimi</a><a href="studio-3d.html">3D ayarları</a><a href="studio-fiyat.html">Fiyat tahmini</a><a href="studio-odeme.html">Havale / EFT</a><a href="studio-servis.html">Teknik servis</a><a href="studio-gecmis.html">İşlem geçmişi</a><a href="studio-guvenlik.html">Giriş güvenliği</a></nav>
+  <h2 id="studio-overview" class="studio-section-title">Genel Bakış</h2>
   <div class="studio-metrics">
 
   <div style="margin-top:20px;padding:18px;background:#090e17;border:1px solid #263140;border-radius:10px;">
@@ -219,132 +212,15 @@ button:disabled {
   </div>
 
   </div>
-  <div class="divider"></div>
-  <section id="salesAnalytics">
-    <h2>Satış Analizi</h2>
-    <p>Takvim ayı ve yılı için teslim edilen siparişlerdeki ürün adetleri.</p>
-    <button type="button" id="loadSales">ANALİZİ YÜKLE / YENİLE</button>
-    <p id="salesNotice" role="status"></p>
-    <div id="salesResults"></div>
-    <form id="collectionSettings" hidden>
-      <h3>Ana sayfa bölümleri</h3>
-      <label><input type="checkbox" name="show_popular"> Popüler ürünler bölümünü göster</label>
-      <label><input type="checkbox" name="show_new"> Bu ayın yenileri bölümünü göster</label>
-      <label>İlk bölüm
-        <select name="first"><option value="popular">Popüler ürünler</option><option value="new">Bu ayın yenileri</option></select>
-      </label>
-      <button type="submit">BÖLÜM AYARLARINI KAYDET</button>
-    </form>
-    <div id="productHomeControls"></div>
-  </section>
-  <div class="divider"></div>
-
-<h2 id="studio-categories" class="studio-section-title">Kategori Yönetimi</h2>
-
-<form id="addCategoryForm" style="margin-top:20px;">
-
-  <label for="categoryName">Kategori Adı</label>
-  <input
-    type="text"
-    id="categoryName"
-    placeholder="Örn. Dekorasyon"
-    required
-  >
-
-  <label for="categoryDescription">Kategori Açıklaması</label>
-  <textarea
-    id="categoryDescription"
-    placeholder="Kategori açıklamasını yaz"
-    required
-    style="width:100%;min-height:80px;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;"
-  ></textarea>
-
-  <button type="submit">KATEGORİ EKLE</button>
-
-</form>
-
-<button
-  type="button"
-  id="showCategories"
-  style="margin-top:15px;"
->
-  KATEGORİLERİ GÖRÜNTÜLE
-</button>
-
-<div id="categoryArea" style="margin-top:20px;"></div>
   
-<div class="divider"></div>
-
-<h2 id="studio-orders" class="studio-section-title">Sipariş Yönetimi</h2>
-
-<div style="margin-top:15px;">
-  <button type="button" id="showOrders">
-    SİPARİŞLERİ GÖRÜNTÜLE
-  </button>
+  <button type="button" id="logoutButton" style="margin-top:25px;background:#293446;color:white;">GÜVENLİ ÇIKIŞ</button>
 </div>
-
-<div id="orderArea" style="margin-top:20px;"></div>
-
-<div class="divider"></div>
-
-
-<div class="divider"></div>
-  <h2 id="studio-products" class="studio-section-title">Ürün Yönetimi</h2>
-<div class="divider"></div>
-
-<h2>Yeni Ürün Ekle</h2>
-
-<form id="addProductForm" style="margin-top:20px;">
-
-  <label for="productName">Ürün Adı</label>
-  <input type="text" id="productName" placeholder="Ürün adını yaz" required>
-
-  <label for="productDescription">Ürün Açıklaması</label>
-  <textarea id="productDescription" placeholder="Ürün açıklamasını yaz" required
-  style="width:100%;min-height:100px;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;"></textarea>
-
-  <label for="productImage">Ürün Görseli</label>
-<input
-  type="file"
-  id="productImage"
-  accept="image/*"
->
-  <label for="productPrice">Fiyat (TL)</label>
-  <input type="number" id="productPrice" min="0" step="0.01" placeholder="Örn. 249.90" required>
-
-  <label for="productStock">Stok</label>
-  <input type="number" id="productStock" min="0" step="1" placeholder="Örn. 10" required>
-
-  <label for="productCategory">Kategori</label>
-  <select id="productCategory" required
-  style="width:100%;padding:15px;background:#090e17;border:1px solid #263140;border-radius:9px;color:white;margin-bottom:20px;">
-    <option value="">Kategori seç</option>
-  </select>
-
-  <button type="submit">ÜRÜNÜ KAYDET</button>
-
-</form>
-  <button type="button" id="showProducts" style="margin-top:15px;">
-    ÜRÜNLERİ GÖRÜNTÜLE
-  </button>
-
-  <div id="productArea" style="margin-top:20px;"></div>
-
-  <section id="studio-repair" class="studio-section-title" style="margin:24px 0;padding:20px;border:1px solid #42405d;border-radius:16px;background:#171a2d"><h2>Teknik servis ve tamir</h2><p>Fiyat teklifleri, tamir durumları ve randevu talepleri.</p><section id="repair-slot-panel" style="margin:16px 0"><h3>Müsait randevu saatleri</h3><form id="repair-slot-form"><label>Yeni saat (Türkiye saati)<input name="slot" type="datetime-local" step="1800" required></label><button type="submit">Müsait saat ekle</button></form><button id="repair-slot-refresh" type="button">Saatleri yenile</button><p id="repair-slot-note" role="status"></p><div id="repair-slot-list"></div></section><button id="repair-load" type="button">Talepleri yükle / yenile</button><p id="repair-notice" role="status"></p><div id="repair-list"></div><button id="repair-more" type="button" hidden>Sonraki 50 talep</button></section><section id="studio-activity" style="margin:24px 0;padding:20px;border:1px solid #42405d;border-radius:16px;background:#171a2d"><h2>İşlem geçmişi ve bekleyen talepler</h2><p id="studio-pending" role="status"></p><button id="studio-activity-load" type="button">İşlem geçmişini yenile</button><div id="studio-activity-list"></div></section><button type="button" id="logoutButton" style="margin-top:25px;background:#293446;color:white;">
-    GÜVENLİ ÇIKIŞ
-  </button>
-</div>
-  <div class="footer">
+<div class="footer">
     DKMN STUDIO © 2026 · CONTROL CENTER
   </div>
 
 </main>
-
-<script src="security-inline/studio-1.js?v=mfa1"></script>
-
-<script src="studio-collections.js"></script>
-<script src="studio-production.js?v=security2"></script>
-<script src="studio-repair.js?v=2"></script><script src="studio-activity.js"></script><script src="studio-launch.js"></script><script src="studio-workspace.js?v=repair1"></script>
+<script src="security-inline/studio-1.js?v=pages1"></script>
+<script src="studio-workspace.js?v=pages1"></script>
 </body>
 </html>
-

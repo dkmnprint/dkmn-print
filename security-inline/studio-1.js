@@ -74,6 +74,38 @@ async function setupMfa(){
  };
 }
 
+async function showStudioDashboard(){
+ const dashboard=document.getElementById("dashboard");
+ if(!dashboard.hidden)return;
+ message.textContent="Yönetici girişi başarılı!";
+ form.hidden=true;
+ document.getElementById("forgotPassword").hidden=true;
+ document.getElementById("recoveryBox").hidden=true;
+ document.querySelector("h1").hidden=true;
+ document.querySelector(".description").hidden=true;
+ document.getElementById("password").value="";
+ dashboard.hidden=false;
+ document.querySelector(".login").style.maxWidth="900px";
+ document.querySelector(".login").style.width="100%";
+ if(dashboard.dataset.studioPage==="security")setupMfa().catch(()=>{});
+ try{await loadDashboard();}catch{message.textContent="Panel bilgileri yüklenemedi. Sayfayı yenileyin.";}
+}
+async function restoreStudioSession(){
+ if(recoveryMode)return;
+ button.disabled=true;
+ try{
+   const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+   if(sessionError||!sessionData?.session)return;
+   const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+   if(userError||!userData?.user)return;
+   const level=await supabaseClient.auth.mfa.getAuthenticatorAssuranceLevel();
+   if(level.error|| (level.data.nextLevel==="aal2"&&level.data.currentLevel!=="aal2"))return;
+   const {data,error}=await supabaseClient.rpc("is_admin");
+   if(!error&&data===true)await showStudioDashboard();
+ }catch{message.textContent="Oturum doğrulanamadı. Lütfen yeniden giriş yapın.";}
+ finally{button.disabled=false;}
+}
+
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -103,20 +135,7 @@ if (isAdmin !== true) {
   return;
 }
 
-message.textContent = "Yönetici girişi başarılı!";
-
-document.getElementById("loginForm").hidden = true;
-document.getElementById("forgotPassword").hidden = true;
-document.getElementById("recoveryBox").hidden = true;
-
-document.querySelector("h1").hidden = true;
-document.querySelector(".description").hidden = true;
-
-document.getElementById("dashboard").hidden = false;
-await loadDashboard();
-setupMfa().catch(()=>{});
-document.querySelector(".login").style.maxWidth = "900px";
-document.querySelector(".login").style.width = "100%";
+await showStudioDashboard();
   } catch (error) {
     message.textContent="Giriş başarısız. Bilgileri kontrol edin.";await supabaseClient.auth.signOut();
   } finally {
@@ -175,6 +194,7 @@ document.getElementById("recoveryForm").addEventListener("submit", async functio
 });
 // Ürün formuna kategorileri yükle
 async function loadProductCategories() {
+  if(!document.getElementById("productCategory"))return;
   const { data, error } = await supabaseClient
     .from("Katagori")
     .select("id, name")
@@ -200,6 +220,7 @@ async function loadProductCategories() {
   // Dashboard verilerini yükle
 async function loadDashboard() {
   await loadProductCategories();
+  if(!document.getElementById("totalProducts")||!document.getElementById("totalCategories"))return;
   const { count: productCount, error: productError } =
     await supabaseClient
       .from("products")
@@ -227,7 +248,7 @@ async function loadDashboard() {
     categoryCount ?? 0;
 }
 // Kategorileri listele
-document.getElementById("showCategories").addEventListener("click", async function() {
+document.getElementById("showCategories")?.addEventListener("click", async function() {
   const area = document.getElementById("categoryArea");
   area.textContent = "Kategoriler yükleniyor...";
 
@@ -349,7 +370,7 @@ document.getElementById("showCategories").addEventListener("click", async functi
 });
   
   // Yeni kategori kaydet
-document.getElementById("addCategoryForm").addEventListener("submit", async function(event) {
+document.getElementById("addCategoryForm")?.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const name = document.getElementById("categoryName").value.trim();
@@ -393,7 +414,7 @@ document.getElementById("addCategoryForm").addEventListener("submit", async func
 });
 
 // SİPARİŞLERİ LİSTELE
-document.getElementById("showOrders").addEventListener("click", async function() {
+document.getElementById("showOrders")?.addEventListener("click", async function() {
   const area = document.getElementById("orderArea");
 
   area.innerHTML = "Siparişler yükleniyor...";
@@ -503,7 +524,7 @@ document.getElementById("showOrders").addEventListener("click", async function()
 
   // Ürünleri listele
   // Yeni ürün kaydet
-document.getElementById("addProductForm").addEventListener("submit", async function(event) {
+document.getElementById("addProductForm")?.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const name = document.getElementById("productName").value.trim();
@@ -599,7 +620,7 @@ if (imageFile) {
   await loadDashboard();
 });
 
-document.getElementById("showProducts").addEventListener("click", async function() {
+document.getElementById("showProducts")?.addEventListener("click", async function() {
   const area = document.getElementById("productArea");
   area.textContent = "Ürünler yükleniyor...";
 
@@ -812,4 +833,9 @@ document.getElementById("logoutButton").addEventListener("click", async function
   window.location.reload();
 });
 
-// Panel açıldığında verileri yükle
+// Every page confirms the current user and database admin role before displaying data.
+document.addEventListener("DOMContentLoaded",restoreStudioSession,{once:true});
+supabaseClient.auth.onAuthStateChange(event=>{
+ const dashboard=document.getElementById("dashboard");
+ if(event==="SIGNED_OUT"&&!dashboard.hidden){dashboard.hidden=true;window.location.reload();}
+});

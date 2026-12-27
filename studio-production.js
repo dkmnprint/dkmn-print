@@ -52,7 +52,7 @@ function fillProduct(){
 }
 productSelect.onchange=fillProduct;
 productPanel.addEventListener("toggle",async()=>{
- if(!productPanel.open||pLoaded)return;
+ if(root.hidden||!productPanel.open||pLoaded)return;
  pNote.textContent="Ürünler yükleniyor…";
  try{
   products=await all("products","id,name,model_url,customization_colors,customization_materials,allow_name_customization,estimated_production_days");
@@ -99,7 +99,7 @@ save.disabled=true;
 prev.onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);render();};
 next.onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);render();};
 calendarPanel.addEventListener("toggle",async()=>{
- if(!calendarPanel.open||loaded)return;note.textContent="Siparişler yükleniyor…";
+ if(root.hidden||!calendarPanel.open||loaded)return;note.textContent="Siparişler yükleniyor…";
  try{orders=(await all("orders","id,status,production_date,production_stage")).filter(o=>!["delivered","cancelled"].includes(o.status));loaded=true;render();note.textContent=orders.length?"":"Planlanacak açık sipariş yok.";}
  catch{note.textContent="Siparişler yüklenemedi. Tekrar açarak deneyin.";}
 });
@@ -119,7 +119,7 @@ const en=make("p","","tool-note");en.setAttribute("role","status");estimatePanel
 const estimateLink=make("a","Müşteri tahmin ekranını aç →");estimateLink.href="fiyat-tahmini.html";estimatePanel.append(estimateLink);
 let estimateLoaded=false;
 estimatePanel.addEventListener("toggle",async()=>{
- if(!estimatePanel.open||estimateLoaded)return;
+ if(root.hidden||!estimatePanel.open||estimateLoaded)return;
  en.textContent="Ayarlar yükleniyor…";
  try{
   const {data,error}=await client.from("storefront_settings").select("estimate_enabled,estimate_price_per_gram,estimate_price_per_hour,estimate_setup_fee").eq("id",1).single();
@@ -134,7 +134,7 @@ ef.onsubmit=async e=>{
  saveRates.disabled=true;en.textContent="Kaydediliyor…";
  try{const {error}=await client.from("storefront_settings").update({estimate_enabled:enabled.checked,estimate_price_per_gram:value(perGram),estimate_price_per_hour:value(perHour),estimate_setup_fee:value(setup)}).eq("id",1);if(error)throw error;en.textContent="Fiyat tahmini ayarları kaydedildi.";}catch{en.textContent="Ayarlar kaydedilemedi.";}finally{saveRates.disabled=false;}
 };
-const checkoutPanel=make("details");checkoutPanel.id="checkout-tools";if(location.hash==="#checkout-tools")checkoutPanel.open=true;checkoutPanel.append(make("summary","Sipariş ve EFT ayarları"));section.append(checkoutPanel);
+const checkoutPanel=make("details");checkoutPanel.id="checkout-tools";checkoutPanel.append(make("summary","Sipariş ve EFT ayarları"));section.append(checkoutPanel);
 const cf=make("form"),active=field(cf,"Sipariş alımını aç","checkbox"),shipping=field(cf,"Kargo bedeli (TL)","number"),bank=field(cf,"Banka adı"),holder=field(cf,"Alıcı unvanı"),iban=field(cf,"IBAN");
 shipping.min="0";shipping.step="0.01";iban.placeholder="TR…";active.disabled=true;
 const cs=make("button","Sipariş ayarlarını kaydet");cs.type="submit";cf.append(cs);
@@ -142,7 +142,7 @@ const cn=make("p","","tool-note");cn.setAttribute("role","status");checkoutPanel
 checkoutPanel.append(make("p","Sipariş alımı güvenli ödeme, bot koruması ve doğrulama tamamlanana kadar kapalıdır. Banka ve kargo taslağınızı yalnızca yönetici olarak kaydedebilirsiniz.","tool-note"));
 let checkoutLoaded=false;
 checkoutPanel.addEventListener("toggle",async()=>{
- if(!checkoutPanel.open||checkoutLoaded)return;cn.textContent="Yükleniyor…";
+ if(root.hidden||!checkoutPanel.open||checkoutLoaded)return;cn.textContent="Yükleniyor…";
  try{const {data,error}=await client.from("storefront_settings").select("checkout_enabled,checkout_shipping_fee,checkout_bank_name,checkout_account_holder,checkout_iban").eq("id",1).single();
  if(error)throw error;active.checked=false;shipping.value=data.checkout_shipping_fee??"";bank.value=data.checkout_bank_name||"";holder.value=data.checkout_account_holder||"";iban.value=data.checkout_iban||"";checkoutLoaded=true;cn.textContent="";
  }catch{cn.textContent="Ayarlar yüklenemedi. Bölümü yeniden açın.";}
@@ -156,4 +156,7 @@ cf.onsubmit=async e=>{
  if(error)throw error;cn.textContent="Sipariş ayarları kaydedildi.";
  }catch{cn.textContent="Ayarlar kaydedilemedi.";}finally{cs.disabled=false;}
 };
+// Keep only the requested tool; other tools never open or fetch data.
+const selectedTool=[productPanel,calendarPanel,estimatePanel,checkoutPanel].find(panel=>panel.id===root.dataset.section);
+if(selectedTool)section.replaceChildren(selectedTool);else section.remove();
 })();
