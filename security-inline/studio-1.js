@@ -155,7 +155,7 @@ document.getElementById("forgotPassword").addEventListener("click", async functi
   message.textContent = "E-posta gönderiliyor...";
 
   const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: "https://dkmnprint.github.io/dkmn-print/studio.html"
+    redirectTo: new URL("studio.html", location.href).href
   });
 
   message.textContent = error
