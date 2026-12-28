@@ -1,9 +1,7 @@
 const el = id => document.getElementById(id);
 const value = id => el(id).value.trim();
 const money = n => Number(n).toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
-let cart = [];
-try { const saved=JSON.parse(localStorage.getItem("dkmn_sepet") || "[]"); if(Array.isArray(saved)) cart=saved; } catch {}
-cart=cart.filter(p=>Number.isSafeInteger(Number(p.id)) && Number(p.id)>0 && Number.isInteger(Number(p.quantity)) && Number(p.quantity)>0 && Number.isFinite(Number(p.price)) && Number(p.price)>=0);
+let cart=window.dkmnCart.read();
 let total=0, settings=null, client=null, busy=false, productsReady=false;
 for(const p of cart) {
   const row=document.createElement("div"); row.className="line";
@@ -79,7 +77,10 @@ async function loadSettings(){
     el("shipping").textContent=money(settings.checkout_shipping_fee);
     if(productsReady) el("grandTotal").textContent=money(total+Number(settings.checkout_shipping_fee));
   }
-  if(ready()){
+  const enabled=ready();
+  for(const field of el("details").querySelectorAll("fieldset"))field.disabled=!enabled;
+  el("note").disabled=!enabled;el("continue").disabled=!enabled;
+  if(enabled){
     el("checkoutNotice").hidden=true;el("paymentNotice").hidden=true;
     el("bankInfo").textContent=bankText();el("placeOrder").disabled=false;
   }else{
@@ -88,6 +89,7 @@ async function loadSettings(){
 }
 el("details").addEventListener("submit",event=>{
   event.preventDefault();
+  if(!ready())return;
   el("deliverySummary").textContent=value("first")+" "+value("last")+"\n"+value("email")+" · "+value("phone")+"\n"+deliveryAddress();
   el("invoiceSummary").textContent=invoiceName()+"\n"+invoiceAddress();
   showStep(true);
@@ -119,16 +121,13 @@ el("placeOrder").addEventListener("click",async()=>{
     el("receiptTotal").textContent="Toplam "+money(data.total);
     el("payment").hidden=true;el("receipt").hidden=false;
     try{localStorage.removeItem("dkmn_sepet");}catch{}
-    try{
-      const old=JSON.parse(localStorage.getItem("dkmn_receipts")||"[]"),list=Array.isArray(old)?old:[];
-      if(!list.some(r=>r.reference===data.reference))list.unshift({reference:data.reference,total:el("receiptTotal").textContent,date:new Date().toLocaleDateString("tr-TR")});
-      localStorage.setItem("dkmn_receipts",JSON.stringify(list));
-    }catch{}
+    el("details").reset();
+    el("deliverySummary").textContent="";el("invoiceSummary").textContent="";
     el("step2").textContent="02 · Sipariş oluşturuldu";
   }catch{
     el("orderMessage").textContent="Sipariş tamamlanamadı. Sepet ve stok durumunu kontrol edip tekrar deneyin.";
   }finally{
-    busy=false;el("placeOrder").disabled=!ready();el("back").disabled=false;
+    busy=false;el("placeOrder").disabled=!el("receipt").hidden||!ready();el("back").disabled=false;
   }
 });
 el("print").addEventListener("click",()=>window.print());

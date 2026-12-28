@@ -9,10 +9,11 @@
 @media(max-width:720px){.primary{position:sticky;bottom:10px;box-shadow:0 5px 24px #0008}}
 #photo{cursor:zoom-in}dialog{background:#171a2d;color:#fff;border:1px solid #49415e;border-radius:16px;max-width:92vw}dialog img{max-width:80vw;max-height:75vh;display:block;margin:12px auto}.recommend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.recommend a{display:block;background:#171a2d;border:1px solid #37314d;padding:12px;border-radius:12px}.recommend img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 </style><link rel="stylesheet" href="storefront.css?v=1">
-<link rel="stylesheet" href="storefront-navigation.css?v=1">
-<script src="storefront.js?v=2" defer></script>
+<link rel="stylesheet" href="storefront-navigation.css?v=premium1">
+<script src="storefront.js?v=premium1" defer></script>
 <link rel="stylesheet" href="brand-content.css?v=1">
 <script src="brand-content.js?v=security2" defer></script>
+<script src="cart-state.js?v=premium1"></script>
 </head><body class="shop-page"><a class="shop-skip" href="#shop-main">İçeriğe geç</a>
 <aside class="shop-sidebar" id="shopSidebar" aria-label="Mağaza menüsü">
 <div class="shop-side-brand"><a class="shop-logo" href="index.html" aria-label="DKMN PRINT ana sayfa"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT<small>3D TASARIM</small></span></a>
@@ -34,7 +35,7 @@
 <section class="media"><div id="tabs" class="tabs" hidden><button id="photoTab" aria-pressed="true">Görsel</button><button id="modelTab" aria-pressed="false">3D görünüm</button></div><img id="photo" alt="Ürün görseli"><iframe id="model" title="Etkileşimli 3D ürün görünümü" hidden></iframe></section>
 <section class="panel"><div class="tag">DKMN PRINT · ÜRÜN</div><h1 id="name"></h1><p id="description" class="muted"></p><div id="price" class="price"></div><p id="availability" class="muted"></p><p id="lead" class="muted"></p>
 <form id="options"><div id="choices"></div><button id="add" class="primary" type="submit">Seçimlerle sepete ekle</button></form><p id="notice" role="status"></p><a href="sepet.html">Sepete git →</a></section></div><dialog id="zoom"><button id="closeZoom">Kapat</button><img id="zoomPhoto" alt=""></dialog><section id="related" hidden><h2>Benzer ürünler</h2><div id="relatedList" class="recommend"></div></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="urun-detay.js?v=2"></script><footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="urun-detay.js?v=premium1"></script><footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
 <nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
 <div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>
 </body></html>

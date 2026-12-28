@@ -52,10 +52,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media print{header,.steps,.actions,.notice{display:none!important}body{background:white;color:black}.panel{background:white;border:1px solid #aaa;box-shadow:none}.muted,.detail,.total,h2,h3{color:black}.layout{display:block}}
 </style>
 <link rel="stylesheet" href="storefront.css?v=1">
-<link rel="stylesheet" href="storefront-navigation.css?v=1">
-<script src="storefront.js?v=2" defer></script>
+<link rel="stylesheet" href="storefront-navigation.css?v=premium1">
+<script src="storefront.js?v=premium1" defer></script>
 <link rel="stylesheet" href="brand-content.css?v=1">
 <script src="brand-content.js?v=security2" defer></script>
+<script src="cart-state.js?v=premium1"></script>
 </head>
 <body class="shop-page">
 <a class="shop-skip" href="#shop-main">İçeriğe geç</a>
@@ -83,8 +84,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div class="steps" aria-label="Sipariş adımları"><span id="step1" class="step current">01 · Bilgiler</span><span id="step2" class="step">02 · Ödeme özeti</span></div>
 <div class="layout">
 <section class="panel">
-<form id="details">
-<fieldset>
+<form id="details" autocomplete="off">
+<fieldset disabled>
 <legend>İletişim bilgileri</legend>
 <div class="fields">
 <div class="field"><label for="first">Ad</label><input id="first" autocomplete="given-name" required></div>
@@ -93,8 +94,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" autocomplete="tel" required></div>
 </div>
 </fieldset>
-<fieldset>
-<legend>Teslimat adresi</legend><button type="button" class="secondary" id="useAddress">Kayıtlı adres tercihimi kullan</button>
+<fieldset disabled>
+<legend>Teslimat adresi</legend><button type="button" class="secondary" id="useAddress" hidden>Kayıtlı adres tercihimi kullan</button>
 <div class="fields">
 <div class="field"><label for="city">İl</label><input id="city" autocomplete="address-level1" required></div>
 <div class="field"><label for="district">İlçe</label><input id="district" autocomplete="address-level2" required></div>
@@ -103,7 +104,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div class="field full"><label for="address">Açık adres</label><textarea id="address" autocomplete="street-address" required></textarea></div>
 </div>
 </fieldset>
-<fieldset>
+<fieldset disabled>
 <legend>Fatura bilgileri</legend>
 <div class="field"><label for="invoiceType">Fatura türü</label><select id="invoiceType"><option value="individual">Bireysel</option><option value="company">Kurumsal</option></select></div>
 <div id="individualFields">
@@ -122,8 +123,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div class="field full"><label for="invoiceAddress">Fatura açık adresi</label><textarea id="invoiceAddress"></textarea></div>
 </div>
 </fieldset>
-<div class="field"><label for="note">Sipariş notu (isteğe bağlı)</label><textarea id="note"></textarea></div>
-<div class="actions"><button type="submit" id="continue">Ödeme özetine geç →</button></div>
+<div class="field"><label for="note">Sipariş notu (isteğe bağlı)</label><textarea id="note" maxlength="1000" disabled placeholder="Varsa ürün kişiselleştirme yazınızı buraya girin."></textarea></div>
+<div class="actions"><button type="submit" id="continue" disabled>Ödeme özetine geç →</button></div>
 </form>
 <section id="payment" hidden>
 <h2>Ödeme özeti</h2>
@@ -134,14 +135,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <h3>Fatura bilgileri</h3><p class="detail" id="invoiceSummary"></p>
 <div class="actions"><button type="button" class="secondary" id="back">Bilgileri düzenle</button><button type="button" id="placeOrder" disabled>Siparişi oluştur</button></div><p id="orderMessage" role="status"></p>
 </section>
-<section id="receipt" hidden><h2>Siparişiniz oluşturuldu</h2><p class="muted">Sipariş numaranızı saklayın. Ödeme, havale/EFT ile tamamlanacaktır.</p><div class="line"><strong>Sipariş numarası</strong><span id="reference"></span></div><p class="detail" id="receiptBank"></p><p class="total" id="receiptTotal"></p><div class="actions"><button type="button" class="secondary" id="print">Yazdır</button><button type="button" class="secondary" id="saveReceipt">Fişi bu cihaza kaydet</button><a href="hesap.html">Müşteri paneli →</a><a href="index.html">Mağazaya dön →</a></div></section>
+<section id="receipt" hidden><h2>Siparişiniz oluşturuldu</h2><p class="muted">Sipariş numaranızı saklayın. Ödeme, havale/EFT ile tamamlanacaktır.</p><div class="line"><strong>Sipariş numarası</strong><span id="reference"></span></div><p class="detail" id="receiptBank"></p><p class="total" id="receiptTotal"></p><div class="actions"><button type="button" class="secondary" id="print">Yazdır</button><a href="hesap.html">Müşteri paneli →</a><a href="index.html">Mağazaya dön →</a></div></section>
 </section>
 <aside class="panel"><h2>Sepet özeti</h2><div id="items"></div><div class="line total"><span>Ara toplam</span><span id="subtotal">—</span></div><div class="line"><span>Kargo</span><span id="shipping">Belirlenmedi</span></div><div class="line total"><span>Genel toplam</span><span id="grandTotal">—</span></div></aside>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="security-inline/siparis-1.js?v=security2"></script>
-<script src="fis-kaydet.js?v=security1"></script>
+<script src="security-inline/siparis-1.js?v=premium1"></script>
+
 <footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
 <nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
 <div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>

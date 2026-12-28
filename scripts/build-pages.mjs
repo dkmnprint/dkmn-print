@@ -8,6 +8,7 @@ const files=[
   "brand-content.css",
   "brand-content.js",
   "brand.css",
+  "cart-state.js",
   "category-tiles.svg",
   "collection.css",
   "collections.js",

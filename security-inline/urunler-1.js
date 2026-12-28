@@ -13,14 +13,7 @@ const urunSayisi = document.getElementById("urun-sayisi");
 
 let tumUrunler = [];
 
-function sepetiOku() {
-  try {
-    const sepet = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
-    return Array.isArray(sepet) ? sepet : [];
-  } catch {
-    return [];
-  }
-}
+function sepetiOku() { return window.dkmnCart.read(); }
 
 function sepetSayisiniGuncelle() {
   const sepet = sepetiOku();
@@ -33,32 +26,9 @@ function sepetSayisiniGuncelle() {
 }
 
 function sepeteEkle(urun) {
-  if (Number(urun.stock) <= 0) return;
-
-  const sepet = sepetiOku();
-  const mevcut = sepet.find(item => String(item.id) === String(urun.id));
-
-  if (mevcut) {
-    if (Number(mevcut.quantity) >= Number(urun.stock)) {
-      alert("Bu ürünün mevcut stok miktarına ulaştınız.");
-      return;
-    }
-
-    mevcut.quantity += 1;
-  } else {
-    sepet.push({
-      id: urun.id,
-      name: urun.name,
-      price: Number(urun.price),
-      stock: Number(urun.stock),
-      quantity: 1
-    });
-  }
-
-  localStorage.setItem("dkmn_sepet", JSON.stringify(sepet));
+  const error=window.dkmnCart.add(urun);
   sepetSayisiniGuncelle();
-
-  alert("Ürün sepetinize eklendi.");
+  alert(error||"Ürün sepetinize eklendi.");
 }
 
 function urunleriGoster() {

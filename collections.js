@@ -9,20 +9,11 @@
   };
   const status = (box, text) => box.replaceChildren(make("p", "collection-status", text));
   const money = value => Number(value).toLocaleString("tr-TR", {style:"currency", currency:"TRY"});
-  const readCart = () => {
-    try { const cart = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]"); return Array.isArray(cart) ? cart : []; }
-    catch { return []; }
-  };
   function addCart(p) {
-    const cart = readCart(), found = cart.find(x => String(x.id) === String(p.id));
-    if (found && Number(found.quantity) >= Number(p.stock)) return alert("Stok sınırına ulaştınız.");
-    if (found) found.quantity = Number(found.quantity) + 1;
-    else cart.push({id:p.id,name:p.name,price:Number(p.price),stock:Number(p.stock),quantity:1});
-    localStorage.setItem("dkmn_sepet", JSON.stringify(cart));
-    const count = cart.reduce((n,x) => n + Number(x.quantity || 0), 0);
-    const counter = document.getElementById("count") || document.getElementById("sepet-sayisi");
-    if (counter) counter.textContent = count;
-    alert("Ürün sepetinize eklendi.");
+    const error=window.dkmnCart.add(p);
+    const counter=document.getElementById("count")||document.getElementById("sepet-sayisi");
+    if(counter)counter.textContent=window.dkmnCart.count();
+    alert(error||"Ürün sepetinize eklendi.");
   }
   function card(p, rank, units) {
     const article = make("article", "collection-card");

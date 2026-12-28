@@ -1,1 +1,1 @@
-document.getElementById("sepet-sayisi").textContent=(()=>{try{return JSON.parse(localStorage.getItem("dkmn_sepet")||"[]").reduce((n,p)=>n+Number(p.quantity||0),0)}catch{return 0}})();
+document.getElementById("sepet-sayisi").textContent=window.dkmnCart.count();

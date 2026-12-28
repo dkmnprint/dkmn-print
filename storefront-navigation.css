@@ -82,3 +82,20 @@ body.shop-page.embed .shop-sidebar,body.shop-page.embed .shop-sidebar-backdrop,b
 }
 @media(max-width:390px){.shop-topbar-inner .cart-label{display:none}.shop-mobile-brand{font-size:13px}.shop-topbar-inner{gap:6px}}
 @media(prefers-reduced-motion:reduce){.shop-sidebar{transition:none}}
+
+/* DKMN premium finish: navy surfaces, restrained violet highlights and accessible controls. */
+body.shop-page { color-scheme:dark; }
+body.shop-page .shop-sidebar { border-right-color:#334c71; }
+body.shop-page .shop-side-link { min-height:44px; border-radius:11px; }
+body.shop-page .shop-side-link[aria-current="page"] { box-shadow:inset 3px 0 #c3a1ff; }
+body.shop-page.shop-home .hero { border-radius:clamp(20px,3vw,32px); box-shadow:0 24px 65px #020b1b80,inset 0 1px #c4b4ff22; }
+body.shop-page .product,body.shop-page .collection-card,body.shop-page .category-card { border-radius:20px; box-shadow:0 10px 32px #02091444,inset 0 1px #d4c5ff0b; }
+body.shop-page .product-body,body.shop-page .collection-body { padding:clamp(14px,2vw,22px); }
+body.shop-page .btn:not(.secondary):not(:disabled),body.shop-page .add-button:not(:disabled),body.shop-page .collection-button:not(:disabled) { background:linear-gradient(115deg,#d5bbff,#b998f6); border-color:#c4a8fa; color:#160d2b; box-shadow:0 4px 15px #9974ee26; }
+body.shop-page .btn,body.shop-page .add-button,body.shop-page .collection-button,body.shop-page .favorite-button { min-height:44px; }
+body.shop-page .price,body.shop-page .collection-price { font-variant-numeric:tabular-nums; letter-spacing:-.025em; }
+body.shop-page :is(a,button,input,select,textarea):focus-visible { outline:3px solid #d6baff;outline-offset:3px; }
+body.shop-page :is(button:disabled,input:disabled,textarea:disabled,[aria-disabled="true"]) { cursor:not-allowed;opacity:.58; }
+body.shop-page .shop-side-link,body.shop-page .shop-breadcrumb,body.shop-page .product-body { overflow-wrap:anywhere; }
+@media(max-width:480px){body.shop-page .product-body,body.shop-page .collection-body{padding:13px}body.shop-page .hero .actions{flex-wrap:wrap}body.shop-page .hero .actions .btn{min-width:0;max-width:100%;white-space:normal}}
+@media(prefers-reduced-motion:reduce){body.shop-page *,body.shop-page *::before,body.shop-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

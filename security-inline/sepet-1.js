@@ -1,4 +1,4 @@
-let cart = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
+let cart = window.dkmnCart.read();
 
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
@@ -6,7 +6,7 @@ const cartCount = document.getElementById("cartCount");
 const checkout = document.getElementById("checkout");
 
 function saveCart(){
-  localStorage.setItem("dkmn_sepet",JSON.stringify(cart));
+  if(!window.dkmnCart.save(cart)){alert("Sepet kaydedilemedi.");cart=window.dkmnCart.read();}
   renderCart();
 }
 
@@ -21,10 +21,10 @@ function renderCart(){
     empty.className="muted";
     empty.textContent="Sepetiniz henüz boş.";
     cartItems.appendChild(empty);
-    checkout.style.pointerEvents="none";
+    checkout.setAttribute("aria-disabled","true"); checkout.tabIndex=-1; checkout.style.pointerEvents="none";
     checkout.style.opacity=".5";
   }else{
-    checkout.style.pointerEvents="auto";
+    checkout.removeAttribute("aria-disabled"); checkout.tabIndex=0; checkout.style.pointerEvents="auto";
     checkout.style.opacity="1";
   }
 
@@ -68,9 +68,9 @@ function renderCart(){
 
     const plus=document.createElement("button");
     plus.textContent="+";
-    plus.disabled=product.quantity>=Number(product.stock);
+    plus.disabled=product.quantity>=Math.min(Number(product.stock),window.dkmnCart.maxQuantity);
     plus.onclick=()=>{
-      if(product.quantity<Number(product.stock)){
+      if(product.quantity<Math.min(Number(product.stock),window.dkmnCart.maxQuantity)){
         product.quantity++;
         saveCart();
       }
@@ -97,3 +97,6 @@ function renderCart(){
 }
 
 renderCart();
+
+checkout.addEventListener("click",e=>{if(!cart.length)e.preventDefault();});
+window.addEventListener("storage",e=>{if(e.key==="dkmn_sepet"||e.key===null){cart=window.dkmnCart.read();renderCart();}});
