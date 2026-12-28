@@ -18,3 +18,9 @@
 ## Search Console ownership
 - The Google-issued public HTML ownership meta tag is included only in production builds. Cloudflare redirected the HTML verification file to an extensionless path, and Google rejected file verification, so the build uses the alternate HTML tag method. Keep the tag unchanged; ownership verification is separate from permission to index.
 - Do not submit a sitemap, request indexing, or enable `ENABLE_SEARCH_INDEXING` without the owner's explicit final approval.
+
+## 28 December 2026 production deployment
+- Primary hostname: `https://dkmnprint.pages.dev`. The Pages project currently uses direct uploads, not automatic Git builds.
+- A managed Turnstile widget was created for `dkmnprint.pages.dev` only, with pre-clearance disabled. The public site key is `0x4AAAAAAHF5HVqXrhIFYcGu`. This key is not a secret.
+- To reproduce the live noindex build: `TURNSTILE_SITE_KEY=0x4AAAAAAHF5HVqXrhIFYcGu node scripts/build-pages.mjs`. Run `node --test tests/*.test.mjs` before building or uploading. Upload only the `dist` contents. Do not publish a keyless production build after server-side CAPTCHA is activated.
+- The production upload succeeded. Server-side enforcement is a separate operation and must not be considered enabled until Supabase Attack Protection and the end-to-end owner login are verified. Keep the old GitHub Pages authentication routes retired or migrate their visitors to the approved primary host before enforcement. No secret was added to the repository.
