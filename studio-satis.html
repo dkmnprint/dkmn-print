@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' https://gxdrgcsldneiazqknhgk.supabase.co wss://gxdrgcsldneiazqknhgk.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0 https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' https://gxdrgcsldneiazqknhgk.supabase.co wss://gxdrgcsldneiazqknhgk.supabase.co; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -224,7 +224,9 @@ button:disabled {
   </div>
 
 </main>
-<script src="security-inline/studio-1.js?v=pages1"></script>
+<script src="captcha-config.js?v=1"></script>
+<script src="captcha-auth.js?v=1"></script>
+<script src="security-inline/studio-1.js?v=captcha1"></script>
 <script src="studio-collections.js"></script>
 <script src="studio-workspace.js?v=pages1"></script>
 </body>

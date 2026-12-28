@@ -2,6 +2,7 @@
 import { mkdir, readFile, writeFile, rm, realpath, lstat } from "node:fs/promises";
 import { resolve, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const dist=resolve(root,"dist");
 const files=[
@@ -9,6 +10,8 @@ const files=[
   "brand-content.js",
   "brand.css",
   "cart-state.js",
+  "captcha-config.js",
+  "captcha-auth.js",
   "category-tiles.svg",
   "collection.css",
   "collections.js",
@@ -97,6 +100,7 @@ const files=[
   "taksit-analiz.html",
   "teklif.html",
   "teklif.js",
+  "quote-files.js",
   "teknik-servis.css",
   "teknik-servis.html",
   "teknik-servis.js",
@@ -108,6 +112,8 @@ const files=[
 ];
 const privatePages=["favoriler.html","hesap.html","hesaplayici.html","karsilastir.html","onizleme.html","sepet.html","siparis.html","studio-3d.html","studio-acilis.html","studio-fiyat.html","studio-gecmis.html","studio-guvenlik.html","studio-icerik-taslak.html","studio-kategoriler.html","studio-markam.html","studio-merkez.html","studio-odeme.html","studio-satis.html","studio-servis.html","studio-shorts-taslak.html","studio-siparisler.html","studio-teklifler.html","studio-uretim.html","studio-urunler.html","studio.html","taksit-analiz.html"];
 const indexPages=["index.html","urunler.html","kategori-listesi.html","hakkimizda.html","iletisim.html","teknik-servis.html","teklif.html","fiyat-tahmini.html"];
+const captchaSiteKey=process.env.TURNSTILE_SITE_KEY||"";
+if(captchaSiteKey&&!/^[A-Za-z0-9_-]{10,128}$/.test(captchaSiteKey))throw new Error("TURNSTILE_SITE_KEY must be a public widget key");
 const input=process.env.PUBLIC_SITE_URL||"";
 const production=!process.env.CF_PAGES_BRANCH||process.env.CF_PAGES_BRANCH==="main";
 const indexingApproved=process.env.ENABLE_SEARCH_INDEXING==="yes";
@@ -127,8 +133,11 @@ for(const name of files){
  const target=resolve(dist,name);
  if(!src.startsWith(root+sep)||!target.startsWith(dist+sep)||(await lstat(src)).isSymbolicLink()||await realpath(src)!==src)throw new Error("Unsafe source: "+name);
  let content=await readFile(src);
+ if(name==="captcha-config.js")content=Buffer.from("window.DKMNCaptchaSiteKey = "+JSON.stringify(captchaSiteKey)+";\n");
  if(name.endsWith(".html")){
   let html=content.toString("utf8");
+  const captchaVersion=createHash("sha256").update(captchaSiteKey).digest("hex").slice(0,12);
+  html=html.replaceAll("captcha-config.js?v=1","captcha-config.js?v="+captchaVersion);
   const robots=/<meta[^>]*name=["']robots["'][^>]*>/gi;
   html=html.replace(robots,"");
   if(!origin||!indexPages.includes(name))html=html.replace(/<head(?:\s[^>]*)?>/i,x=>x+'\n<meta name="robots" content="noindex, nofollow">');

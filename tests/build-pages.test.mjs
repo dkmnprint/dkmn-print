@@ -5,7 +5,7 @@ import {readdirSync,readFileSync,existsSync} from 'node:fs';
 const pages=readdirSync('.').filter(p=>p.endsWith('.html'));
 const publicPages=['index.html','urunler.html','kategori-listesi.html','hakkimizda.html','iletisim.html','teknik-servis.html','teklif.html','fiyat-tahmini.html'];
 const robots=/name="robots" content="noindex, nofollow"/;
-const build=(vars={})=>execFileSync(process.execPath,['scripts/build-pages.mjs'],{env:{...process.env,PUBLIC_SITE_URL:'',ENABLE_SEARCH_INDEXING:'',CF_PAGES_BRANCH:'',...vars},stdio:'pipe'});
+const build=(vars={})=>execFileSync(process.execPath,['scripts/build-pages.mjs'],{env:{...process.env,PUBLIC_SITE_URL:'',TURNSTILE_SITE_KEY:'',ENABLE_SEARCH_INDEXING:'',CF_PAGES_BRANCH:'',...vars},stdio:'pipe'});
 const read=p=>readFileSync(p,'utf8');
 test('source and default builds disallow indexing, even if origin exists',()=>{
  for(const p of pages)assert.match(read(p),robots,p);
@@ -32,5 +32,14 @@ test('approved indexing is restricted to eight public pages',()=>{
  assert.match(read('dist/_headers'),/\/studio\.html\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store/);
  assert.throws(()=>build({ENABLE_SEARCH_INDEXING:'yes'}));
  assert.throws(()=>build({ENABLE_SEARCH_INDEXING:'yes',PUBLIC_SITE_URL:'https://example.com/path'}));
+ }finally{build();}
+});
+test('public widget key is configured and versioned only in built assets',()=>{
+ try {
+   build({TURNSTILE_SITE_KEY:'public_test_key'});
+   assert.match(read('dist/captcha-config.js'),/public_test_key/);
+   assert.match(read('dist/studio.html'),/captcha-config\.js\?v=[a-f0-9]{12}/);
+   assert.doesNotMatch(read('captcha-config.js'),/public_test_key/);
+   assert.throws(()=>build({TURNSTILE_SITE_KEY:'bad key'}));
  }finally{build();}
 });
