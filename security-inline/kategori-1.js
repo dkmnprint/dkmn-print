@@ -11,17 +11,7 @@ const kategoriAciklama = document.getElementById("kategori-aciklama");
 const urunListe = document.getElementById("urun-listesi");
 const urunSayisi = document.getElementById("urun-sayisi");
 
-let sepet = [];
-
-try {
-  sepet = JSON.parse(localStorage.getItem("dkmn_sepet") || "[]");
-
-  if (!Array.isArray(sepet)) {
-    sepet = [];
-  }
-} catch (error) {
-  sepet = [];
-}
+let sepet = window.dkmnCart.read();
 
 function sepetSayisiniGuncelle() {
   const sayac = document.getElementById("count");
@@ -34,41 +24,10 @@ function sepetSayisiniGuncelle() {
   sayac.textContent = toplamAdet;
 }
 
-function sepetKaydet() {
-  localStorage.setItem("dkmn_sepet", JSON.stringify(sepet));
-  sepetSayisiniGuncelle();
-}
-
 function sepeteEkle(urun) {
-  const stok = Number(urun.stock);
-  const fiyat = Number(urun.price);
-
-  if (stok <= 0) {
-    alert("Bu ürün şu anda stokta yok.");
-    return;
-  }
-
-  const mevcut = sepet.find(u => u.id === urun.id);
-
-  if (mevcut) {
-    if (mevcut.quantity >= stok) {
-      alert("Stok sınırına ulaştınız.");
-      return;
-    }
-
-    mevcut.quantity++;
-  } else {
-    sepet.push({
-      id: urun.id,
-      name: urun.name,
-      price: fiyat,
-      stock: stok,
-      quantity: 1
-    });
-  }
-
-  sepetKaydet();
-  alert("Ürün sepetinize eklendi.");
+  const error=window.dkmnCart.add(urun);
+  sepet=window.dkmnCart.read();sepetSayisiniGuncelle();
+  alert(error||"Ürün sepetinize eklendi.");
 }
 
 function urunKartiniOlustur(urun, index) {
@@ -238,16 +197,7 @@ sepetSayisiniGuncelle();
 
 window.addEventListener("storage", (event) => {
   if (event.key === "dkmn_sepet") {
-    try {
-      sepet = JSON.parse(event.newValue || "[]");
-
-      if (!Array.isArray(sepet)) {
-        sepet = [];
-      }
-    } catch (error) {
-      sepet = [];
-    }
-
+    sepet=window.dkmnCart.read();
     sepetSayisiniGuncelle();
   }
 });

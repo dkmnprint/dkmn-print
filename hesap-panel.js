@@ -9,7 +9,7 @@ function switchTab(){
  message("");
 }
 function renderReceipts(){
- const box=el("receipts"),list=read("dkmn_receipts",[]);box.replaceChildren();
+ const box=el("receipts"),raw=read("dkmn_receipts",[]),list=Array.isArray(raw)?raw.filter(r=>r&&typeof r==="object"&&typeof r.reference==="string"):[];box.replaceChildren();
  if(!Array.isArray(list)||!list.length){box.textContent="Bu cihazda kayıtlı fiş yok.";return;}
  for(const r of list){
   const row=document.createElement("div");row.className="line";const text=document.createElement("span");

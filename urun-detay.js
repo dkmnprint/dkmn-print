@@ -49,23 +49,14 @@ async function init(){
  if(p.model_url)showModel(p,p.model_url);
  if(p.category_id)loadRelated(p).catch(()=>{});
  option("Renk",p.customization_colors,"color");option("Malzeme",p.customization_materials,"material");
- if(p.allow_name_customization){
-  const label=document.createElement("label");label.textContent="Ürüne yazılacak isim (isteğe bağlı)";
-  const input=document.createElement("input");input.id="customName";input.maxLength=40;input.placeholder="İsim veya kısa yazı";label.append(input);el("choices").append(label);
- }
+ if(p.allow_name_customization){const note=document.createElement("p");note.className="muted";note.textContent="Ürüne yazılacak ismi veya kısa yazıyı sipariş notunda belirtebilirsiniz. Bu bilgi sepette saklanmaz.";el("choices").append(note);}
+
  if(el("choices").children.length){const note=document.createElement("p");note.className="muted";note.textContent="Seçimler mevcut ürün fiyatına dahildir.";el("choices").append(note);}
  el("add").disabled=Number(p.stock)<=0;
  el("options").onsubmit=e=>{
-  e.preventDefault();let cart=[];
-  try{const saved=JSON.parse(localStorage.getItem("dkmn_sepet")||"[]");if(Array.isArray(saved))cart=saved;}catch{}
-  const custom={color:el("color")?.value||"",material:el("material")?.value||"",name:el("customName")?.value.trim()||""};
-  const existing=cart.find(x=>String(x.id)===String(p.id));
-  const signature=x=>JSON.stringify([x?.color||"",x?.material||"",x?.name||""]);
-  if(existing&&signature(existing.custom)!==signature(custom)){el("notice").textContent="Bu ürün farklı seçimlerle sepetinizde. Değiştirmek için önce sepetten kaldırın.";return;}
-  if(existing&&Number(existing.quantity)>=Number(p.stock)){el("notice").textContent="Stok sınırına ulaştınız.";return;}
-  if(existing)existing.quantity=Number(existing.quantity)+1;
-  else cart.push({id:p.id,name:p.name,price:Number(p.price),stock:Number(p.stock),quantity:1,custom});
-  localStorage.setItem("dkmn_sepet",JSON.stringify(cart));el("notice").textContent="Ürün seçimlerinizle sepete eklendi.";
+  e.preventDefault();
+  const error=window.dkmnCart.add(p,{color:el("color")?.value||"",material:el("material")?.value||""});
+  el("notice").textContent=error||"Ürün seçimlerinizle sepete eklendi.";
  };
  el("loading").hidden=true;el("detail").hidden=false;
 }
