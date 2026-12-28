@@ -110,7 +110,7 @@ const files=[
   "viewer.js",
   "yeni-urunler.html"
 ];
-const verificationFile="googlebb0b653cdcc9b2f5.html";
+const googleVerification="wTJK9bQgwfHdu2-njGBX2hqn4mLJzxqDoaVPQfBELOM";
 const privatePages=["favoriler.html","hesap.html","hesaplayici.html","karsilastir.html","onizleme.html","sepet.html","siparis.html","studio-3d.html","studio-acilis.html","studio-fiyat.html","studio-gecmis.html","studio-guvenlik.html","studio-icerik-taslak.html","studio-kategoriler.html","studio-markam.html","studio-merkez.html","studio-odeme.html","studio-satis.html","studio-servis.html","studio-shorts-taslak.html","studio-siparisler.html","studio-teklifler.html","studio-uretim.html","studio-urunler.html","studio.html","taksit-analiz.html"];
 const indexPages=["index.html","urunler.html","kategori-listesi.html","hakkimizda.html","iletisim.html","teknik-servis.html","teklif.html","fiyat-tahmini.html"];
 const captchaSiteKey=process.env.TURNSTILE_SITE_KEY||"";
@@ -137,6 +137,7 @@ for(const name of files){
  if(name==="captcha-config.js")content=Buffer.from("window.DKMNCaptchaSiteKey = "+JSON.stringify(captchaSiteKey)+";\n");
  if(name.endsWith(".html")){
   let html=content.toString("utf8");
+  if(name==="index.html"&&production)html=html.replace(/<head(?:\s[^>]*)?>/i,x=>x+'\n<meta name="google-site-verification" content="'+googleVerification+'">');
   const captchaVersion=createHash("sha256").update(captchaSiteKey).digest("hex").slice(0,12);
   html=html.replaceAll("captcha-config.js?v=1","captcha-config.js?v="+captchaVersion);
   const robots=/<meta[^>]*name=["']robots["'][^>]*>/gi;
@@ -150,10 +151,7 @@ for(const name of files){
 }
 const restrictedPages=files.filter(p=>p.endsWith(".html")&&!indexPages.includes(p));
 const rules=restrictedPages.flatMap(name=>["/"+name,cleanPath(name)].map(p=>p+"\n  X-Robots-Tag: noindex, nofollow\n"+(privatePages.includes(name)?"  Cache-Control: no-store\n":""))).join("\n");
-const verificationData=await readFile(resolve(root,"verification",verificationFile));
-if(verificationData.toString("utf8").trim()!=="google-site-verification: "+verificationFile)throw new Error("Invalid Google verification file");
-await writeFile(resolve(dist,verificationFile),verificationData);
-await writeFile(resolve(dist,"_headers"),baseHeaders+"\n"+rules+"\n/"+verificationFile+"\n  X-Robots-Tag: noindex, nofollow\n");
+await writeFile(resolve(dist,"_headers"),baseHeaders+"\n"+rules);
 await writeFile(resolve(dist,"robots.txt"),"User-agent: *\nAllow: /\n"+(origin?"Sitemap: "+origin+"/sitemap.xml\n":""));
 if(origin)await writeFile(resolve(dist,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexPages.map(p=>"  <url><loc>"+origin+cleanPath(p)+"</loc></url>").join("\n")+'\n</urlset>\n');
 console.log("Published static assets: "+files.length+"; search indexing: "+(origin?"configured":"disabled pending verified hostname"));

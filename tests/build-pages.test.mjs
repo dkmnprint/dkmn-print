@@ -44,10 +44,14 @@ test('public widget key is configured and versioned only in built assets',()=>{
  }finally{build();}
 });
 
-test('Google ownership verification file stays byte-identical and noindex',()=>{
+test('Google ownership HTML tag is only in production builds, noindex remains',()=>{
+ try{
  build();
- const name='googlebb0b653cdcc9b2f5.html';
- assert.deepEqual(readFileSync('dist/'+name),readFileSync('verification/'+name));
- assert.ok(read('dist/_headers').includes('/'+name+'\n  X-Robots-Tag: noindex'));
+ assert.match(read('dist/index.html'),/name="google-site-verification" content="[A-Za-z0-9_-]+"/);
+ assert.match(read('dist/index.html'),robots);
+ assert.doesNotMatch(read('index.html'),/name="google-site-verification"/);
  assert.equal(existsSync('dist/sitemap.xml'),false);
+ build({CF_PAGES_BRANCH:'preview'});
+ assert.doesNotMatch(read('dist/index.html'),/name="google-site-verification"/);
+ }finally{build();}
 });

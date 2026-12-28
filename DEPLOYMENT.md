@@ -16,5 +16,5 @@
 - Quote attachment checks are browser-side checks for files selected locally (model max 25 MB, images max 5 MB; JPG/PNG/WebP signature checks). They are not a malware scanner. No quote files are uploaded by this page. Any future server upload needs independent server-side validation and private storage.
 
 ## Search Console ownership
-- The Google-issued verification file under `verification/` is published verbatim to the Cloudflare root by the build. Keep the public verification file unchanged and accessible; ownership verification is separate from permission to index.
-- Do not submit a sitemap, request indexing, or enable `ENABLE_SEARCH_INDEXING` without the owner's explicit final approval. The verification file itself also has a noindex HTTP rule.
+- The Google-issued public HTML ownership meta tag is included only in production builds. Cloudflare redirected the HTML verification file to an extensionless path, and Google rejected file verification, so the build uses the alternate HTML tag method. Keep the tag unchanged; ownership verification is separate from permission to index.
+- Do not submit a sitemap, request indexing, or enable `ENABLE_SEARCH_INDEXING` without the owner's explicit final approval.
