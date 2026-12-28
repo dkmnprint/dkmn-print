@@ -110,8 +110,10 @@ const privatePages=["favoriler.html","hesap.html","hesaplayici.html","karsilasti
 const indexPages=["index.html","urunler.html","kategori-listesi.html","hakkimizda.html","iletisim.html","teknik-servis.html","teklif.html","fiyat-tahmini.html"];
 const input=process.env.PUBLIC_SITE_URL||"";
 const production=!process.env.CF_PAGES_BRANCH||process.env.CF_PAGES_BRANCH==="main";
+const indexingApproved=process.env.ENABLE_SEARCH_INDEXING==="yes";
 let origin="";
-if(input&&production){
+if(indexingApproved&&production){
+ if(!input)throw new Error("PUBLIC_SITE_URL required when indexing is enabled");
  const u=new URL(input);
  if(u.protocol!=="https:"||u.username||u.password||u.port||u.pathname!=="/"||u.search||u.hash)throw new Error("PUBLIC_SITE_URL must be a bare HTTPS origin");
  origin=u.origin;
@@ -127,14 +129,17 @@ for(const name of files){
  let content=await readFile(src);
  if(name.endsWith(".html")){
   let html=content.toString("utf8");
-  if(!origin&&!/<meta[^>]*name=["']robots["']/i.test(html))html=html.replace(/<head(?:\s[^>]*)?>/i,x=>x+'\n<meta name="robots" content="noindex, nofollow">');
+  const robots=/<meta[^>]*name=["']robots["'][^>]*>/gi;
+  html=html.replace(robots,"");
+  if(!origin||!indexPages.includes(name))html=html.replace(/<head(?:\s[^>]*)?>/i,x=>x+'\n<meta name="robots" content="noindex, nofollow">');
   if(origin&&indexPages.includes(name)&&!/<link[^>]*rel=["']canonical["']/i.test(html))html=html.replace(/<head(?:\s[^>]*)?>/i,x=>x+'\n<link rel="canonical" href="'+origin+cleanPath(name)+'">');
   content=Buffer.from(html);
  }
  await mkdir(dirname(target),{recursive:true});
  await writeFile(target,content);
 }
-const rules=privatePages.flatMap(p=>["/"+p,cleanPath(p)]).map(p=>p+"\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n").join("\n");
+const restrictedPages=files.filter(p=>p.endsWith(".html")&&!indexPages.includes(p));
+const rules=restrictedPages.flatMap(name=>["/"+name,cleanPath(name)].map(p=>p+"\n  X-Robots-Tag: noindex, nofollow\n"+(privatePages.includes(name)?"  Cache-Control: no-store\n":""))).join("\n");
 await writeFile(resolve(dist,"_headers"),baseHeaders+"\n"+rules);
 await writeFile(resolve(dist,"robots.txt"),"User-agent: *\nAllow: /\n"+(origin?"Sitemap: "+origin+"/sitemap.xml\n":""));
 if(origin)await writeFile(resolve(dist,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexPages.map(p=>"  <url><loc>"+origin+cleanPath(p)+"</loc></url>").join("\n")+'\n</urlset>\n');

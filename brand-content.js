@@ -1,6 +1,6 @@
 (() => {
 const defaults={name:"DKMN PRINT",aboutTitle:"Hakkımızda",aboutText:"Amacımız yaratıcı fikirleri ulaşılabilir, kaliteli ve özenli 3D baskı ürünlerine dönüştürmek.",contactTitle:"Birlikte üretelim.",contactText:"Özel ölçü, kişiselleştirme veya ürün taleplerin için teklif oluşturabilirsin.",email:"",phone:"",address:"",hours:"",logoData:""};
-const sdk=()=>window.supabase?Promise.resolve():new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=resolve;s.onerror=reject;document.head.append(s);});
+const sdk=()=>window.supabase?Promise.resolve():new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0";s.onload=resolve;s.onerror=reject;document.head.append(s);});
 let clientPromise;
 function client(){return clientPromise ||= sdk().then(()=>typeof supabaseClient!=="undefined"?supabaseClient:window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu"));}
 async function read(){const c=await client();const {data,error}=await c.rpc("storefront_display_settings");if(error)throw error;return data?.home_content||{};}
