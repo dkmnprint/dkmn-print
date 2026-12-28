@@ -1,0 +1,17 @@
+# Never commit local credentials, private keys or database export artifacts.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+*.sql.gz
+*.sql.age
+*.tar.gz
+/backups/
+/private-backups/
+/dist/
+/node_modules/

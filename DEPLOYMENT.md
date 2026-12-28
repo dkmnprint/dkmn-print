@@ -14,3 +14,7 @@
 - Only once the real widget loads, enter its secret directly in Supabase Authentication > Attack Protection and enable Cloudflare Turnstile. This is a production authentication change. Confirm the owner can sign in with MFA and password reset, and verify authentication attempts without a valid CAPTCHA are rejected. Revert the CAPTCHA toggle if valid authentication is unavailable. Keep the secret in Supabase only.
 - The old GitHub Pages host does not receive the Cloudflare build configuration. Do not enable provider-side CAPTCHA without making the old authentication URLs use the approved public key or retiring those routes after verification.
 - Quote attachment checks are browser-side checks for files selected locally (model max 25 MB, images max 5 MB; JPG/PNG/WebP signature checks). They are not a malware scanner. No quote files are uploaded by this page. Any future server upload needs independent server-side validation and private storage.
+
+## Search Console ownership
+- The Google-issued verification file under `verification/` is published verbatim to the Cloudflare root by the build. Keep the public verification file unchanged and accessible; ownership verification is separate from permission to index.
+- Do not submit a sitemap, request indexing, or enable `ENABLE_SEARCH_INDEXING` without the owner's explicit final approval. The verification file itself also has a noindex HTTP rule.

@@ -43,3 +43,11 @@ test('public widget key is configured and versioned only in built assets',()=>{
    assert.throws(()=>build({TURNSTILE_SITE_KEY:'bad key'}));
  }finally{build();}
 });
+
+test('Google ownership verification file stays byte-identical and noindex',()=>{
+ build();
+ const name='googlebb0b653cdcc9b2f5.html';
+ assert.deepEqual(readFileSync('dist/'+name),readFileSync('verification/'+name));
+ assert.ok(read('dist/_headers').includes('/'+name+'\n  X-Robots-Tag: noindex'));
+ assert.equal(existsSync('dist/sitemap.xml'),false);
+});
