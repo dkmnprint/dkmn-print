@@ -3,7 +3,7 @@
 const by=id=>document.getElementById(id);
 const authForm=by("verify-form"),otpForm=by("otp-form"),form=by("service-form"),status=by("service-status");
 const client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu",{auth:{storageKey:"dkmn-repair-auth",persistSession:false,autoRefreshToken:false,detectSessionInUrl:true}});
-let verified=false, pendingEmail="", lastSent=0; const tracking=by("service-tracking"),receipts=by("service-receipts"); let loadSeq=0;
+let verified=false, pendingEmail="", lastSent=0, sendingEmail=false; const tracking=by("service-tracking"),receipts=by("service-receipts"); let loadSeq=0;
 const say=t=>status.textContent=t;
 const busy=(f,b)=>{for(const el of f.querySelectorAll("button"))el.disabled=b;};
 const labels={new:"Yeni",review:"İnceleniyor",quoted:"Teklif hazır",confirmed:"Randevu onaylandı",in_service:"Tamirde",completed:"Tamamlandı",cancelled:"İptal"};
@@ -17,10 +17,10 @@ async function check(){
  authForm.hidden=verified;form.hidden=!verified;tracking.hidden=!verified;if(verified){otpForm.hidden=true;say("E-posta doğrulandı. Talebinizi oluşturabilirsiniz.");await Promise.all([loadSlots(),loadReceipts()]);}else{receipts.replaceChildren();}
 }
 authForm.addEventListener("submit",async e=>{
- e.preventDefault();if(Date.now()-lastSent<60000){say("Yeni bağlantı için bir dakika bekleyin.");return;}
- busy(authForm,true);pendingEmail=authForm.elements.email.value.trim();lastSent=Date.now();
- try{const {error}=await client.auth.signInWithOtp({email:pendingEmail,options:{emailRedirectTo:new URL("teknik-servis.html",location.href).href,shouldCreateUser:true}});if(error)throw error;otpForm.hidden=false;say("E-postanızı kontrol edin. Bağlantıya tıklayın veya gönderilen kodu girin.");}
- catch{say("Doğrulama e-postası gönderilemedi. Daha sonra tekrar deneyin veya iletişim sayfasını kullanın.");}finally{busy(authForm,false);}
+ e.preventDefault();if(sendingEmail)return;if(Date.now()-lastSent<60000){say("Yeni bağlantı için bir dakika bekleyin.");return;}
+ sendingEmail=true;busy(authForm,true);const requestedEmail=authForm.elements.email.value.trim();
+ try{const captcha=await window.DKMNCaptcha.options(authForm.querySelector("button[type=submit]"),"repair_email");lastSent=Date.now();const {error}=await client.auth.signInWithOtp({email:requestedEmail,options:{emailRedirectTo:new URL("teknik-servis.html",location.href).href,shouldCreateUser:true,...captcha}});if(error)throw error;pendingEmail=requestedEmail;otpForm.hidden=false;say("E-postanızı kontrol edin. Bağlantıya tıklayın veya gönderilen kodu girin.");}
+ catch(error){say(error?.message==="CAPTCHA_UNAVAILABLE"?"Bot doğrulaması tamamlanamadı. Yeniden deneyin.":"Doğrulama e-postası gönderilemedi. Daha sonra tekrar deneyin veya iletişim sayfasını kullanın.");}finally{sendingEmail=false;busy(authForm,false);}
 });
 otpForm.addEventListener("submit",async e=>{
  e.preventDefault();if(!pendingEmail)return;busy(otpForm,true);

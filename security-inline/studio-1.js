@@ -112,15 +112,18 @@ form.addEventListener("submit", async function(event) {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
+  if(button.disabled)return;
   button.disabled = true;
+  const resetButton=document.getElementById("forgotPassword");resetButton.disabled=true;
   button.textContent = "GİRİŞ KONTROL EDİLİYOR...";
   message.textContent = "";
 
   try {
+    const captcha = await window.DKMNCaptcha.options(button,"studio_login");
     const { data, error } =
       await supabaseClient.auth.signInWithPassword({
         email,
-        password
+        password, options: captcha
       });
 if (error) throw error;
 await challengeExistingMfa();
@@ -137,9 +140,9 @@ if (isAdmin !== true) {
 
 await showStudioDashboard();
   } catch (error) {
-    message.textContent="Giriş başarısız. Bilgileri kontrol edin.";await supabaseClient.auth.signOut();
+    message.textContent=error?.message==="CAPTCHA_UNAVAILABLE"?"Bot doğrulaması tamamlanamadı. Yeniden deneyin.":"Giriş başarısız. Bilgileri kontrol edin.";await supabaseClient.auth.signOut();
   } finally {
-    button.disabled = false;
+    button.disabled = false;resetButton.disabled=false;
     button.textContent = "GÜVENLİ GİRİŞ YAP";
   }
 });
@@ -152,15 +155,19 @@ document.getElementById("forgotPassword").addEventListener("click", async functi
     return;
   }
 
+  if (button.disabled || this.disabled) return;
+  button.disabled = this.disabled = true;
   message.textContent = "E-posta gönderiliyor...";
-
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: new URL("studio.html", location.href).href
-  });
-
-  message.textContent = error
-    ? "Hata: " + error.message
-    : "Şifre yenileme bağlantısı gönderildi.";
+  try {
+    const captcha = await window.DKMNCaptcha.options(this,"studio_reset");
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: new URL("studio.html", location.href).href, ...captcha
+    });
+    if(error) throw error;
+    message.textContent = "Adres uygunsa şifre yenileme bağlantısı gönderilecektir.";
+  } catch(error) {
+    message.textContent = error?.message==="CAPTCHA_UNAVAILABLE"?"Bot doğrulaması tamamlanamadı. Yeniden deneyin.":"E-posta isteği tamamlanamadı. Daha sonra yeniden deneyin.";
+  } finally { button.disabled = this.disabled = false; }
 });
 // Yeni şifre belirleme ekranı
 const recoveryMode = new URLSearchParams(

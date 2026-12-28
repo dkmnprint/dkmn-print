@@ -52,6 +52,7 @@
 <section><div class="collection-kicker">DKMN PRINT / ÖZEL ÜRETİM</div><h1>Fikrini üretime dönüştür.</h1>
 <p class="collection-muted">Tek bir prototipten seri üretime kadar projenin ayrıntılarını paylaş. Fiyat ve üretim süresi talebin incelendikten sonra belirlenir.</p><div class="quote-guide"><h2>Üretim araçları</h2><p><a href="onizleme.html">STL modelini önizle →</a></p><p><a href="fiyat-tahmini.html">Özel üretim fiyatını tahmin et →</a></p></div><div class="quote-guide"><h2>Üretim süreci</h2><ol><li>Proje bilgilerini ve ölçüleri gir.</li><li>Malzeme ve yüzey tercihini belirt.</li><li>Teklif özetini indir veya paylaş.</li></ol></div></section>
 <form id="quoteForm" class="quote-form">
+<p class="collection-muted">Dosyalar bu sayfadan sunucuya yüklenmez. Paylaşmayı seçersen kullandığın uygulamaya aktarılır; indirme yalnızca cihazına kaydeder. T.C. kimlik numarası, adres, şifre veya ödeme bilgisi yazma.</p>
 <fieldset><legend>01 · Proje bilgileri</legend>
 <label>Çizim programı (isteğe bağlı)<input name="designApp" maxlength="120" placeholder="Örn. Blender, Fusion, FreeCAD"></label>
 <label>Proje adı<input name="project" required maxlength="120" placeholder="Örn. Masaüstü organizer"></label>
@@ -67,9 +68,9 @@
 <label>İstenen teslim tarihi (isteğe bağlı)<input name="deadline" type="date"></label>
 </fieldset>
 <fieldset><legend>03 · Dosya ve iletişim</legend>
-<label>3D model dosyası (isteğe bağlı)<input name="model" type="file" accept=".stl,.obj,.step,.stp,.3mf"></label>
+<label>3D model dosyası (isteğe bağlı, en fazla 25 MB)<input name="model" type="file" accept=".stl,.obj,.step,.stp,.3mf"></label>
 <p class="collection-muted">STL, OBJ, STEP veya 3MF seçebilirsin. Dosya yüklenmez. Paylaşırken ayrıca eklemelisin.</p>
-<label>Referans resmi (isteğe bağlı)<input name="referenceImage" type="file" accept="image/*"></label>
+<label>Referans resmi (JPG, PNG, WebP; en fazla 5 MB)<input name="referenceImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
 <img id="referencePreview" alt="Referans resmi önizlemesi" hidden style="max-width:100%;max-height:220px;object-fit:contain;border-radius:10px">
 <p class="collection-muted">Resim yalnızca bu cihazda önizlenir. Paylaşırken ayrıca eklenir.</p>
 <label>İletişim e-postası (isteğe bağlı)<input name="contact" type="email" maxlength="254" placeholder="ornek@eposta.com"></label>
@@ -83,12 +84,13 @@
 <button type="button" id="exportQuote" class="secondary">Studio dosyasını indir</button>
 <button type="button" id="shareQuote" class="secondary">Dosyayla paylaş</button>
 <a id="emailQuote" class="collection-more" hidden>E-posta taslağını aç →</a></div>
-<p id="quoteStatus" role="status" class="collection-muted"></p>
 </div>
+<p id="quoteStatus" role="status" class="collection-muted"></p>
 </form>
 </main>
 <footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
 <nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>
 <div class="shop-footer-bottom">© 2026 DKMN PRINT · Tüm hakları saklıdır.</div></footer>
-<script src="teklif.js?v=7" defer></script>
+<script src="quote-files.js?v=1" defer></script>
+<script src="teklif.js?v=privacy2" defer></script>
 </body></html>

@@ -1,6 +1,6 @@
 (() => {
   let QUOTE_EMAIL = "";
-  const emailReady=window.DKMNBrand.read().then(x=>{QUOTE_EMAIL=String(x.brand?.email||"").trim();}).catch(()=>{});
+  const emailReady=window.DKMNBrand.read().then(x=>{const address=String(x.brand?.email||"").trim();QUOTE_EMAIL=window.DKMNQuoteFiles.emailOk(address)?address:"";}).catch(()=>{});
   const form=document.getElementById("quoteForm");
   const result=document.getElementById("quoteResult");
   const text=document.getElementById("quoteText");
@@ -16,14 +16,17 @@
   form.addEventListener("change",()=>{result.hidden=true;});
   form.addEventListener("submit",async event=>{
     event.preventDefault();
-    const f=form.elements, model=f.model.files[0];
+    const f=form.elements, model=f.model.files[0], reference=f.referenceImage.files[0];
+    const validation=window.DKMNQuoteFiles.modelError(model)||await window.DKMNQuoteFiles.imageError(reference);
+    if(validation){result.hidden=true;status.textContent=validation;return;}
+    if(model!==f.model.files[0]||reference!==f.referenceImage.files[0])return;
     const val=name=>f[name].value.trim()||"—";
     text.value=["DKMN PRINT özel üretim teklif talebi",
       "Proje: "+val("project"),"Çizim programı: "+val("designApp"),"Kullanım amacı: "+val("purpose"),
       "Ölçüler (mm): "+val("dimensions"),"Adet: "+val("quantity"),
       "Malzeme: "+val("material"),"Renk: "+val("color"),"Yüzey: "+val("finish"),
       "Tolerans: "+val("tolerance"),"İstenen teslim tarihi: "+val("deadline"),
-      "Model dosyası: "+(model?model.name:"Yok"),"Referans resmi: "+(f.referenceImage.files[0]?.name||"Yok"),"İletişim: "+val("contact"),
+      "Model dosyası: "+(model?window.DKMNQuoteFiles.safeName(model):"Yok"),"Referans resmi: "+(reference?window.DKMNQuoteFiles.safeName(reference):"Yok"),"İletişim: "+val("contact"),
       "Açıklama: "+val("notes")].join("\n");
     result.hidden=false;await emailReady;email.hidden=!QUOTE_EMAIL;
     if(QUOTE_EMAIL) email.href="mailto:"+QUOTE_EMAIL+"?subject="+encodeURIComponent("DKMN PRINT teklif talebi")+"&body="+encodeURIComponent(text.value);
@@ -36,8 +39,8 @@
   document.getElementById("exportQuote").addEventListener("click",()=>{
     const f=form.elements,model=f.model.files[0],fields={};
     for(const key of ["project","purpose","dimensions","quantity","material","color","finish","tolerance","deadline","contact","notes","designApp"]) fields[key]=f[key].value.trim();
-    fields.modelName=model?model.name:"";
-    fields.referenceImageName=f.referenceImage.files[0]?.name||"";
+    fields.modelName=model?window.DKMNQuoteFiles.safeName(model):"";
+    fields.referenceImageName=window.DKMNQuoteFiles.safeName(f.referenceImage.files[0]);
     const data={format:"dkmn-quote-v1",createdAt:new Date().toISOString(),fields};
     const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
     const a=document.createElement("a");a.href=url;a.download="DKMN-teklif.json";a.click();
@@ -45,12 +48,16 @@
     status.textContent="Studio dosyası indirildi. 3D model dosyasını ayrıca paylaşın.";
   });
   let previewUrl="";
-  form.elements.referenceImage.addEventListener("change",()=>{
-    if(previewUrl)URL.revokeObjectURL(previewUrl);
+  form.elements.model.addEventListener("change",()=>{const error=window.DKMNQuoteFiles.modelError(form.elements.model.files[0]);if(error){form.elements.model.value="";status.textContent=error;}});
+  form.elements.referenceImage.addEventListener("change",async()=>{
+    if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl="";
     const image=form.elements.referenceImage.files[0],preview=document.getElementById("referencePreview");
-    if(!image){preview.hidden=true;preview.removeAttribute("src");return;}
+    preview.hidden=true;preview.removeAttribute("src");if(!image)return;
+    const error=await window.DKMNQuoteFiles.imageError(image);if(image!==form.elements.referenceImage.files[0])return;
+    if(error){form.elements.referenceImage.value="";status.textContent=error;return;}
     previewUrl=URL.createObjectURL(image);preview.src=previewUrl;preview.hidden=false;
   });
+  window.addEventListener("pagehide",()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);});
   const share=document.getElementById("shareQuote");
   share.addEventListener("click",async()=>{
     const files=[form.elements.model.files[0],form.elements.referenceImage.files[0]].filter(Boolean);
