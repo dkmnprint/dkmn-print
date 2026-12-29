@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' https://gxdrgcsldneiazqknhgk.supabase.co wss://gxdrgcsldneiazqknhgk.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0 https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self' data:; connect-src 'self' https://gxdrgcsldneiazqknhgk.supabase.co wss://gxdrgcsldneiazqknhgk.supabase.co; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="utf-8">
@@ -55,7 +55,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <link rel="stylesheet" href="storefront-navigation.css?v=premium1">
 <script src="storefront.js?v=premium1" defer></script>
 <link rel="stylesheet" href="brand-content.css?v=1">
-<script src="brand-content.js?v=security2" defer></script>
+<script src="brand-content.js?v=publication1" defer></script>
 <script src="cart-state.js?v=premium1"></script>
 </head>
 <body class="shop-page">
@@ -81,6 +81,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <h1>Sipariş bilgileri</h1>
 <p class="muted">Teslimat ve fatura bilgilerinizi girerek ödeme özetini görüntüleyin.</p>
 <div class="notice" id="checkoutNotice" role="status">Ödeme ayarları yükleniyor.</div>
+<section class="panel" id="checkoutVerification" hidden><h2>E-posta doğrulaması</h2><p class="muted">Üyelik parolası oluşturmadan e-postanızı doğrulayın.</p>
+<form id="checkoutEmailForm"><label for="checkoutEmail">E-posta</label><input id="checkoutEmail" type="email" autocomplete="email" required><button type="submit">Doğrulama kodu gönder</button></form>
+<form id="checkoutOtpForm" hidden><label for="checkoutOtp">E-postadaki doğrulama kodu</label><input id="checkoutOtp" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" required><button type="submit">Doğrula</button></form><p id="checkoutVerifyNote" role="status"></p></section>
 <div class="steps" aria-label="Sipariş adımları"><span id="step1" class="step current">01 · Bilgiler</span><span id="step2" class="step">02 · Ödeme özeti</span></div>
 <div class="layout">
 <section class="panel">
@@ -141,7 +144,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script src="security-inline/siparis-1.js?v=premium1"></script>
+<script src="captcha-config.js?v=1"></script>
+<script src="captcha-auth.js?v=1"></script>
+<script src="security-inline/siparis-1.js?v=publication1"></script>
 
 <footer class="shop-footer"><div class="shop-footer-inner"><div><a class="shop-logo" href="index.html"><span class="shop-logo-mark"><svg class="shop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><span>DKMN PRINT</span></a><p>3D baskı · Tasarım · Özel üretim</p></div>
 <nav class="shop-footer-links" aria-label="Alt menü"><a href="urunler.html">Ürünler</a><a href="kategori-listesi.html">Kategoriler</a><a href="teklif.html">Özel üretim</a><a href="fiyat-tahmini.html">Fiyat tahmini</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav></div>

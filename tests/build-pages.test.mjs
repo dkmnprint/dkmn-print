@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readdirSync,readFileSync,existsSync} from 'node:fs';
 const pages=readdirSync('.').filter(p=>p.endsWith('.html'));
-const publicPages=['index.html','urunler.html','kategori-listesi.html','hakkimizda.html','iletisim.html','teknik-servis.html','teklif.html','fiyat-tahmini.html'];
+const publicPages=['index.html','hakkimizda.html','iletisim.html'];
 const robots=/name="robots" content="noindex, nofollow"/;
-const build=(vars={})=>execFileSync(process.execPath,['scripts/build-pages.mjs'],{env:{...process.env,PUBLIC_SITE_URL:'',TURNSTILE_SITE_KEY:'',ENABLE_SEARCH_INDEXING:'',CF_PAGES_BRANCH:'',...vars},stdio:'pipe'});
+const build=(vars={})=>execFileSync(process.execPath,['scripts/build-pages.mjs'],{env:{...process.env,PUBLIC_SITE_URL:'',TURNSTILE_SITE_KEY:'',ENABLE_SEARCH_INDEXING:'',CF_PAGES_BRANCH:'',SEARCH_SCOPE:'',...vars},stdio:'pipe'});
 const read=p=>readFileSync(p,'utf8');
 test('source and default builds disallow indexing, even if origin exists',()=>{
  for(const p of pages)assert.match(read(p),robots,p);
@@ -19,7 +19,7 @@ test('preview cannot enable indexing even with owner flag',()=>{
  for(const p of pages)assert.match(read('dist/'+p),robots,p);
  assert.equal(existsSync('dist/sitemap.xml'),false);
 });
-test('approved indexing is restricted to eight public pages',()=>{
+test('approved promotional indexing is restricted to three informational pages',()=>{
  try {
  build({PUBLIC_SITE_URL:'https://dkmnprint.pages.dev',ENABLE_SEARCH_INDEXING:'yes',CF_PAGES_BRANCH:'main'});
  const sitemap=read('dist/sitemap.xml');
@@ -30,6 +30,7 @@ test('approved indexing is restricted to eight public pages',()=>{
  else{assert.match(html,robots,p);assert.ok(read('dist/_headers').includes('/'+p+'\n  X-Robots-Tag: noindex'));}
  }
  assert.match(read('dist/_headers'),/\/studio\.html\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store/);
+ assert.match(read('dist/_headers'),/\/studio-yayin\.html\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store/);
  assert.throws(()=>build({ENABLE_SEARCH_INDEXING:'yes'}));
  assert.throws(()=>build({ENABLE_SEARCH_INDEXING:'yes',PUBLIC_SITE_URL:'https://example.com/path'}));
  }finally{build();}

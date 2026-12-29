@@ -6,6 +6,8 @@
   const text=document.getElementById("quoteText");
   const status=document.getElementById("quoteStatus");
   const email=document.getElementById("emailQuote");
+  async function allowed(){try{const c=await window.DKMNBrand.client();const {data,error}=await c.rpc("storefront_display_settings");return !error&&data?.quote_enabled===true;}catch{return false;}}
+  allowed().then(open=>{form.hidden=!open;if(!open)status.textContent="Yeni özel üretim teklifleri şu anda kapalı."});
   const estimate=new URLSearchParams(location.search);
   const quantity=Number(estimate.get("qty")),grams=Number(estimate.get("grams")),hours=Number(estimate.get("hours"));
   if(Number.isInteger(quantity)&&quantity>=1&&quantity<=10000&&Number.isFinite(grams)&&grams>0&&Number.isFinite(hours)&&hours>0){
@@ -16,6 +18,7 @@
   form.addEventListener("change",()=>{result.hidden=true;});
   form.addEventListener("submit",async event=>{
     event.preventDefault();
+    if(!await allowed()){form.hidden=true;result.hidden=true;status.textContent="Yeni özel üretim teklifleri şu anda kapalı.";return;}
     const f=form.elements, model=f.model.files[0], reference=f.referenceImage.files[0];
     const validation=window.DKMNQuoteFiles.modelError(model)||await window.DKMNQuoteFiles.imageError(reference);
     if(validation){result.hidden=true;status.textContent=validation;return;}

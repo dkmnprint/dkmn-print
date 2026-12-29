@@ -24,3 +24,10 @@
 - A managed Turnstile widget was created for `dkmnprint.pages.dev` only, with pre-clearance disabled. The public site key is `0x4AAAAAAHF5HVqXrhIFYcGu`. This key is not a secret.
 - To reproduce the live noindex build: `TURNSTILE_SITE_KEY=0x4AAAAAAHF5HVqXrhIFYcGu node scripts/build-pages.mjs`. Run `node --test tests/*.test.mjs` before building or uploading. Upload only the `dist` contents. Do not publish a keyless production build after server-side CAPTCHA is activated.
 - The production upload succeeded. Server-side enforcement is a separate operation and must not be considered enabled until Supabase Attack Protection and the end-to-end owner login are verified. Keep the old GitHub Pages authentication routes retired or migrate their visitors to the approved primary host before enforcement. No secret was added to the repository.
+
+## Mağaza yayın kontrolü
+- Studio → Mağazayı aç / kapat menüsü `studio-yayin.html` sayfasını açar. Yönetici MFA (aal2) ve sunucu RLS yetkisi gereklidir.
+- `database/storefront_publication_controls.sql` dört ilave alanı varsayılan güvenli durumda oluşturur. Satış, yeni servis ve özel teklif formları kapalı başlar. Kullanıcı kayıtları ve ürünler silinmez. Vitrin/menü görünürlük ayarları erişim yetkisi değildir.
+- Satın alma yalnız hazır kilidi açılıp ayrı satın alma anahtarı kaydedildikten ve geçerli banka/kargo bilgileri tanımlandıktan sonra çalışır. Sipariş RPC'si anonim çağrıları reddeder; doğrulanmış e-posta şartı, günlük sınır ve sunucu fiyat/stok kontrolü uygular. Eski sipariş RPC'si yetkisiz kalır.
+- Checkout OTP doğrulama bağlantısı için Supabase Auth izin listesinde `https://dkmnprint.pages.dev/siparis.html` olmalıdır. Gerçek bir sipariş veya ödeme açmadan önce izole uçtan uca müşteri testi, MFA, gerçek yedekten geri yükleme, resmi işletme ve gerekli belgeleri tamamla. Şimdi bunları hazır sayma.
+- Varsayılan Google tanıtım kapsamı yalnız ana sayfa, hakkında ve iletişimdir; `SEARCH_SCOPE=full` yalnızca açıkça onaylanmış tam mağaza yayınında kullanılır. Site görünürlük/işlem anahtarları Google indeksleme ayarından bağımsızdır.

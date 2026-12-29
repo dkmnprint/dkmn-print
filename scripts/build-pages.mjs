@@ -94,6 +94,8 @@ const files=[
   "studio-teklifler.js",
   "studio-uretim.html",
   "studio-urunler.html",
+  "studio-yayin.html",
+  "studio-publication.js",
   "studio-workspace.css",
   "studio-workspace.js",
   "studio.html",
@@ -111,8 +113,8 @@ const files=[
   "yeni-urunler.html"
 ];
 const googleVerification="wTJK9bQgwfHdu2-njGBX2hqn4mLJzxqDoaVPQfBELOM";
-const privatePages=["favoriler.html","hesap.html","hesaplayici.html","karsilastir.html","onizleme.html","sepet.html","siparis.html","studio-3d.html","studio-acilis.html","studio-fiyat.html","studio-gecmis.html","studio-guvenlik.html","studio-icerik-taslak.html","studio-kategoriler.html","studio-markam.html","studio-merkez.html","studio-odeme.html","studio-satis.html","studio-servis.html","studio-shorts-taslak.html","studio-siparisler.html","studio-teklifler.html","studio-uretim.html","studio-urunler.html","studio.html","taksit-analiz.html"];
-const indexPages=["index.html","urunler.html","kategori-listesi.html","hakkimizda.html","iletisim.html","teknik-servis.html","teklif.html","fiyat-tahmini.html"];
+const privatePages=["favoriler.html","hesap.html","hesaplayici.html","karsilastir.html","onizleme.html","sepet.html","siparis.html","studio-3d.html","studio-acilis.html","studio-fiyat.html","studio-gecmis.html","studio-guvenlik.html","studio-icerik-taslak.html","studio-kategoriler.html","studio-markam.html","studio-merkez.html","studio-odeme.html","studio-satis.html","studio-servis.html","studio-shorts-taslak.html","studio-siparisler.html","studio-teklifler.html","studio-uretim.html","studio-urunler.html","studio-yayin.html","studio.html","taksit-analiz.html"];
+const indexPages=process.env.SEARCH_SCOPE==="full"?["index.html","urunler.html","kategori-listesi.html","hakkimizda.html","iletisim.html","teknik-servis.html","teklif.html","fiyat-tahmini.html"]:["index.html","hakkimizda.html","iletisim.html"];
 const captchaSiteKey=process.env.TURNSTILE_SITE_KEY||"";
 if(captchaSiteKey&&!/^[A-Za-z0-9_-]{10,128}$/.test(captchaSiteKey))throw new Error("TURNSTILE_SITE_KEY must be a public widget key");
 const input=process.env.PUBLIC_SITE_URL||"";
