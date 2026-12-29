@@ -31,11 +31,11 @@ test('only auth pages ship captcha integration with restricted source',()=>{
  let n=0;
  for(const p of readdirSync('.').filter(p=>p.endsWith('.html'))){
   const html=readFileSync(p,'utf8');
-  if(html.includes('studio-1.js')||p==='teknik-servis.html'){
+  if(html.includes('studio-1.js')||p==='teknik-servis.html'||p==='siparis.html'){
    n++;assert.match(html,/captcha-config\.js/);assert.match(html,/captcha-auth\.js/);assert.match(html,/frame-src 'self' https:\/\/challenges\.cloudflare\.com/);
   } else assert.doesNotMatch(html,/captcha-auth\.js/);
  }
- assert.equal(n,14);
+ assert.equal(n,16);
 });
 const file=(name,type,bytes,size=bytes.length)=>({name,type,size,slice:()=>({arrayBuffer:async()=>Uint8Array.from(bytes).buffer})});
 const window={};evalScript('quote-files.js',window);

@@ -2,7 +2,7 @@ const el = id => document.getElementById(id);
 const value = id => el(id).value.trim();
 const money = n => Number(n).toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
 let cart=window.dkmnCart.read();
-let total=0, settings=null, client=null, busy=false, productsReady=false;
+let total=0, settings=null, client=null, busy=false, productsReady=false, verifiedEmail="", pendingEmail="", lastSent=0;
 for(const p of cart) {
   const row=document.createElement("div"); row.className="line";
   const name=document.createElement("span"); name.textContent=String(p.name || "Ürün")+" × "+p.quantity;
@@ -43,14 +43,38 @@ function invoiceName(){
 function bankText(){
   return settings ? [settings.checkout_bank_name,settings.checkout_account_holder,settings.checkout_iban].filter(Boolean).join("\n") : "";
 }
-function ready(){
+function checkoutOpen(){
   return !!(client && productsReady && cart.length && settings && settings.checkout_enabled &&
     settings.checkout_shipping_fee!=null && Number(settings.checkout_shipping_fee)>=0 &&
     settings.checkout_bank_name && settings.checkout_account_holder && settings.checkout_iban);
 }
+function ready(){return checkoutOpen()&&!!verifiedEmail;}
+function applyCheckoutState(){
+ const enabled=ready(), open=checkoutOpen();
+ el("checkoutVerification").hidden=!open||!!verifiedEmail;
+ for(const field of el("details").querySelectorAll("fieldset"))field.disabled=!enabled;
+ el("note").disabled=!enabled;el("continue").disabled=!enabled;el("placeOrder").disabled=!enabled;
+ if(enabled){el("email").value=verifiedEmail;el("email").readOnly=true;el("checkoutNotice").hidden=true;el("paymentNotice").hidden=true;el("bankInfo").textContent=bankText();}
+ else {el("checkoutNotice").hidden=false;el("checkoutNotice").textContent=open?"Sipariş için e-posta doğrulaması gerekli.":cart.length&&!productsReady?"Ürün fiyatı veya stok bilgisi doğrulanamadı. Sepetinizi kontrol edin.":"Sipariş alımı şu anda kapalıdır.";}
+}
+async function verifyCurrentEmail(){
+ try{const {data,error}=await client.auth.getUser();verifiedEmail=!error&&data?.user?.email_confirmed_at&&!data.user.is_anonymous?data.user.email||"":"";}catch{verifiedEmail="";}
+ applyCheckoutState();
+}
+el("checkoutEmailForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(!checkoutOpen()||busy||Date.now()-lastSent<60000)return;
+ const btn=event.currentTarget.querySelector("button");btn.disabled=true;
+ try{const email=value("checkoutEmail");const captcha=await window.DKMNCaptcha.options(btn,"checkout_email");lastSent=Date.now();const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:new URL("siparis.html",location.href).href,...captcha}});if(error)throw error;pendingEmail=email;el("checkoutOtpForm").hidden=false;el("checkoutVerifyNote").textContent="E-postanızı kontrol edin; kodu girin veya doğrulama bağlantısını açın.";}
+ catch{el("checkoutVerifyNote").textContent="Doğrulama gönderilemedi. Daha sonra yeniden deneyin.";}finally{btn.disabled=false;}
+});
+el("checkoutOtpForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(!checkoutOpen()||!pendingEmail)return;const btn=event.currentTarget.querySelector("button");btn.disabled=true;
+ try{const {error}=await client.auth.verifyOtp({email:pendingEmail,token:value("checkoutOtp"),type:"email"});if(error)throw error;await verifyCurrentEmail();if(!verifiedEmail)throw Error("verify");}
+ catch{el("checkoutVerifyNote").textContent="Kod doğrulanamadı.";}finally{btn.disabled=false;}
+});
 async function loadSettings(){
   try{
-    client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu");
+    client=window.supabase.createClient("https://gxdrgcsldneiazqknhgk.supabase.co","sb_publishable_WCVwBZ-eCMfl83YGA39dvw_Gsg3xNAu",{auth:{storageKey:"dkmn-checkout-auth",persistSession:false,autoRefreshToken:false,detectSessionInUrl:true}});
     const {data,error}=await client.rpc("storefront_display_settings");
     if(error) throw error;
     settings=data;
@@ -77,15 +101,7 @@ async function loadSettings(){
     el("shipping").textContent=money(settings.checkout_shipping_fee);
     if(productsReady) el("grandTotal").textContent=money(total+Number(settings.checkout_shipping_fee));
   }
-  const enabled=ready();
-  for(const field of el("details").querySelectorAll("fieldset"))field.disabled=!enabled;
-  el("note").disabled=!enabled;el("continue").disabled=!enabled;
-  if(enabled){
-    el("checkoutNotice").hidden=true;el("paymentNotice").hidden=true;
-    el("bankInfo").textContent=bankText();el("placeOrder").disabled=false;
-  }else{
-    el("checkoutNotice").textContent=cart.length && !productsReady ? "Ürün fiyatı veya stok bilgisi doğrulanamadı. Sepetinizi kontrol edin." : "Sipariş alımı henüz etkin değil. Banka ve kargo ayarları tamamlanınca açılacak.";
-  }
+  await verifyCurrentEmail();
 }
 el("details").addEventListener("submit",event=>{
   event.preventDefault();
@@ -121,6 +137,7 @@ el("placeOrder").addEventListener("click",async()=>{
     el("receiptTotal").textContent="Toplam "+money(data.total);
     el("payment").hidden=true;el("receipt").hidden=false;
     try{localStorage.removeItem("dkmn_sepet");}catch{}
+    await client.auth.signOut({scope:"local"}).catch(()=>{});
     el("details").reset();
     el("deliverySummary").textContent="";el("invoiceSummary").textContent="";
     el("step2").textContent="02 · Sipariş oluşturuldu";
