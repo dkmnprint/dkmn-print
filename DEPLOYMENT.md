@@ -31,3 +31,8 @@
 - Satın alma yalnız hazır kilidi açılıp ayrı satın alma anahtarı kaydedildikten ve geçerli banka/kargo bilgileri tanımlandıktan sonra çalışır. Sipariş RPC'si anonim çağrıları reddeder; doğrulanmış e-posta şartı, günlük sınır ve sunucu fiyat/stok kontrolü uygular. Eski sipariş RPC'si yetkisiz kalır.
 - Checkout OTP doğrulama bağlantısı için Supabase Auth izin listesinde `https://dkmnprint.pages.dev/siparis.html` olmalıdır. Gerçek bir sipariş veya ödeme açmadan önce izole uçtan uca müşteri testi, MFA, gerçek yedekten geri yükleme, resmi işletme ve gerekli belgeleri tamamla. Şimdi bunları hazır sayma.
 - Varsayılan Google tanıtım kapsamı yalnız ana sayfa, hakkında ve iletişimdir; `SEARCH_SCOPE=full` yalnızca açıkça onaylanmış tam mağaza yayınında kullanılır. Site görünürlük/işlem anahtarları Google indeksleme ayarından bağımsızdır.
+
+### Yayın ayarları çakışma koruması
+- `database/storefront_publication_revision.sql` dosyasını ilk yayın kontrolü göçünden sonra uygula. Yeni panel yalnız açıkça değiştirilen alanları ve okuduğu sürüm numarasını sunucuya gönderir. Eski sekmeler ve diğer ayar sayfaları tarafından değiştirilen kayıtlar yeniden yüklenmeden kaydedilemez. Satış/servis/teklif anahtarlarının doğrudan yazma izni kaldırıldı; yalnız MFA ve yönetici kontrolü yapan sürüm kontrollü RPC değiştirir.
+- İki sekme ve izole PostgreSQL testleri tamamlandıktan sonra yeni paneli dağıt. Canlı satış, servis, teklif ve indeksleme anahtarlarını değiştirme. Bir geri dönüş gerekirse eski doğrudan yazma izinlerini tekrar açma; paneli kapalı tutup güvenli sürümü düzelt.
+- Eski şifreli arşivden izole geri yüklemede sırasıyla ilk yayın kontrolü ve bu sürüm koruması göçlerini uygula; gerçek yedek geri yükleme testi hâlâ gereklidir.
