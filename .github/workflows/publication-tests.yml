@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'database/storefront_publication*.sql'
+      - 'database/storefront_fk_indexes.sql'
       - 'studio-publication.js'
       - 'tests/**'
       - '.github/workflows/publication-tests.yml'
@@ -35,3 +36,64 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d publication_test -f tests/sql/publication-revision-fixture.sql
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d publication_test -f database/storefront_publication_revision.sql
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d publication_test -f tests/sql/publication-revision-test.sql
+  synthetic-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: synthetic-only
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install encryption tooling
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+      - name: Encrypted synthetic archive and post-backup migration replay
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          pg() { docker exec -i "$PG_CONTAINER" "$@"; }
+          sql() { pg psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$1"; }
+          sql postgres <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN;
+          CREATE ROLE dkmn_backup_reader NOLOGIN NOINHERIT NOBYPASSRLS;
+          SQL
+          pg createdb -U postgres synthetic_source
+          pg createdb -U postgres synthetic_restored
+          sql synthetic_source < tests/sql/recovery-auth-stubs.sql
+          sql synthetic_source <<'SQL'
+          INSERT INTO auth.users VALUES ('00000000-0000-4000-8000-000000000001','customer@example.invalid',now()),('00000000-0000-4000-8000-000000000002','owner@example.invalid',now());
+          SQL
+          sql synthetic_source < tests/sql/recovery-fixture.sql
+          age-keygen -o "$temp/key" >/dev/null 2>&1
+          recipient="$(age-keygen -y "$temp/key")"
+          pg pg_dump -U postgres -d synthetic_source --role=dkmn_backup_reader --enable-row-security --inserts --format=custom --schema=public --schema=dkmn_private | age -r "$recipient" -o "$temp/archive.age"
+          (cd "$temp" && sha256sum archive.age > SHA256SUMS && sha256sum -c SHA256SUMS)
+          age -d -i "$temp/key" "$temp/archive.age" > "$temp/archive.dump"
+          sql synthetic_restored < tests/sql/recovery-auth-stubs.sql
+          pg pg_restore -U postgres -d synthetic_restored --section=pre-data --clean --if-exists --exit-on-error < "$temp/archive.dump"
+          pg pg_restore -U postgres -d synthetic_restored --section=data --exit-on-error < "$temp/archive.dump"
+          sql synthetic_restored <<'SQL'
+          INSERT INTO auth.users(id) SELECT user_id FROM public.admin_users UNION SELECT user_id FROM public.studio_quote_vault ON CONFLICT DO NOTHING;
+          INSERT INTO auth.mfa_factors(user_id,status) SELECT user_id,'verified' FROM public.admin_users;
+          -- Synthetic identity only; the actual archive has no Auth emails.
+          UPDATE auth.users SET email='customer@example.invalid',email_confirmed_at=now() WHERE id='00000000-0000-4000-8000-000000000001';
+          SQL
+          pg pg_restore -U postgres -d synthetic_restored --section=post-data --exit-on-error < "$temp/archive.dump"
+          sql synthetic_restored < database/storefront_publication_controls.sql
+          sql synthetic_restored < database/storefront_publication_revision.sql
+          sql synthetic_restored < database/storefront_fk_indexes.sql
+          sql synthetic_restored < tests/sql/recovery-checkout-test.sql

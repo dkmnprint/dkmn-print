@@ -36,3 +36,7 @@
 - `database/storefront_publication_revision.sql` dosyasını ilk yayın kontrolü göçünden sonra uygula. Yeni panel yalnız açıkça değiştirilen alanları ve okuduğu sürüm numarasını sunucuya gönderir. Eski sekmeler ve diğer ayar sayfaları tarafından değiştirilen kayıtlar yeniden yüklenmeden kaydedilemez. Satış/servis/teklif anahtarlarının doğrudan yazma izni kaldırıldı; yalnız MFA ve yönetici kontrolü yapan sürüm kontrollü RPC değiştirir.
 - İki sekme ve izole PostgreSQL testleri tamamlandıktan sonra yeni paneli dağıt. Canlı satış, servis, teklif ve indeksleme anahtarlarını değiştirme. Bir geri dönüş gerekirse eski doğrudan yazma izinlerini tekrar açma; paneli kapalı tutup güvenli sürümü düzelt.
 - Eski şifreli arşivden izole geri yüklemede sırasıyla ilk yayın kontrolü ve bu sürüm koruması göçlerini uygula; gerçek yedek geri yükleme testi hâlâ gereklidir.
+
+### Yedek geri yükleme provası ve dizinler
+- CI, tamamen sentetik uygulama alt şemasını salt okunur yedek rolüyle dışa aktarır, şifreler, geri yükler ve iki yayın kontrolü göçünü gerçek PostgreSQL 17 sunucusunda uygular. Müşteri verileri, gerçek Auth hesabı ve depolama dosyaları kullanılmaz. Gerçek arşivin sahibinin bilgisayarındaki geri yükleme testi ayrıca gereklidir.
+- `database/storefront_fk_indexes.sql` ürün/kategori ve sipariş kalemi/ürün ilişkilerinin dizinlerini ekler; mevcut dizinler korunur.
