@@ -5,7 +5,7 @@ CREATE TABLE public.studio_quote_vault(id bigint primary key,user_id uuid not nu
 CREATE FUNCTION dkmn_private.is_admin() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$ SELECT auth.uid() IS NOT NULL AND EXISTS(SELECT 1 FROM public.admin_users WHERE user_id=auth.uid()) AND coalesce(auth.jwt()->>'aal','')='aal2' $$;
 CREATE FUNCTION public.is_admin() RETURNS boolean LANGUAGE sql STABLE SET search_path='' AS $$ SELECT dkmn_private.is_admin() $$;
 GRANT USAGE ON SCHEMA auth,dkmn_private TO anon,authenticated;
-GRANT USAGE ON SCHEMA public TO dkmn_backup_reader;
+GRANT USAGE ON SCHEMA public TO PUBLIC,postgres,anon,authenticated,service_role,dkmn_backup_reader;
 INSERT INTO public.admin_users VALUES ('00000000-0000-4000-8000-000000000002');
 INSERT INTO public.studio_quote_vault VALUES (1,'00000000-0000-4000-8000-000000000001');
 
